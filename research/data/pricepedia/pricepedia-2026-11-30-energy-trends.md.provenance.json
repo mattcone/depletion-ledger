@@ -1,0 +1,10 @@
+{
+  "fetched_at_utc": "2026-11-30T13:50Z",
+  "endpoint": "https://www.pricepedia.it/en/magazine/article/2026/11/30/natural-gas-prices-fall-while-brent-rises/ (via brave-search content.js; pricepedia.net does not resolve from this machine — NXDOMAIN, no Wayback snapshot)",
+  "method": "brave-search skill content.js (Brave content-extraction API)",
+  "post_title": "Natural gas prices fall while Brent rises (PricePedia weekly energy trends)",
+  "published": "2026-11-30",
+  "data_basis": "Friday Nov 27 vs previous Friday (per the post's own lead line)",
+  "figures": { "TTF": "83.2 EUR/MWh (-5.3)", "HenryHub": "10.9 EUR/MWh (+0.3)", "JKM": "84.6 EUR/MWh (-3.6)", "Brent_close": "95.4 USD/bbl (+2.8 w/w)", "WTI_close": "83.1 USD/bbl (-0.9 w/w)" },
+  "note": "Nov 30 pass: plotted TTF 26.7 and JKM 27.2 USD/MBtu at the ECB Nov 27 reference rate 1.0957. The .it mirror carries identical figures to the .net post title as fetched by the daily-update feed."
+}

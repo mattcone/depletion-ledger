@@ -1,0 +1,8 @@
+{
+  "fetched_at_utc": "2026-11-29T13:52Z",
+  "endpoint": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "method": "curl --http2 with browser headers (Cloudflare blocks bare/Node TLS fingerprints)",
+  "entries": 82,
+  "sha256": "01a25dd7e51260ec8beaaaf296737c1d15929d2d142db6552c21b67fbd16ef58",
+  "note": "Archived by hand on the Nov 29 pass: the ukmto-fetch run found no new entries (the #225 re-slot was already applied manually), so the script did not archive this fetch's payload. The --apply re-run also found 0 new. Same 8 adjudicated flags (7 date-shift + #202 type), no changes."
+}

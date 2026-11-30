@@ -1,0 +1,8 @@
+{
+  "fetched_at_utc": "2026-11-30T13:45Z",
+  "endpoint": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "method": "curl --http2 with browser headers (Cloudflare blocks bare/Node TLS fingerprints)",
+  "entries": 77,
+  "sha256": "12223127ebe29d6a42358ccc3d4431e64a4688558c2be374850199fca46990b1",
+  "note": "Nov 30 pass: ukmto-fetch --apply found #226/#227 (tanker + tug, both dated Nov 28, time-late reports). 8 adjudicated flags recurring as expected."
+}
