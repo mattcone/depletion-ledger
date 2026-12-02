@@ -1,0 +1,7 @@
+{
+  "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "retrieved": "2026-12-02T13:12Z (via curl, browser UA)",
+  "entries": 79,
+  "new_at_fetch": ["#229 attack 2026-12-02"],
+  "note": "raw payload for the Dec 2 pass; #229 = LNG tanker struck by unknown projectile, outbound Strait of Hormuz, crew safe"
+}
