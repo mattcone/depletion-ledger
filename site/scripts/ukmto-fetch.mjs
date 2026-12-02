@@ -96,6 +96,14 @@ const RECONCILED_DATES = {
   166: { local: "2026-10-11", apiPlaceholder: "2026-10-12" },
   172: { local: "2026-10-13", apiPlaceholder: "2026-10-14" },
   173: { local: "2026-10-13", apiPlaceholder: "2026-10-14" },
+  // #228 (Dec 1): time-late report posted Nov 30; the API's
+  // utcDateOfIncident (2026-11-30T14:20Z, ~6 min after utcDateCreated) is a
+  // registration timestamp — Warning 228-26 prints incident date 27 Nov
+  // 2026, 2018 UTC (tanker, unknown projectile, 6NM N of Khasab, no
+  // casualties/environmental impact). Incident-date-over-registration (see
+  // the crisis.ts comment block; payload research/data/ukmto/
+  // ukmto-all-20261201T*.json).
+  228: { local: "2026-11-27", apiPlaceholder: "2026-11-30" },
 };
 // Identity sidecar: sitecoreId -> { canonical, warningNumber, firstSeen,
 // lastSeen, aliases? }. The record's stable identity is its sitecoreId (and

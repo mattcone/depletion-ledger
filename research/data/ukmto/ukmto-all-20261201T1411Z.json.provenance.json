@@ -1,0 +1,8 @@
+{
+  "fetched_at_utc": "2026-12-01T14:11Z",
+  "endpoint": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "method": "curl --http2 with browser headers (Cloudflare blocks bare/Node TLS fingerprints)",
+  "entries": 78,
+  "sha256": "77db555e2db836b5fbb86abdc3768a68422ca5dbb858ea407873cae16a23c37f",
+  "note": "Dec 1 pass — re-fetch to close the gap flagged by the external review (the original Dec 1 fetch that added #228 did not archive a raw payload). Confirms #228 (sitecoreId c1f50426) is a TIME-LATE report: the API's utcDateOfIncident is 2026-11-30T14:20Z (a registration timestamp, ~6 min after utcDateCreated 14:14:35Z) but the face of Warning 228-26 prints incident date 27 Nov 2026, 2018 UTC — a tanker struck by an unknown projectile 6NM north of Khasab, Oman, outbound transit, no casualties or environmental impact. Row corrected to 2026-11-27 (incident-date-over-registration); #228 added to RECONCILED_DATES. No new sequential entries since the Nov 30 pull (max still #228)."
+}
