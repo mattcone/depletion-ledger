@@ -1,0 +1,23 @@
+{
+  "report": "EIA WPSR",
+  "weekEnd": "2026-11-27",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/",
+  "retrievedAt": "2026-12-02T19:50:55.278Z",
+  "files": [
+    {
+      "file": "table1.csv",
+      "sha256": "8a4ddba23ad593bb1c4442231a059bc8a583389fc8600e94d86d52e1d8ede9c7",
+      "bytes": 6568
+    },
+    {
+      "file": "table5.csv",
+      "sha256": "a17587176fe2e609f0fe8aaaeb10badbe28d703753f5cb8f44564ff6dd4a0217",
+      "bytes": 3709
+    },
+    {
+      "file": "table6.csv",
+      "sha256": "6e1444f3741e9a3dfa039a212c87906c380cd98120d4f899497d8d08a731b0bd",
+      "bytes": 5927
+    }
+  ]
+}
