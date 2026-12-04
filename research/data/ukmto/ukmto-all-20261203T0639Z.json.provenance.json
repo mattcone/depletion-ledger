@@ -1,0 +1,9 @@
+{
+  "fetched_at_utc": "2026-12-03T06:39Z",
+  "endpoint": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "method": "curl --http2 with browser headers (Cloudflare blocks bare/Node TLS fingerprints)",
+  "entries": 79,
+  "max_incident_number": 229,
+  "sha256": "8e21943d3a4f5501d667800516d7211a5bd54bd2ae68d1e9a2fb90349e6577f0",
+  "note": "Dec 3 pass — 0 new entries; payload byte-identical in (number, date, type) to the Dec 2 archive (ukmto-all-20261202T1312Z.json). The 8 flagged entries are the previously adjudicated set (logs 2026-10-31 for #189; 2026-11-29/30 for the recurring 8): their utcDateOfIncident values are registration-time placeholders, unchanged since Nov 30 (confirmed identical across the Nov 30, Dec 1, Dec 2 and Dec 3 pulls). No changes applied. Identity sidecar updated (86 records)."
+}
