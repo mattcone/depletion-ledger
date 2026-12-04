@@ -1,0 +1,9 @@
+{
+ "fetched_at_utc": "2026-12-04T13:27Z",
+ "endpoint": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+ "method": "curl --http2 with browser headers (Cloudflare blocks bare/Node TLS fingerprints)",
+ "entries": 80,
+ "max_incident_number": 230,
+ "sha256": "a37243cf86b452cc55a21b4d78c082c3335ae0bc7db6505b338a6d831fb41fae",
+ "note": "Dec 4 pass — +1 new entry: #230 suspicious activity 2026-12-04, Gulf of Oman, vessel unnamed. The 8 previously adjudicated flags (#189, #192-#194, #196, #199, #200, #202) drifted on the API side (placeholder registration-time dates shifted +1-2 days; #202 type attack->suspicious activity) — array values retained, not auto-applied (registration-time placeholders are unstable, documented)."
+}
