@@ -1,0 +1,7 @@
+{
+  "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched": "2026-12-05T13:30Z (Dec 5 morning pass, ~06:30 MST)",
+  "note": "Dec 5 pass. New entries #231-#233 (all 2026-12-05, Gulf of Oman east of Fujairah/Dibba). #230 reclassified suspicious activity -> attack (Update 001: fire caused by unknown projectile, crew injuries). #233 body Update 001 says reclassified to attack (3 crew evacuated to hospital) though the API type field still prints 'suspicious activity' — body wins, array carries attack.",
+  "entries_new": [231, 232, 233],
+  "reclassifications": [{"num": 230, "from": "suspicious activity", "to": "attack"}, {"num": 233, "from": "suspicious activity (field) / attack (body Update 001)", "to": "attack"}]
+}

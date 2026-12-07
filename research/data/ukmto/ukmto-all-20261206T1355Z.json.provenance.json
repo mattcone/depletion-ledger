@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-06T13:46:57+00:00",
+  "sha256": "bd2758937ab45e292920b8605f437a681f123ec912d5ab0324f4734eeec7b45b",
+  "entries": 84,
+  "note": "Dec 6 morning pass (MST) \u2014 read-only diff + #234 review; reclassification flags #189-#202, #233",
+  "file": "ukmto-all-20261206T1355Z.json"
+}

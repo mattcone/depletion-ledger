@@ -6,7 +6,11 @@
 // real observation with a source; `approx: true` marks a source's rounded estimate
 // (e.g. "Brent near $80 on Jun 22") and renders as a hollow marker.
 
-export const DATA_AS_OF = "2026-12-03";
+export const DATA_AS_OF = "2026-12-04";
+// Date of the most recent daily pass — the "Last updated" line. Bumped to the
+// pass date on every pass (Dec 4, 2026); DATA_AS_OF keeps tracking the newest
+// settlement date, which lags until the day's settlement lands.
+export const PASS_DATE = "2026-12-06";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -97,6 +101,7 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-12-01", value: 94.79, tip: "settlement · February contract +$4.35 (4.8%) (Newsquawk/CNBC wire)", note: "February settlement (Newsquawk/CNBC wire wrap; +$4.35, +4.81% vs the February contract's Nov 30 settlement of $90.44 — the Yahoo BZ=F bar closed at 94.79, matching the wire). First settlement of the February contract: the series rolled on Dec 1, so the plotted level sits $0.87 below Nov 30's $95.66 — that gap is the contract roll, not a price move (the February contract itself rose nearly 5% on the day, from a session trough of $90.45 to a high of $95.34, Newsquawk). Up on the IRGC's claim that three tankers struck sea mines near the Strait of Hormuz on Dec 1 — later raised to five for the day, and Iran's navy reported another early Dec 2 (unverified, no ship named; Reuters, Dec 2) — the Saudi-led coalition's report of intercepting missiles and drones over Saudi territory (Dec 1), continued Houthi attacks on Saudi energy infrastructure, and reports that empty-tanker capacity heading to the Gulf is down about 40% since late August (Tankertrackers.com, via Bloomberg, Nov 17; cited by analysts Dec 1)." },
   { date: "2026-12-02", value: 95.33, tip: "settlement · February contract +$0.54 (0.6%) (Newsquawk wire; EFE)", note: "February settlement (Newsquawk crude wrap: +$0.54 at $95.33; corroborated by EFE, Dec 2 — February delivery +0.57% at $95.33; the Yahoo BZ=F bar closed at 92.55, a roll artifact — its high of 96.55 matches the wire's intraday range of $94.62–96.55). Up on the second day of the Hormuz mine claims (five IRGC claims Dec 1, an unverified Iranian-navy claim early Dec 2), India's shipping ministry report of a drone strike on the crude tanker MT Leader (Dec 1) and a projectile strike on the LNG tanker MT Glasgow (Dec 2, UKMTO #229; both crews safe), and the Houthis' standing threat against Saudi Red Sea ports (Reuters, Nov 29; Seatrade, Dec 2)." },
   { date: "2026-12-03", value: 92.94, tip: "settlement · February contract −$2.39 (−2.5%) (Newsquawk wire; CNBC, EFE)", note: "February settlement (Newsquawk crude wrap: −$2.39 at $92.94; the Yahoo BZ=F bar matches). Its biggest one-day drop since Nov 23. Record US crude output and a build in US stocks outweighed the tanker attacks around the strait (CNBC, Dec 3): the EIA put output at a record 14.09M b/d in the week to Nov 27, the sixth straight record week, with commercial crude stocks up 3.3M barrels (EIA, Dec 2). The drop came despite the IRGC's Dec 3 claim that another tanker hit a mine and the NYT's report that US strikes along the strait have come almost every other day for 10 days (NYT, Dec 2)." },
+  { date: "2026-12-04", value: 91.63, tip: "settlement · February contract −$1.31 (−1.4%) (Newsquawk wire; Reuters, CNBC)", note: "February settlement (Newsquawk crude wrap: −$1.31 at $91.63; Reuters and CNBC corroborate — the Yahoo BZ=F bar matches). For the week: Brent −4% (Reuters). Down on the weak November jobs report (−6,000 vs +90,000 expected) and higher US stocks (EIA, Dec 2), which outweighed the continuing Iranian attacks on tankers in the strait and Houthi attacks on Saudi energy infrastructure (Reuters). Vortexa preliminary data: Gulf crude, condensate and product loadings in November were above 80% of prewar levels, down slightly from October (via Reuters, Dec 4)." },
 ];
 export const brentMonthlyAvgs = [
   { month: "Mar", value: 103.0, src: "EIA" },
@@ -224,6 +229,7 @@ export const wtiWeekly: SeriesPoint[] = [
   { date: "2026-12-01", value: 86.41, note: "January settlement (Newsquawk/CNBC wire wrap; +$4.01, +4.87% vs Nov 30 — the Yahoo CL=F bar closed at 86.41, matching the wire). Up nearly 5% — from a session trough of $82.29 to a high of $87.09 (Newsquawk) — on the IRGC's claim that three tankers struck sea mines near the Strait of Hormuz on Dec 1 (later raised to five for the day, and Iran's navy reported another early Dec 2; unverified, no ship named; Reuters, Dec 2), the Saudi-led coalition's report of intercepting missiles and drones (Dec 1), continued Houthi attacks on Saudi energy infrastructure, and strong US data (JOLTS job openings and the ISM manufacturing survey — the same data that pushed the 10-yr back above 5%). WTI keeps tracking the January contract (final trading day Dec 21); the Brent series is on the February contract, so no same-month basis is quoted." },
   { date: "2026-12-02", value: 86.99, note: "January settlement (InvestingLive wire; +$0.58, +0.7% vs Dec 1 — the Yahoo CL=F bar closed at 87.04, matching the wire). Up on the second day of the Hormuz mine claims: UKMTO reported an LNG tanker, named by India as the Liberia-flagged MT GLASGOW, struck by an unknown projectile while leaving the strait on Dec 2 (UKMTO #229 — two Indian seafarers aboard, the whole crew safe, confirmed by India's shipping minister), India's government said a drone struck the Liberia-flagged crude tanker MT LEADER exiting the strait on Dec 1 (10 Indian seafarers, safe; no UKMTO warning for it), and Iran's navy claimed another tanker hit a mine early Dec 2 (unverified; it's unclear whether it overlaps with the IRGC's five Dec 1 claims). WTI keeps tracking the January contract (final trading day Dec 21); the Brent series is on the February contract, so no same-month basis is quoted." },
   { date: "2026-12-03", value: 84.36, note: "January settlement (Newsquawk wire; −$2.63, −3.0% from Dec 2; the Yahoo CL=F bar matches). Down about 3% on record US crude output (14.09M b/d in the week to Nov 27) and a 3.3M-barrel crude build (EIA, Dec 2), which outweighed the tanker risks (CNBC, Reuters, EFE). WTI tracks the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
+  { date: "2026-12-04", value: 83.15, note: "January settlement (Newsquawk crude wrap; −$1.21, −1.43% vs Dec 3 — the Yahoo CL=F bar closed at 83.15, matching the wire). Down on a disappointing US employment report (November employment fell by 6,000, against an expected +90,000 — Reuters) and higher US crude and fuel inventories (EIA, Dec 2), which outweighed continued Iranian attacks on tankers around the strait; 'the market continues to take tension in the Middle East in stride' (Again Capital's Kilduff, via Reuters). For the week, WTI was little changed: up 7 cents from the Nov 27 settlement of $83.08 (Reuters rounds it to +0.2%). WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
 ];
 
 // ---------- US retail gasoline, $/gal — EIA weekly (verified); AAA daily Sep 10–14
@@ -351,6 +357,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-02", value: 3.4961, note: "AAA release, Dec 2" },
   { date: "2026-12-03", value: 3.5028, note: "AAA release, Dec 3" },
   { date: "2026-12-04", value: 3.4956, note: "AAA release, Dec 4" },
+  { date: "2026-12-06", value: 3.4796, note: "AAA release, Dec 6 (Dec 5 unobserved — site 403)" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -453,6 +460,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-02", value: 5.5961, note: "AAA — thirty-sixth straight decline" },
   { date: "2026-12-03", value: 5.5693, note: "AAA — thirty-seventh straight decline" },
   { date: "2026-12-04", value: 5.5425, note: "AAA — thirty-eighth straight decline" },
+  { date: "2026-12-06", value: 5.4939, note: "AAA — down from Dec 4's 5.5425 (Dec 5 unobserved — site 403)" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -519,7 +527,7 @@ export const dieselRiseStreak = (() => {
   return n;
 })();
 export const stats = [
-  { label: "Brent", value: "$92.94", sub: "Dec 3 settlement · February contract · −$2.39 (−2.5%) as record US output and a stock build outweighed tanker risks (EIA, CNBC) · series rolled to February on Dec 1" },
+  { label: "Brent", value: "$91.63", sub: "Dec 4 settlement · February contract · −$1.31 (−1.4%) as weak US jobs and a stock build outweighed tanker risks (Reuters) · −4% on the week · series rolled to February on Dec 1" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
   { label: "SPR", value: "270.5M", sub: "Nov 27 · down 3.0M on the week · down 145.0M from pre-war 415.4M · lower than any month-end since Jul 1982 (EIA)" },
@@ -856,17 +864,25 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "Fighting around the strait is the heaviest since summer. US jets have struck Iranian sites there almost every other day for 10 days, US officials told the NYT (Dec 2); the Pentagon called most of the report inaccurate. Iran's parliament speaker said Dec 1 that if Iran can't export Gulf oil, nobody else can (Al Jazeera, Reuters).", why: "Watch whether attacks spread to other Gulf states' oil exports and whether the US resumes wider strikes; Trump has said he's inclined to after the new year if there's no deal." },
-      { item: "Tanker attacks remain near their wartime high: at least 18 crude tankers were hit in November, against 19 in October (Washington Institute, via Reuters). Iran has claimed at least eight mine strikes since Nov 30 without naming a ship; CENTCOM says the main lanes are clear. Confirmed hits include the MT Leader (Dec 1) and the LNG tanker MT Glasgow (Dec 2); both crews are safe (Reuters).", why: "Watch whether a mine claim is confirmed and whether the IRGC acts on its Dec 1 threat to counter the US blockade." },
+      { item: "The US is investigating whether friendly fire downed the F-16 lost off Oman on Dec 4, but hasn't ruled out a surface-to-air missile (US officials to CBS, NBC and CNN, Dec 5). The pilot was rescued. Iran's military command said another US jet shot it down.", why: "Watch the investigation's findings and whether the US retaliates." },
+      { item: "Tanker attacks are near their wartime high: at least 18 crude tankers were hit in November (Washington Institute, via Reuters). Five were attacked off the UAE coast Dec 4–6, three of them at anchor, with crew injured on two (UKMTO #230–#234). The IRGC said Dec 5 that five tankers caught fire after “violating the blockade”; it named none.", why: "Watch whether a mine claim is confirmed and whether the IRGC acts on its threat to counter the US blockade." },
       { item: "Traffic through the strait is thin. Windward counted about 11 crossings on Dec 3, nine with tracking off (Engine Online, Dec 4). Kpler's last volume count, 5.66M b/d in the week to Nov 11, was 67% below pre-war.", why: "Watch for Kpler's next strait count, the first since Nov 13." },
-      { item: "The Houthis have attacked Saudi Arabia repeatedly since Nov 12, including a Nov 26 strike on Aramco's Jazan refinery that killed a worker (Saudi Energy Ministry). On Nov 30, they sent a ceasefire proposal through Oman (Al Jazeera).", why: "Watch whether Saudi Arabia takes up the proposal." },
+      { item: "OPEC+ is still split over 2027 quotas. Iraq wants its quota raised to 5.9M b/d from 4.431M and rejects the capacity assessment behind the new baselines (Reuters, Dec 4).", why: "Watch whether the dispute deepens before the June deadline." },
+      { item: "The Houthis keep attacking Saudi Arabia: a ballistic missile hit a pier at Farasan port on Dec 5, causing limited damage (coalition, via Arab News). They sent a ceasefire proposal through Oman on Nov 30 (Al Jazeera).", why: "Watch whether Saudi Arabia takes up the proposal." },
+      { item: "Israel may get a new government. Former army chief Gadi Eisenkot rejected Netanyahu's unity offer and says he'll bring a government to a vote next week. His mandate runs out at midnight tonight, Dec 6, unless President Herzog extends it, by up to 14 days (Al Jazeera, Axios).", why: "Watch whether a new government changes Israel's approach to Iran." },
     ],
   },
   {
     when: "Dec 8–10",
     items: [
-      { item: "The Fed meets Dec 8–9, and November CPI is due Dec 10. The 10-year yield has closed above 5% three days running (5.076% on Dec 3).", why: "Watch the Fed's outlook and whether the 10-year holds above 5%." },
+      { item: "The Fed meets Dec 8–9, and November CPI is due Dec 10. November payrolls fell 6,000, against 90,000 expected (BLS, Dec 4). The 10-year yield closed at 5.022% on Dec 4, its fourth straight close above 5%.", why: "Watch the Fed's outlook and whether the 10-year holds above 5%." },
       { item: "The weekly EIA report (week ending Dec 4) is due Dec 9 at 10:30 a.m. ET. The last one put the SPR at 270.5M barrels after a 3.0M draw, and distillate stocks 6.5% below last year.", why: "Watch whether the SPR keeps falling by about 430,000 b/d." },
+    ],
+  },
+  {
+    when: "Dec 31",
+    items: [
+      { item: "CIA Director John Ratcliffe said Dec 5 that “at the end of December, there will be no more. The last drops of Iranian oil that were outside the blockade will be gone, meaning they have no income from oil for the first time in 47 years” (Reagan National Defense Forum, via NBC).", why: "Watch whether Iran's exports actually stop by year-end." },
     ],
   },
 ];
@@ -923,7 +939,7 @@ export const russiaCurrentSpread = { date: "2026-11-15", low: 45, high: 80 };
 // Gazprom Neftekhim Salavat (Oct 8), Omsk ~440 kb/d — second hit (Oct 8), Lukoil
 // Ukhta (Oct 9), Ryazan — repeat strike (Oct 15), Surgut-district condensate plant
 // (Oct 16). See the Oct 24 log.
-const russiaStrikeWindow = { start: "Oct 24", end: "Dec 3" };
+const russiaStrikeWindow = { start: "Oct 24", end: "Dec 4" };
 // Labels shortened Dec 4 at the user's request; sourcing for each entry is in the
 // daily logs and the git history (commit a723831 has the long labels).
 const russiaStruckRefineries = [
@@ -1245,6 +1261,7 @@ export const treasury10y: Y10Pt[] = [
   { date: "2026-12-01", value: 5.054, note: "session close (Yahoo ^TNX; O 5.004 / H 5.060 / L 4.988 / C 5.054, last trade 19:59 UTC) · back above 5% — first close above 5% since Nov 19 (5.052), up ~13bp on the day on strong job-openings and manufacturing data (JOLTS and ISM, Dec 1; Babypips) — the same data that helped lift crude. (The Fed's H.15 constant-maturity value for Dec 1 is not yet posted at this pass)" },
   { date: "2026-12-02", value: 5.076, note: "session close (Yahoo ^TNX; O 5.048 / H 5.089 / L 5.044 / C 5.076, last trade 19:53 UTC) · second straight close above 5% — up ~2.2bp on the day as crude held its gains on the Hormuz mine claims (The Fed's H.15 constant-maturity value for Dec 2 is not yet posted at this pass)" },
   { date: "2026-12-03", value: 5.076, note: "session close (Yahoo ^TNX; O 5.024 / H 5.097 / L 5.020 / C 5.076) · third straight close above 5% — flat on the day (Dec 2 close 5.076) while crude fell on record US production (The Fed's H.15 constant-maturity value for Dec 3 is not yet posted at this pass)" },
+  { date: "2026-12-04", value: 5.022, note: "session close (Yahoo ^TNX; O 5.078 / H 5.078 / L 4.996 / C 5.022) · fourth straight close above 5% — down ~5bp on the day (Dec 3 close 5.076) after the weak November employment report (−6,000 vs +90,000 expected), which 'cast doubt on whether the Fed would continue to raise rates next year' (Reuters; CNBC reported the 10-yr dipping 6bp to 5.016 intraday). (The Fed's H.15 constant-maturity value for Dec 4 is not yet posted at this pass)" },
 ];
 export const treasuryPreWar = 3.97; // week of Feb 27, before the closure
 export const treasuryTestLevel = 4.8; // "the high reached in January 2025" — the level strategists watch (CNBC, Sep 7)
@@ -1672,7 +1689,11 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 227, type: "attack", date: "2026-11-28" },
   { num: 228, type: "attack", date: "2026-11-27" },
   { num: 229, type: "attack", date: "2026-12-02" },
-  { num: 230, type: "suspicious activity", date: "2026-12-04" },
+  { num: 230, type: "attack", date: "2026-12-04" },
+  { num: 231, type: "attack", date: "2026-12-05" },
+  { num: 232, type: "attack", date: "2026-12-05" },
+  { num: 233, type: "attack", date: "2026-12-05" },
+  { num: 234, type: "attack", date: "2026-12-06" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1683,7 +1704,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-04";
+export const ukmtoCoverageEnd = "2026-12-06";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.
