@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-04";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 4, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-06";
+export const PASS_DATE = "2026-12-07";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -358,6 +358,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-03", value: 3.5028, note: "AAA release, Dec 3" },
   { date: "2026-12-04", value: 3.4956, note: "AAA release, Dec 4" },
   { date: "2026-12-06", value: 3.4796, note: "AAA release, Dec 6 (Dec 5 unobserved — site 403)" },
+  { date: "2026-12-07", value: 3.4789, note: "AAA release, Dec 7 (Dec 5 unobserved — site 403)" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -461,6 +462,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-03", value: 5.5693, note: "AAA — thirty-seventh straight decline" },
   { date: "2026-12-04", value: 5.5425, note: "AAA — thirty-eighth straight decline" },
   { date: "2026-12-06", value: 5.4939, note: "AAA — down from Dec 4's 5.5425 (Dec 5 unobserved — site 403)" },
+  { date: "2026-12-07", value: 5.4609, note: "AAA — down from Dec 6's 5.4939 (Dec 5 unobserved — site 403)" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -864,12 +866,12 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "The US is investigating whether friendly fire downed the F-16 lost off Oman on Dec 4, but hasn't ruled out a surface-to-air missile (US officials to CBS, NBC and CNN, Dec 5). The pilot was rescued. Iran's military command said another US jet shot it down.", why: "Watch the investigation's findings and whether the US retaliates." },
-      { item: "Tanker attacks are near their wartime high: at least 18 crude tankers were hit in November (Washington Institute, via Reuters). Five were attacked off the UAE coast Dec 4–6, three of them at anchor, with crew injured on two (UKMTO #230–#234). The IRGC said Dec 5 that five tankers caught fire after “violating the blockade”; it named none.", why: "Watch whether a mine claim is confirmed and whether the IRGC acts on its threat to counter the US blockade." },
+      { item: "Another US aircraft likely downed the F-16 lost off Oman on Dec 4, CENTCOM's preliminary assessment found. The Pentagon calls it “incorrect targeting” and said Dec 6 it will stop using the term “friendly fire” (CNBC, UPI). The pilot was rescued.", why: "Watch the investigation's full findings." },
+      { item: "Tanker attacks are near their wartime high: at least 18 crude tankers were hit in November (Washington Institute, via Reuters). Five more were attacked off the UAE coast Dec 4–6 (UKMTO #230–#234). The IRGC claimed Dec 5 that five tankers caught fire after “violating the blockade” but named none. On Dec 6, a US aircraft disabled the LPG tanker Fogas as it tried to run the US blockade (CENTCOM).", why: "Watch whether a mine claim is confirmed and whether the IRGC acts on its threat to counter the US blockade." },
       { item: "Traffic through the strait is thin. Windward counted about 11 crossings on Dec 3, nine with tracking off (Engine Online, Dec 4). Kpler's last volume count, 5.66M b/d in the week to Nov 11, was 67% below pre-war.", why: "Watch for Kpler's next strait count, the first since Nov 13." },
       { item: "OPEC+ is still split over 2027 quotas. Iraq wants its quota raised to 5.9M b/d from 4.431M and rejects the capacity assessment behind the new baselines (Reuters, Dec 4).", why: "Watch whether the dispute deepens before the June deadline." },
       { item: "The Houthis keep attacking Saudi Arabia: a ballistic missile hit a pier at Farasan port on Dec 5, causing limited damage (coalition, via Arab News). They sent a ceasefire proposal through Oman on Nov 30 (Al Jazeera).", why: "Watch whether Saudi Arabia takes up the proposal." },
-      { item: "Israel may get a new government. Former army chief Gadi Eisenkot rejected Netanyahu's unity offer and says he'll bring a government to a vote next week. His mandate runs out at midnight tonight, Dec 6, unless President Herzog extends it, by up to 14 days (Al Jazeera, Axios).", why: "Watch whether a new government changes Israel's approach to Iran." },
+      { item: "Former army chief Gadi Eisenkot told President Herzog on Dec 6, hours before his deadline, that he has formed an emergency government to replace Netanyahu's. It's a minority coalition, and the Knesset must vote on it by Sunday. His party said Dec 7 that he “would support a joint Israeli-American military operation in Iran” (Times of Israel, Al Jazeera).", why: "Watch the vote and whether a new government changes Israel's approach to Iran." },
     ],
   },
   {
@@ -882,7 +884,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Dec 31",
     items: [
-      { item: "CIA Director John Ratcliffe said Dec 5 that “at the end of December, there will be no more. The last drops of Iranian oil that were outside the blockade will be gone, meaning they have no income from oil for the first time in 47 years” (Reagan National Defense Forum, via NBC).", why: "Watch whether Iran's exports actually stop by year-end." },
+      { item: "CIA Director John Ratcliffe said Dec 5 that by the end of December, “the last drops of Iranian oil that were outside the blockade will be gone,” leaving Iran with no oil income for the first time in 47 years (NBC).", why: "Watch whether Iran's exports actually stop by year-end." },
     ],
   },
 ];
@@ -1694,6 +1696,7 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 232, type: "attack", date: "2026-12-05" },
   { num: 233, type: "attack", date: "2026-12-05" },
   { num: 234, type: "attack", date: "2026-12-06" },
+  { num: 235, type: "advisory", date: "2026-12-06" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1704,7 +1707,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-06";
+export const ukmtoCoverageEnd = "2026-12-07";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

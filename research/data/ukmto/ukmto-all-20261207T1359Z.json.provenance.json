@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-07T13:59:19.465186+00:00",
+  "sha256": "d238ebed3f63e5635c6a7a663c5f3c4dd623636c596965ede9a97241a87fc4e3",
+  "entries": 85,
+  "note": "Dec 7 re-fetch (external review request): the 06:36 UTC payload that added advisory #235 was written to /tmp only and cleaned up before archiving; this fresh fetch carries the same #235 entry (no new entries since)",
+  "file": "ukmto-all-20261207T1359Z.json"
+}
