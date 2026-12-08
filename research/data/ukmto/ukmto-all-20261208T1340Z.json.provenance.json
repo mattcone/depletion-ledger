@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-08T13:40:26.337745+00:00",
+  "sha256": "6b6d130ff4b3262b9ced1dcb615b01ff4f854dec09b8836523f8977f1071656f",
+  "entries": 88,
+  "note": "Dec 8 daily pass fetch (06:40 MST). Carried +3 new entries (#236, #237, #238); all 9 flagged corrections (7 date shifts, 2 type reclassifications) were verified against this payload and applied to crisis.ts. Identity sidecar updated to 95 records.",
+  "file": "ukmto-all-20261208T1340Z.json"
+}

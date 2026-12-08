@@ -96,6 +96,25 @@ const RECONCILED_DATES = {
   166: { local: "2026-10-11", apiPlaceholder: "2026-10-12" },
   172: { local: "2026-10-13", apiPlaceholder: "2026-10-14" },
   173: { local: "2026-10-13", apiPlaceholder: "2026-10-14" },
+  // #189/#192–#194/#196/#199/#200 (adjudicated Oct 31 – Nov 12; see the
+  // crisis.ts comment block and logs 2026-10-31 / 2026-11-02 / 2026-11-29):
+  // time-late reports — the API's utcDateOfIncident is the registration
+  // timestamp, stable in every archived pull since each record first
+  // appeared. #189/#192: the warning PDF faces print the incident dates
+  // (28 Oct / 1 Nov); #193: wire accounts date the incident 20:20 UTC
+  // Nov 1; #194: the re-slot overwrote the field with the registration
+  // timestamp (incident 2 Nov); #196: Reuters/AP date the incident
+  // Nov 4 23:20 UTC; #199/#200: time-late, incidents Nov 7, registered
+  // Nov 8. Suppression is scoped to the exact reviewed pairs (as above);
+  // any other API movement re-flags. Added Dec 8 after the Dec 8 pass
+  // wrongly applied the API dates over the adjudicated rows.
+  189: { local: "2026-10-28", apiPlaceholder: "2026-10-30" },
+  192: { local: "2026-11-01", apiPlaceholder: "2026-11-02" },
+  193: { local: "2026-11-01", apiPlaceholder: "2026-11-02" },
+  194: { local: "2026-11-02", apiPlaceholder: "2026-11-03" },
+  196: { local: "2026-11-04", apiPlaceholder: "2026-11-05" },
+  199: { local: "2026-11-07", apiPlaceholder: "2026-11-08" },
+  200: { local: "2026-11-07", apiPlaceholder: "2026-11-08" },
   // #228 (Dec 1): time-late report posted Nov 30; the API's
   // utcDateOfIncident (2026-11-30T14:20Z, ~6 min after utcDateCreated) is a
   // registration timestamp — Warning 228-26 prints incident date 27 Nov
