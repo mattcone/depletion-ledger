@@ -1,6 +1,6 @@
 {
- "generated": "2026-09-19",
- "generated_by": "World stocks panels, Phase 1 + Phase 2 (benchmarks, persistence baseline, forecast records) + Phase 3 scenarios v2026-09-17; corridor-lapses extended to Dec 2027 as conditional version v2026-09-18 (fixed-total-disruption reading, P2+C0); standoff redefined as candidate A (no net Gulf recovery; research page /research/standoff-recovery) as version v2026-09-19 \u2014 the v2026-09-17/18 records are preserved for scoring. See research/world-stocks-research.md and research/stress-test/.; STEO Oct 2026 edition record added 2026-10-06 (Oct 6 pass); v2 scenario records (v2026-10-15) added 2026-10-15 following the September audit \u2014 rebased to the STEO Oct 6 2026 edition, starting at the observed September (rebase_start 2026-09/-509); the v2026-09-19 records are preserved for scoring; STEO Nov 2026 edition record added 2026-11-10 (Nov 10 evening pass)",
+ "generated": "2026-12-09",
+ "generated_by": "World stocks panels, Phase 1 + Phase 2 (benchmarks, persistence baseline, forecast records) + Phase 3 scenarios v2026-09-17; corridor-lapses extended to Dec 2027 as conditional version v2026-09-18 (fixed-total-disruption reading, P2+C0); standoff redefined as candidate A (no net Gulf recovery; research page /research/standoff-recovery) as version v2026-09-19 \u2014 the v2026-09-17/18 records are preserved for scoring. See research/world-stocks-research.md and research/stress-test/.; STEO Oct 2026 edition record added 2026-10-06 (Oct 6 pass); v2 scenario records (v2026-10-15) added 2026-10-15 following the September audit \u2014 rebased to the STEO Oct 6 2026 edition, starting at the observed September (rebase_start 2026-09/-509); the v2026-09-19 records are preserved for scoring; STEO Nov 2026 edition record added 2026-11-10 (Nov 10 evening pass); STEO Dec 2026 edition record added 2026-12-09 (Dec 9 pass) \u2014 anchored to the Oct 2026 IEA cumulative (\u2212462 mb); the Nov 2026 edition record's Oct 2026 outcome recorded from the IEA OMR, November 2026 ed (published 2026-11-13); OECD on-land series re-revised Jan\u2013Jul 2026 and extended through Aug 2026 (API pull 2026-12-09)",
  "conventions": {
   "sign": "positive = stocks increased; negative = stocks decreased",
   "status": {
@@ -634,73 +634,83 @@
     },
     {
      "period": "2026-01",
-     "value": 4037.0,
+     "value": 4037.2,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 4037.0 mb (retrieved 2026-09-17); updated to the value returned in the Dec 9, 2026 API pull (raw 4037.233947). Rounded to 0.1 mb."
     },
     {
      "period": "2026-02",
-     "value": 4058.6,
+     "value": 4058.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 4058.6 mb (retrieved 2026-09-17); updated to the value returned in the Dec 9, 2026 API pull (raw 4058.874653). Rounded to 0.1 mb."
     },
     {
      "period": "2026-03",
-     "value": 4025.8,
+     "value": 4025.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 4025.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 9, 2026 API pull (raw 4025.916367). Rounded to 0.1 mb."
     },
     {
      "period": "2026-04",
-     "value": 3906.6,
+     "value": 3905.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-11-05",
-     "note": "EIA revised this value from 3905.5 mb (retrieved 2026-09-17); updated to the value returned in the July 2026 API pull on 2026-11-05. Rounded to 0.1 mb."
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 3906.6 mb (retrieved 2026-11-05); updated to the value returned in the Dec 9, 2026 API pull (raw 3905.801816). Rounded to 0.1 mb."
     },
     {
      "period": "2026-05",
-     "value": 3844.3,
+     "value": 3843.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-11-05",
-     "note": "EIA revised this value from 3854.1 mb (retrieved 2026-09-17; the Oct 15 API response was 3853.678243); updated to the value returned in the July 2026 API pull on 2026-11-05. Rounded to 0.1 mb."
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 3844.3 mb (retrieved 2026-11-05); updated to the value returned in the Dec 9, 2026 API pull (raw 3843.788243). Rounded to 0.1 mb."
     },
     {
      "period": "2026-06",
-     "value": 3786.4,
+     "value": 3785.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-11-05",
-     "note": "EIA revised this value from 3781.8 mb (retrieved 2026-10-15; raw API value 3781.782725); updated to the value returned in the July 2026 API pull on 2026-11-05. Rounded to 0.1 mb."
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 3786.4 mb (retrieved 2026-11-05); updated to the value returned in the Dec 9, 2026 API pull (raw 3785.942725). Rounded to 0.1 mb."
     },
     {
      "period": "2026-07",
-     "value": 3810.0,
+     "value": 3808.6,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-11-05",
-     "note": "Raw API value 3809.996650, rounded to 0.1 as the stored series. Pulled 2026-11-05 \u2014 the latest month available; extends the series through July 2026. Compared with the revised June value, stocks rose 23.6 mb month over month. April\u2013June were revised in this pull; prior values and retrieval dates are retained in their point notes."
+     "retrieved": "2026-12-09",
+     "note": "EIA revised this value from 3810.0 mb (retrieved 2026-11-05; raw 3809.996650); updated to the value returned in the Dec 9, 2026 API pull (raw 3808.61265). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2026-08",
+     "value": 3825.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-09",
+     "note": "Raw API value 3825.050566, rounded to 0.1 as the stored series. Pulled 2026-12-09 \u2014 the latest month available; extends the series through August 2026. Compared with the revised July value, stocks rose 16.4 mb month over month. The whole 2026 series was re-revised in this pull (Jan\u2013Jul all moved); prior values and retrieval dates are retained in their point notes."
     }
    ]
   },
@@ -1220,7 +1230,7 @@
      "source_url": "https://www.iea.org/reports/oil-market-report-november-2026",
      "published": "IEA OMR, November 2026 ed (published 13 Nov 2026)",
      "retrieved": "2026-11-13",
-     "note": "Nov 2026 ed public page (retrieved 2026-11-13): 'Observed global stocks have fallen by a cumulative 462 mb since the start of the war' — the war began Feb 28, the same end-February anchor the Oct ed used ('509 mb below end-February levels' by end-Sep). October observed change +52 mb (+1.7 mb/d) — the first increase since June. The 5 mb gap vs the value chained from the Oct ed (−509 + 52 = −457) is most plausibly the Nov ed's revision of the September point (the Oct ed itself revised prior months by ~8 mb); the paywalled PDF should confirm the month-by-month detail."
+     "note": "Nov 2026 ed public page (retrieved 2026-11-13): 'Observed global stocks have fallen by a cumulative 462 mb since the start of the war' \u2014 the war began Feb 28, the same end-February anchor the Oct ed used ('509 mb below end-February levels' by end-Sep). October observed change +52 mb (+1.7 mb/d) \u2014 the first increase since June. The 5 mb gap vs the value chained from the Oct ed (\u2212509 + 52 = \u2212457) is most plausibly the Nov ed's revision of the September point (the Oct ed itself revised prior months by ~8 mb); the paywalled PDF should confirm the month-by-month detail."
     }
    ],
    "residual_check": {
@@ -1929,18 +1939,18 @@
      "target_monthly_mb": -75.33752524999971,
      "target_cumulative_mb": -726.2521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -2261,18 +2271,18 @@
      "target_monthly_mb": -20.79822253485,
      "target_cumulative_mb": -615.9269935528499,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -2594,18 +2604,18 @@
      "target_monthly_mb": 52.3981795887,
      "target_cumulative_mb": -483.8021006769,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
       "revisions": 0,
-      "published_date": null
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -2877,7 +2887,7 @@
    ],
    "model_version": "world-stocks phase 2",
    "assumptions": "monthly change = (papr_world \u2212 patc_world) \u00d7 calendar days; site sign convention",
-   "outcome_status": "open \u2014 the first scoreable outcome (Sep 2026) was published before this edition's issue (IEA OMR, October 2026, published 2026-10-14) and is recorded on the first target; the next scoreable outcome (Oct 2026) is unpublished, the Nov 2026 OMR publishes it. Append outcomes to targets as editions publish. NOTE: the 2026-09 and 2026-10 targets are EIA retrospective estimates (\"actuals\" in the Nov edition's own data; last historical month 202610), not prospective forecasts \u2014 score them as estimate-vs-observation and keep them separate from genuine prospective forecast skill; the first prospective EIA score is 2026-11 (Dec 2026 OMR).",
+   "outcome_status": "open \u2014 the first scoreable outcome (Sep 2026) was published before this edition's issue (IEA OMR, October 2026, published 2026-10-14) and is recorded on the first target; the Oct 2026 outcome was recorded from the IEA OMR, November 2026 ed (published 2026-11-13: +52 mb monthly, cumulative \u2212462 mb). The next scoreable outcome (Nov 2026) is unpublished; the Dec 2026 OMR publishes it. Append outcomes to targets as editions publish. NOTE: the 2026-09 and 2026-10 targets are EIA retrospective estimates (\"actuals\" in the Nov edition's own data; last historical month 202610), not prospective forecasts \u2014 score them as estimate-vs-observation and keep them separate from genuine prospective forecast skill; the first prospective EIA score is 2026-11 (Dec 2026 OMR).",
    "outcome_policy": "score against outcome_first_release only \u2014 the figure as first published in the source edition. If a later edition revises the outcome, update outcome_latest (and increment its revisions counter) but leave outcome_first_release frozen, so historical revisions cannot distort the score.",
    "issued_at": "2026-11-10T17:00:00-07:00",
    "issued_at_note": "finalized during the Nov 10 evening pass, after the release posted (workbook fetched ~16:18 MDT; workbook dataprep timestamp 9 Nov 16:21)",
@@ -2926,18 +2936,18 @@
      "target_monthly_mb": -47.666666666666664,
      "target_cumulative_mb": -602.3333333333334,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -3258,18 +3268,18 @@
      "target_monthly_mb": -52.087525249999715,
      "target_cumulative_mb": -695.5021435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -3595,18 +3605,18 @@
      "target_monthly_mb": -59.837525249999715,
      "target_cumulative_mb": -680.7521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -3932,18 +3942,18 @@
      "target_monthly_mb": -261.3375252499997,
      "target_cumulative_mb": -1002.2521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -4092,18 +4102,18 @@
      "target_monthly_mb": -52.087525249999715,
      "target_cumulative_mb": -695.5021435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -4432,18 +4442,18 @@
      "target_monthly_mb": -59.837525249999715,
      "target_cumulative_mb": -680.7521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -4772,18 +4782,18 @@
      "target_monthly_mb": -261.3375252499997,
      "target_cumulative_mb": -1002.2521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -5114,18 +5124,18 @@
      "target_monthly_mb": -52.087525249999715,
      "target_cumulative_mb": -695.5021435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -5453,18 +5463,18 @@
      "target_monthly_mb": -61.60321859999982,
      "target_cumulative_mb": -664.9141082999995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -5792,18 +5802,18 @@
      "target_monthly_mb": -261.3375252499997,
      "target_cumulative_mb": -1002.2521435099995,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -6113,18 +6123,18 @@
      "target_monthly_mb": -20.7982223999999,
      "target_cumulative_mb": -529.7982223999999,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -6439,18 +6449,18 @@
      "target_monthly_mb": -45.62612239999986,
      "target_cumulative_mb": -554.6261223999999,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -6765,18 +6775,18 @@
      "target_monthly_mb": -206.7982223999999,
      "target_cumulative_mb": -715.7982223999999,
      "outcome_first_release": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
      },
      "outcome_latest": {
-      "monthly_mb": null,
-      "monthly_published": null,
-      "cumulative_mb": null,
-      "cumulative_published": null,
-      "revisions": 0,
-      "published_date": null
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 1,
+      "published_date": "2026-11-13"
      }
     },
     {
@@ -7059,6 +7069,338 @@
     "value_mb": -509
    },
    "rebase_start_note": "v2 rebase: the cumulative restarts from the observed rebase_start month; the record's anchor is the shared frozen chart zero. Forecast months run strictly after rebase_start."
+  },
+  {
+   "record_id": "steo-2026-12-global-observed",
+   "issued": "2026-12-08",
+   "issued_before_outcome": true,
+   "type": "agency-projection",
+   "agency": "EIA",
+   "release": "STEO, released 8 Dec 2026 (workbook generated 3 Dec 2026; modeling and analysis completed 3 Dec 2026)",
+   "scope": "global \u2014 EIA world total, all liquids, balance-implied (production \u2212 consumption). Anchored to the IEA's cumulative observed level for visual comparison only; EIA's coverage is broader than the IEA's observed pool, and a balance-implied path is not a forecast of IEA observed stocks. Scores against the IEA series must carry that coverage mismatch. The first three targets (Sep\u2013Nov 2026) are EIA actuals in this edition (last historical month 202611); the Dec 2026 edition re-revised every 2026 month \u2014 its October actual is a 2.8 mb/d net build (revised up from the 1.7 mb/d build in the Nov edition) and its November actual a 0.7 mb/d net build. The forecast is a return to persistent builds from December 2026 through 2027.",
+   "anchor": {
+    "period": "2026-08",
+    "value_mb": -507,
+    "basis": "IEA OMR Sep 2026 web: cumulative change in global observed stocks since end-Feb 2026"
+   },
+   "targets": [
+    {
+     "period": "2026-09",
+     "target_monthly_mb": -25.376780955300003,
+     "target_cumulative_mb": -532.3767809553,
+     "outcome_first_release": {
+      "monthly_mb": -10,
+      "monthly_published": "IEA OMR, October 2026 (published 2026-10-14)",
+      "cumulative_mb": -509,
+      "cumulative_published": "IEA OMR, October 2026 (published 2026-10-14)"
+     },
+     "outcome_latest": {
+      "monthly_mb": -10,
+      "monthly_published": "IEA OMR, October 2026 (published 2026-10-14)",
+      "cumulative_mb": -509,
+      "cumulative_published": "IEA OMR, October 2026 (published 2026-10-14)",
+      "revisions": 1,
+      "published_date": "2026-10-14"
+     }
+    },
+    {
+     "period": "2026-10",
+     "target_monthly_mb": 86.8515294462,
+     "target_cumulative_mb": -445.5252515091,
+     "outcome_first_release": {
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)"
+     },
+     "outcome_latest": {
+      "monthly_mb": 52,
+      "monthly_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "cumulative_mb": -462,
+      "cumulative_published": "IEA OMR, November 2026 (published 2026-11-13)",
+      "revisions": 0,
+      "published_date": "2026-11-13"
+     }
+    },
+    {
+     "period": "2026-11",
+     "target_monthly_mb": 21.200416331400003,
+     "target_cumulative_mb": -424.3248351777,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2026-12",
+     "target_monthly_mb": 3.031837212214,
+     "target_cumulative_mb": -421.292997965486,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-01",
+     "target_monthly_mb": 98.79105173549999,
+     "target_cumulative_mb": -322.501946229986,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-02",
+     "target_monthly_mb": 46.231137794800006,
+     "target_cumulative_mb": -276.270808435186,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-03",
+     "target_monthly_mb": 111.27864877340001,
+     "target_cumulative_mb": -164.992159661786,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-04",
+     "target_monthly_mb": 118.821749634,
+     "target_cumulative_mb": -46.17041002778599,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-05",
+     "target_monthly_mb": 146.5873170641,
+     "target_cumulative_mb": 100.41690703631402,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-06",
+     "target_monthly_mb": 90.41030286899999,
+     "target_cumulative_mb": 190.82720990531402,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-07",
+     "target_monthly_mb": 119.072020768,
+     "target_cumulative_mb": 309.89923067331404,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-08",
+     "target_monthly_mb": 127.04702594759999,
+     "target_cumulative_mb": 436.946256620914,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-09",
+     "target_monthly_mb": 105.87367401600001,
+     "target_cumulative_mb": 542.819930636914,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-10",
+     "target_monthly_mb": 162.8610798386,
+     "target_cumulative_mb": 705.6810104755141,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-11",
+     "target_monthly_mb": 152.538156048,
+     "target_cumulative_mb": 858.2191665235141,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    },
+    {
+     "period": "2027-12",
+     "target_monthly_mb": 112.4931027553,
+     "target_cumulative_mb": 970.7122692788141,
+     "outcome_first_release": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null
+     },
+     "outcome_latest": {
+      "monthly_mb": null,
+      "monthly_published": null,
+      "cumulative_mb": null,
+      "cumulative_published": null,
+      "revisions": 0,
+      "published_date": null
+     }
+    }
+   ],
+   "model_version": "world-stocks phase 2",
+   "assumptions": "monthly change = (papr_world \u2212 patc_world) \u00d7 calendar days; site sign convention",
+   "outcome_status": "open \u2014 the first scoreable outcome (Sep 2026) was published before this edition's issue (IEA OMR, October 2026, published 2026-10-14) and is recorded on the first target; the Oct 2026 outcome was recorded from the IEA OMR, November 2026 ed (published 2026-11-13: +52 mb monthly, cumulative \u2212462 mb). The next scoreable outcome (Nov 2026) is unpublished; the Dec 2026 OMR publishes it. Append outcomes to targets as editions publish. NOTE: the 2026-09, 2026-10 and 2026-11 targets are EIA retrospective estimates (\"actuals\" in the Dec edition's own data; last historical month 202611), not prospective forecasts \u2014 score them as estimate-vs-observation and keep them separate from genuine prospective forecast skill; the first prospective EIA score is 2026-12 (Jan 2027 OMR).",
+   "outcome_policy": "score against outcome_first_release only \u2014 the figure as first published in the source edition. If a later edition revises the outcome, update outcome_latest (and increment its revisions counter) but leave outcome_first_release frozen, so historical revisions cannot distort the score.",
+   "issued_at": "2026-12-09T07:45:00-07:00",
+   "issued_at_note": "finalized during the Dec 9 morning pass, one day after the STEO Dec 2026 edition's release (8 Dec 2026); workbook fetched 2026-12-09T13:28:31Z (dataprep timestamp 3 Dec 2026 16:29)",
+   "anchor_observation": {
+    "series": "global_observed_cumulative_mb",
+    "period": "2026-08",
+    "value_mb": -507.0,
+    "edition": "IEA OMR, 11 Sep 2026 (web report page)"
+   }
   }
  ]
 }

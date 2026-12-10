@@ -123,12 +123,12 @@
     "source": {
       "publisher": "U.S. Energy Information Administration",
       "title": "Global Energy Security Data, Table 2",
-      "published": "2026-08-12",
-      "retrieved": "2026-09-22",
+      "published": "2026-11-16",
+      "retrieved": "2026-12-09",
       "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
     },
     "comparison_period": "2025-Q4",
-    "current_period": "2026-Q2",
+    "current_period": "2026-Q3",
     "unit": "million barrels per day",
     "status": "source-estimate",
     "scope": "Global route traffic: crude oil and petroleum liquids; not limited to OECD destinations. Routes overlap and cannot be added.",
@@ -136,17 +136,17 @@
       {
         "name": "Strait of Hormuz",
         "previous": 21.6,
-        "current": 4.9
+        "current": 9.1
       },
       {
         "name": "Suez Canal & SUMED pipeline",
         "previous": 5.9,
-        "current": 5.8
+        "current": 7.1
       },
       {
         "name": "Bab el-Mandeb",
         "previous": 5.4,
-        "current": 8.1
+        "current": 6.3
       }
     ]
   }

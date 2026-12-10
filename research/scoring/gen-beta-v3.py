@@ -232,7 +232,14 @@ def main() -> None:
     global G_2026_END, G_2027_END
     ap = argparse.ArgumentParser(description="beta-v3 vintage writer")
     for k, v in DEFAULTS.items():
-        ap.add_argument(f"--{k.replace('_', '-')}", default=v)
+        if k in ("version", "issued", "data_cutoff"):
+            ap.add_argument(f"--{k.replace('_', '-')}", default=v)
+            continue
+        # type cast: a CLI-passed value arrives as str, which crashed the first
+        # new-date issue (Dec 9) inside volume_likelihood — the Oct 21 issue ran
+        # on the float defaults, so the bug was latent. Computation path unchanged.
+        t = int if k in ("transits", "tankers") else float
+        ap.add_argument(f"--{k.replace('_', '-')}", default=v, type=t)
     ap.add_argument("--reissue", action="store_true",
                     help="re-issue THIS vintage over its existing (same-version) files; "
                          "records the superseded bytes' sha256")

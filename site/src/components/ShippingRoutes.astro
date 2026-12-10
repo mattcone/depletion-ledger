@@ -3,21 +3,21 @@ import shipping from "../data/shipping-routes.json";
 ---
 
 <section class="shipping-section" aria-labelledby="shipping-title">
-  <h2 id="shipping-title" class="text-xl font-bold tracking-tight">Oil shipments through Hormuz fell 77%</h2>
-  <p class="intro">EIA estimates that crude oil shipments through Hormuz fell from 15.9 million barrels a day in late 2025 to 3.7 million in April–June 2026. Refined fuel shipments fell too. Crude shipments through Bab el-Mandeb rose, while traffic through the Suez Canal and Egypt's SUMED pipeline stayed near its late-2025 level.</p>
-  <p class="intro">These April–June figures are from before the Red Sea closed in July. For more recent traffic, see the Kpler 7-day averages labeled on the map at the top of the page.</p>
+  <h2 id="shipping-title" class="text-xl font-bold tracking-tight">Oil shipments through Hormuz fell 58%</h2>
+  <p class="intro">EIA estimates that crude oil shipments through Hormuz fell from 15.9 million barrels a day in late 2025 to 3.8 million in April–June 2026, then rose to 7.3 million in July–September. Refined fuel shipments remain well below their late-2025 level. Crude shipments through Bab el-Mandeb eased from their April–June peak but stayed above their late-2025 level, and traffic through the Suez Canal and Egypt's SUMED pipeline rose to 7.1 million barrels a day in July–September, its highest quarter in EIA's data, which start in 2025.</p>
+  <p class="intro">The Houthis declared a blockade of Saudi shipping on July 20. Saudi crude through Bab el-Mandeb fell from 2.4 million barrels a day in July to 64,000 in August through the 28th (The National), but total traffic there stayed above its late-2025 level. For the most recent traffic, see the Kpler 7-day averages labeled on the map at the top of the page.</p>
   <p class="chart-note">Million barrels per day · Annual averages for 2023–24; quarterly averages from 2025</p>
   <div class="shipping-grid">
     {shipping.routes.map(route => (
       <figure>
         <h3>{route.name}</h3>
         <div class="chart-wrap">
-          <canvas id={`shipping-${route.id}`} role="img" aria-label={`${route.name}. Annual averages for 2023 and 2024, then quarterly averages through April–June 2026, in million barrels per day. ${route.points.map(p => `${p.period}: crude ${p.crude}, refined products ${p.products}`).join('; ')}. EIA estimates.`}></canvas>
+          <canvas id={`shipping-${route.id}`} role="img" aria-label={`${route.name}. Annual averages for 2023 and 2024, then quarterly averages through July–September 2026, in million barrels per day. ${route.points.map(p => `${p.period}: crude ${p.crude}, refined products ${p.products}`).join('; ')}. EIA estimates.`}></canvas>
         </div>
       </figure>
     ))}
   </div>
-  <p class="source-note">Sources: EIA <a href={shipping.sources.annual.url}>World Oil Transit Chokepoints</a> (March 3, 2026) and <a href={shipping.sources.quarterly.url}>Global Energy Security Data</a> (August 12, 2026). Hollow dots mark EIA estimates: annual averages for 2023–24 and quarterly averages from 2025. Lines connect those averages. All three charts use the same scale. The 77% headline uses EIA's total for Hormuz, 21.6 to 4.9 million barrels a day; the two rounded components shown add to 4.8 in April–June. The figures cover global traffic, and a cargo can pass through more than one route. Ship tracking became less reliable around Hormuz in 2026, so those estimates may miss some traffic.</p>
+  <p class="source-note">Sources: EIA <a href={shipping.sources.annual.url}>World Oil Transit Chokepoints</a> (March 3, 2026) and <a href={shipping.sources.quarterly.url}>Global Energy Security Data</a> (November 16, 2026). Hollow dots mark EIA estimates: annual averages for 2023–24 and quarterly averages from 2025. Lines connect those averages. All three charts use the same scale. The 58% headline uses EIA's total for Hormuz, 21.6 in late 2025 to 9.1 million barrels a day in July–September; the two rounded components shown add to 9.1 in that quarter. EIA revises its 2026 estimates frequently — the April–June Hormuz total is now 5.1, up from 4.9. The figures cover global traffic, and a cargo can pass through more than one route. Ship tracking became less reliable around Hormuz in 2026, so those estimates may miss some traffic.</p>
   <p class="intro">Kpler's map figures cover crude and other oil-related cargoes, excluding LNG, NGLs and Iranian-origin strait transits. Verified movements without tracking signals can be included. The pre-war baselines use March 2025–February 2026 averages with the same definitions. They differ from the EIA's periods and coverage, so the percentages aren't directly comparable. Kpler says recent preliminary figures have typically risen 1.5–2 times as more cargoes were confirmed; that is a historical pattern, not a forecast range.</p>
   <p class="intro">In Kpler's October 30 briefing (data through Oct 28), adding net Gulf of Oman ship-to-ship transfers raises the 7-day Hormuz total from 7.2M to 8.5M barrels a day, 51% below its 17.1M baseline. Tanker crossings averaged 11 a day versus 50 pre-war. Of 38 crossings on Oct 25–28, Kpler classed 32 as dark or unknown-route movements; its counts include verified movements without tracking signals.</p>
   <p class="intro">Red Sea flows include rerouted Saudi exports, not just traffic through Bab el-Mandeb. Yanbu lies north of the strait, so its exports can avoid that passage. Kpler's October 19 briefing reports an East–West pipeline operating rate of about 5.8M barrels a day on Oct 12, citing industry sources. The planned expansion from 7M to 10M barrels a day is capacity, not current flow, and could take up to three years.</p>
@@ -56,7 +56,7 @@ import shipping from "../data/shipping-routes.json";
         layout: { padding: { top: 18, right: 108 } },
         scales: {
           x: {
-            type: "linear", min: 2023.2, max: 2026.5,
+            type: "linear", min: 2023.2, max: 2027.0,
             grid: { display: false }, border: { color: "#d8d4c6", width: .5 },
             afterBuildTicks: scale => { scale.ticks = [2023.5, 2024.5, 2025.5, 2026.25].map(value => ({ value })); },
             ticks: { font, color: faint, maxRotation: 0, autoSkip: false, padding: 8, callback: value => `${Math.floor(Number(value))}` },

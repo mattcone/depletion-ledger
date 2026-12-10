@@ -1,0 +1,19 @@
+{
+  "report": "EIA STEO",
+  "edition": "steo-2026-12",
+  "url": "https://www.eia.gov/outlooks/steo/",
+  "workbook": "STEO_m.xlsx",
+  "retrievedAt": "2026-12-09T13:28:31.456Z",
+  "files": [
+    {
+      "file": "STEO_m.xlsx",
+      "sha256": "301dcb145c3eab85192ce824da4a31a0049ab3a97a6d5d0b7dff1b53a6e0dac0",
+      "bytes": 1097176
+    },
+    {
+      "file": "steo-main.html",
+      "sha256": "f7d8f63ee0ed7eeefa86dd64803b1ddcdfb20b9f2ef90cd7ae5a28c05b27c2a3",
+      "bytes": 64093
+    }
+  ]
+}

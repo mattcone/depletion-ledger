@@ -10,8 +10,8 @@
     },
     "quarterly": {
       "title": "EIA Global Energy Security Data",
-      "published": "2026-08-12",
-      "retrieved": "2026-09-22",
+      "published": "2026-11-16",
+      "retrieved": "2026-12-09",
       "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
     }
   },
@@ -102,9 +102,19 @@
           "period": "2026-Q2",
           "frequency": "quarterly",
           "x_year": 2026.375,
-          "crude": 3.7,
-          "products": 1.1,
-          "total": 4.9,
+          "crude": 3.8,
+          "products": 1.2,
+          "total": 5.1,
+          "source": "quarterly",
+          "table": 4
+        },
+        {
+          "period": "2026-Q3",
+          "frequency": "quarterly",
+          "x_year": 2026.625,
+          "crude": 7.3,
+          "products": 1.8,
+          "total": 9.1,
           "source": "quarterly",
           "table": 4
         }
@@ -193,6 +203,16 @@
           "total": 5.8,
           "source": "quarterly",
           "table": 5
+        },
+        {
+          "period": "2026-Q3",
+          "frequency": "quarterly",
+          "x_year": 2026.625,
+          "crude": 4.8,
+          "products": 2.3,
+          "total": 7.1,
+          "source": "quarterly",
+          "table": 5
         }
       ]
     },
@@ -277,6 +297,16 @@
           "crude": 6.1,
           "products": 2.0,
           "total": 8.1,
+          "source": "quarterly",
+          "table": 6
+        },
+        {
+          "period": "2026-Q3",
+          "frequency": "quarterly",
+          "x_year": 2026.625,
+          "crude": 4.6,
+          "products": 1.7,
+          "total": 6.3,
           "source": "quarterly",
           "table": 6
         }

@@ -251,7 +251,7 @@ const ws2325Hi = Math.max(...ws2325.map((p) => p.value));
 const wsPanelAAria = `OECD on-land oil stocks, commercial plus government-controlled, million barrels. The EIA's monthly levels from ${wsMbFirst.value.toLocaleString()} in January 2021, falling to ${wsDec22.toLocaleString()} by December 2022, then holding between ${ws2325Lo.toLocaleString()} and ${ws2325Hi.toLocaleString()} across 2023 to 2025, ${wsAriaTrend}. The shaded band is the same calendar month's range over 2021 to 2025, extended across 2026; ${wsBelowBandStr} 2026 fall below it. A dashed line marks the start of the war, February 28, 2026.`;
 // Forecast paths come from the forecast records — the stored targets are the source of truth,
 // so the copy, the chart, and the record can never drift apart.
-const wsEiaRec = (worldStocksData as any).forecast_records.find((r: any) => r.record_id === "steo-2026-11-global-observed");
+const wsEiaRec = (worldStocksData as any).forecast_records.find((r: any) => r.record_id === "steo-2026-12-global-observed");
 const wsPersRec = (worldStocksData as any).forecast_records.find((r: any) => r.record_id === "persistence-2026-09-global-observed");
 // Oct 21, 2026: the scenario paths were withdrawn from the dashboard (the dated
 // correction on the model page explains why). The records remain in
@@ -304,7 +304,7 @@ const wsObsSinceAnchorStr = ` ${Math.abs(wsObsLastRebased)} mb ${wsObsLastRebase
 // were removed with the scenario withdrawal. The beta research artifacts (the
 // dated data files, generator, tests and method document under research/) are
 // preserved and no longer referenced by the public pages.
-const wsPanelBAria = `Line chart of the change in global oil inventories since ${wsFcAnchorMonthStr}, in million barrels, starting at zero in ${wsFcAnchorMonthStr} — zero means inventories unchanged since that month, not empty storage. Three lines, all shown: the solid dark line is the IEA's reported global observed inventories, through ${wsObsLastMonthStr} (${wsSigned(wsObsLastRebased)} mb from the starting level); the dashed line is the EIA Short-Term Energy Outlook (Nov 10, 2026 release), with September–October estimates and forecasts from November, ${wsEiaEndStr} by ${wsMonthStr(wsEiaEnd.period)}; the dotted line is the recent trend, an extrapolation that repeats the June–August 2026 average monthly change (${wsPersMonthlyStr} million barrels a month), ${wsPersEndStr} by ${wsMonthStr(wsPersEnd.period)}. The scenario lines previously shown here were withdrawn on October 21, 2026; the original forecasts, assumptions, and results remain in the forecast archive. All lines combine crude oil and refined fuels, and none counts government stock releases as a loss.`;
+const wsPanelBAria = `Line chart of the change in global oil inventories since ${wsFcAnchorMonthStr}, in million barrels, starting at zero in ${wsFcAnchorMonthStr} — zero means inventories unchanged since that month, not empty storage. Three lines, all shown: the solid dark line is the IEA's reported global observed inventories, through ${wsObsLastMonthStr} (${wsSigned(wsObsLastRebased)} mb from the starting level); the dashed line is the EIA Short-Term Energy Outlook (Dec 8, 2026 release), with September–November estimates and forecasts from December, ${wsEiaEndStr} by ${wsMonthStr(wsEiaEnd.period)}; the dotted line is the recent trend, an extrapolation that repeats the June–August 2026 average monthly change (${wsPersMonthlyStr} million barrels a month), ${wsPersEndStr} by ${wsMonthStr(wsPersEnd.period)}. The scenario lines previously shown here were withdrawn on October 21, 2026; the original forecasts, assumptions, and results remain in the forecast archive. All lines combine crude oil and refined fuels, and none counts government stock releases as a loss.`;
 
 // Watch list as flat ledger rows (date column + text). Tufte: structure from the date
 // column and whitespace, not boxes or shaded bands.
@@ -725,18 +725,18 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $89.89 on Dec 7, down $1.74, and January WTI at $81.59, down $1.56. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.75 on Dec 8, up $0.86, and January WTI at $82.29, up $0.70. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 7, February Brent settled at $89.89, down $1.74 (1.9%). It was the third
-            straight daily drop and the first settlement below $90 since Nov 23. An IEA
-            forecast of a return to an oil surplus this quarter outweighed the tanker
-            attacks in the strait, including a fire on the Qatari LNG carrier Umm Slal. The chart switches from the January contract, which last
+            On Dec 8, February Brent settled at $90.75, up $0.86 (1%), after three straight
+            drops. On Dec 7 it had settled at $89.89, its first close below $90 since Nov 23,
+            as an IEA forecast of a return to an oil surplus outweighed the tanker attacks in
+            the strait. The chart switches from the January contract, which last
             settled at $95.66 on Nov 30, to February; the dip between those dates is the
             switch, not a price move. Brent lost more than 18% in November, its first
-            monthly decline since June. January WTI settled at $81.59 on Dec 7, down $1.56,
+            monthly decline since June. January WTI settled at $82.29 on Dec 8, up $0.70,
             after losing nearly 21% in November, its largest monthly decline since March 2020
-            (Reuters, DTN, CNBC).
+            (Reuters, DTN, CNBC, Cornerstone).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             Brent combines selected observations and monthly averages; gray WTI combines
@@ -801,8 +801,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink/80">
             Before the war, the world produced about 4 million more barrels of oil per day than it
             used. Since the war began, it has used stored oil to cover the shortfall in most
-            months. The EIA's Nov 10 estimates show the world roughly in balance in July and
-            adding 1.7 million barrels per day to stocks in October.
+            months. The EIA's Dec 8 estimates show the world roughly in balance in July and stocks
+            building in October (2.8 million barrels per day) and November (0.7).
             The IEA's Nov 13 report expects world supply to average 4.8 million barrels per
             day less in 2026 than in 2025. Gulf exports are recovering: excluding Oman, they
             reached 18.4 million barrels per day in October, still 26% below pre-war levels.
@@ -819,8 +819,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular">
           World production minus consumption, million barrels/day. EIA Short-Term Energy Outlook (STEO),
-          Table 3a, {wbMonthName(wbFirst.date)}–{wbMonthName(wbLast.date)} 2026; forecasts aren't shown. Gulf production outages peaked at
-          11.2 million barrels/day in May; lower consumption and supply from elsewhere offset much of the loss.
+          Table 3a, Dec 8 2026 release, {wbMonthName(wbFirst.date)}–{wbMonthName(wbLast.date)} 2026; forecasts aren't shown. OPEC's unplanned production outages peaked at
+          12.0 million barrels/day in May, up from 0.9 in February; lower consumption and supply from elsewhere offset much of the loss.
           Separately, the IEA’s Nov 13 report estimates that observed stocks have fallen by a cumulative
           462 million barrels since the war began. In October they rose by 52 million barrels, the first
           increase since June, as oil on water jumped 86 million barrels; stocks on land kept falling.
@@ -907,9 +907,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular max-w-prose">
           Change since { wsFcAnchorMonthStr }, in million barrels. Dark line: the IEA's
-          reported global observed inventories (Oct 14, 2026 edition), through September 2026.
-          Dashed: the EIA Short-Term Energy Outlook, Nov 10, 2026 release — September–October
-          estimates plus forecasts from November. Dotted: the recent trend, repeating the
+          reported global observed inventories (Nov 13, 2026 edition), through October 2026.
+          Dashed: the EIA Short-Term Energy Outlook, Dec 8, 2026 release — September–November
+          estimates plus forecasts from December. Dotted: the recent trend, repeating the
           June–August average monthly change ({ wsPersMonthlyStr } million barrels a month).
           All lines combine crude oil and refined fuels. Transfers from government reserves
           to commercial stocks do not reduce the combined total.
@@ -1250,7 +1250,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               EIA Weekly Petroleum Status Report (WPULEUS3), weeks ending Friday. Utilization is the
               amount processed divided by available capacity. Both lines cover the same Jan–Nov period.
               Monthly crude inputs to refineries ran 15.9–17.5 million barrels/day in the
-              January–October months (STEO Table 4a, Nov 10 release), above 2025 in every month.
+              January–November months (STEO Table 4a, Dec 8 release), above 2025 in every month.
               The fuel price gap chart in Prices shows how fuel and crude prices compare.
             </p>
           </div>
@@ -1341,15 +1341,16 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="grid gap-10 lg:grid-cols-3">
           <div class="lg:col-span-2">
             <h3 class="text-lg font-bold tracking-tight">World oil use fell about 5% in May compared with last year</h3>
-            <p class="mt-2 font-mono text-[11px] text-faint">World oil and other liquid fuel use, million barrels/day. EIA STEO, Nov 10 release; January–October, 2026 vs 2025.</p>
+            <p class="mt-2 font-mono text-[11px] text-faint">World oil and other liquid fuel use, million barrels/day. EIA STEO, Dec 8 release; January–November, 2026 vs 2025.</p>
             <div class="mt-4 h-72">
-              <canvas id="demandChart" role="img" aria-label="World petroleum consumption, 2026 versus the same months of 2025, in million barrels per day: in line with last year through March, then falling away — 98.9 in May, 4.8 below the prior year, 101.7 in July, 4.0 below — recovering to 103.4 in August, within 1.1 of the year earlier, 104.1 in September, 2.0 below, and 102.8 in October, 1.8 below."></canvas>
+              <canvas id="demandChart" role="img" aria-label="World petroleum consumption, 2026 versus the same months of 2025, in million barrels per day: in line with last year through March, then falling away — 99.1 in May, 5.1 below the prior year, 101.7 in July, 4.3 below — recovering to 102.9 in August, 2.0 below, 104.4 in September, 1.8 below, 102.9 in October, 1.9 below, and 103.8 in November, 0.8 below."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              World oil use fell 4.8 million barrels per day below last year's level in May, a
-              decline of about 5%. The gap narrowed to 4.0 million in July and 1.1 million in August,
-              widened to 2.0 million in September, and eased slightly to 1.8 million in October.
-              Using less oil helps contain prices, but it also reflects the strain on the economy.
+              World oil use fell 5.1 million barrels per day below last year's level in May, a
+              decline of about 5%. The gap narrowed to 4.3 million in July and 2.0 million in
+              August, held near 1.8 to 1.9 million in September and October, and eased to 0.8
+              million in November. Using less oil helps contain prices, but it also reflects the
+              strain on the economy.
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               The IEA now expects demand to fall by 2.5 million barrels per day across 2026,
@@ -1361,9 +1362,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               2026. That's a difference of 2.9 million between the two forecasts.
             </p>
             <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular">
-              EIA STEO Table 3e, Nov 10 2026. The release lists Jan–Oct
+              EIA STEO Table 3e, Dec 8 2026. The release lists Jan–Nov
               as historical data, though world and regional consumption figures are estimates.
-              They include fuel used by refineries and ships. Forecasts from Nov 2026 onward aren't shown.
+              They include fuel used by refineries and ships. Forecasts from Dec 2026 onward aren't shown.
             </p>
           </div>
           <div>
@@ -1389,12 +1390,12 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="mt-2 max-w-prose text-[13px] leading-relaxed text-faint">
               These estimates, published between June and October 2026, put the chance of a US
               recession at 13% to 50%, with different forecast windows. Goldman Sachs has kept its estimate at 15%
-              since Jun 26, down from 30% in late March. It repeated that estimate on Sep 14. <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a> priced its recession contract at about 34% on Oct 16. It runs through the end of 2027
+              since Jun 26, down from 30% in late March. It repeated that estimate on Sep 14. <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a> priced its recession contract at about 33% on Dec 9. It runs through the end of 2027
               and resolves on either two consecutive quarters of falling real GDP or a recession
               announcement by the National Bureau of Economic Research. Its window and rules differ from the forecasts above.
             </p>
             <div class="mt-5 h-72">
-              <canvas id="recessionChart" role="img" aria-label="Dot plot of US recession odds with different forecast windows: Moody's 50 percent, JPMorgan 35, Polymarket 34 percent for the longer window through end-2027, TD Securities 25, Wall Street Journal poll of 71 economists 24, Goldman Sachs 15, and the New York Fed yield-curve model 13."></canvas>
+              <canvas id="recessionChart" role="img" aria-label="Dot plot of US recession odds with different forecast windows: Moody's 50 percent, JPMorgan 35, Polymarket 33 percent for the longer window through end-2027, TD Securities 25, Wall Street Journal poll of 71 economists 24, Goldman Sachs 15, and the New York Fed yield-curve model 13."></canvas>
             </div>
           </div>
           <div>
@@ -2102,8 +2103,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         };
         const w26 = worldConsumption2026.map((p) => ({ x: wdoy(p.date), y: p.value }));
         const w25 = worldConsumption2025.map((p) => ({ x: wdoy(p.date), y: p.value }));
-        const wTicks = [0, 31, 59, 90, 120, 151, 181, 212, 244, 274];
-        const wNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+        const wTicks = [0, 31, 59, 90, 120, 151, 181, 212, 244, 274, 304];
+        const wNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
         new Chart(document.getElementById("demandChart")!, {
           type: "line",
           data: {
@@ -2137,7 +2138,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               x: {
                 type: "linear" as const,
                 min: 0,
-                max: 295,
+                max: 330,
                 grid: { display: false },
                 border: { display: true, color: "#d8d4c6", width: 0.5 },
                 afterBuildTicks: (scale: { ticks: { value: number }[] }) => {
@@ -3611,7 +3612,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // stored − stored anchor; the records are never modified. Checkbox visibility
       // is chart state only — it never touches the records.
       {
-        const eiaRec = (ws as any).forecast_records.find((r: any) => r.record_id === "steo-2026-11-global-observed");
+        const eiaRec = (ws as any).forecast_records.find((r: any) => r.record_id === "steo-2026-12-global-observed");
         const persRec = (ws as any).forecast_records.find((r: any) => r.record_id === "persistence-2026-09-global-observed");
         // One shared anchor for the plotted paths — verify before comparing on one zero.
         const anchorRec = eiaRec.anchor;
@@ -3702,7 +3703,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               // lighter, smaller markers; distinct dash patterns, not color alone.
               {
                 type: "line" as const,
-                label: `EIA outlook, Nov 10 release (mb since ${anchorMonthShort})`,
+                label: `EIA outlook, Dec 8 release (mb since ${anchorMonthShort})`,
                 data: eiaLine,
                 borderColor: "rgba(107,103,92,0.75)",
                 borderWidth: 1.2,
@@ -3795,7 +3796,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                   label: (ctx) => {
                     if (ctx.parsed.y === null) return null;
                     if (ctx.datasetIndex === 1)
-                      return ` EIA Nov 10 outlook (Sep–Oct estimates; forecasts from November, production minus consumption): ${signFmt(ctx.parsed.y)} mb since ${anchorMonthStr}`;
+                      return ` EIA Dec 8 outlook (Sep–Nov estimates; forecasts from December, production minus consumption): ${signFmt(ctx.parsed.y)} mb since ${anchorMonthStr}`;
                     if (ctx.datasetIndex === 2)
                       return ` Recent trend (Jun–Aug 2026 average, repeated — an extrapolation, not a forecast): ${signFmt(ctx.parsed.y)} mb since ${anchorMonthStr}`;
                     if (ctx.datasetIndex === 3) {
