@@ -1,0 +1,18 @@
+{
+  "report": "IEA Oil Market Report (public summary page)",
+  "edition": "2026-12-01",
+  "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+  "retrievedAt": "2026-12-11T13:12:27.666Z",
+  "files": [
+    {
+      "file": "omr-summary.txt",
+      "sha256": "e5185ddb0f7e9bbfc9b5926bf5cb97c498634e951f68430101fd608ebfdbfd34",
+      "bytes": 8239
+    },
+    {
+      "file": "omr-figures.json",
+      "sha256": "f07091921307fae6a135a35f21f3ab790faa8903e6dd412bb6ce3e53f05c58fa",
+      "bytes": 6285
+    }
+  ]
+}

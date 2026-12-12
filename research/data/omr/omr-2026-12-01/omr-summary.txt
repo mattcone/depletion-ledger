@@ -1,0 +1,59 @@
+Oil Market Report - December 2026
+
+About this report
+The IEA Oil Market Report (OMR) is one of the world's most authoritative and timely sources of data, forecasts and analysis on the global oil market – including detailed statistics and commentary on oil supply, demand, inventories, prices and refining activity, as well as oil trade for IEA and selected non-IEA countries.
+Published 11 December 2026
+
+Highlights
+• Global oil demand is set to contract by 2.7 mb/d both in 4Q26 and for 2026 as a whole. The latest data showed continuing weakness in key markets, with oil use diverging sharply from buoyant GDP estimates. We project a rebound of 2.2 mb/d in 2027, dominated by petrochemical feedstock products. However, demand will remain well below 2025 levels on supply disruptions, still-elevated prices and structural changes.
+• World oil supply fell by 2.3 mb/d m-o-m in November to 103.1 mb/d, giving up most of October’s gains as attacks on energy infrastructure in the Middle East and Russia accelerated. The pace and reach of these strikes have tempered expectations for a return of production in 2027. After declining by 5 mb/d this year, global output is projected to rebound by 5.6 mb/d to average 106.9 mb/d in 2027.
+• Global refinery throughputs rose by 1.4 mb/d in November to 83 mb/d following the completion of seasonal maintenance. Crude runs are forecast to average 82.9 mb/d in 4Q26, 1.6 mb/d below year-earlier levels as Ukrainian attacks pushed Russian runs to a multi-decade low and Middle East activity remained constrained. Refinery margins generally declined as gasoline cracks turned negative in Europe and Singapore, while jet fuel and diesel prices eased.
+• Global observed stocks fell by 38 mb, or -1.3 mb/d, in November, as oil on water fell by 95 mb (3.2 mb/d) while on-land stocks increased for the first time in four months. Non-OECD accounted for 44 mb of the rise in on-land stocks, with China posting its first increase in eight months. Inventories held in OECD countries rose by 13 mb despite a 20 mb draw in government stocks.
+• North Sea Dated crude oil prices in November tumbled by $30/bbl to $95/bbl on average, as supply availability improved and risk sentiment eased. Brent futures fell by $13.42/bbl and the backwardation flattened, reducing the large prompt premium in place over the previous two months. Renewed supply disruptions amid seasonally higher refinery throughputs lifted North Sea Dated towards $100/bbl in early December, while Brent futures slumped below $90/bbl.
+
+Pressure points
+Intensifying attacks on tanker traffic and energy infrastructure in the Middle East and Russia risk stalling the recovery in oil supply that saw the market flip to a surplus in October. Lower Gulf loadings and strikes on Russian refineries and vessels caused global oil supply to drop in November. Even so, benchmark crude oil prices continued to slide. North Sea Dated fell sharply from its October high to below $90/bbl before inching up to around $100/bbl at the time of writing.
+Global oil supply is estimated to have fallen by almost 2.3 mb/d in November, reversing nearly all of October’s increase. Lower output in the Middle East accounted for more than half of the decline as Gulf oil exports to world markets decreased by nearly 1 mb/d to 17.8 mb/d, putting them 28% below pre-war levels. Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d, while shipments via bypass routes dipped by 880 kb/d to 6 mb/d.
+At the same time, Russian crude output fell by 760 kb/d as Ukrainian attacks pushed refining activity to post-Soviet-era lows, while unscheduled outages and adverse weather reduced production in Norway, Kazakhstan and Libya. Given the rising security risks and the absence of new OPEC+ production targets for next year, we have revised down our global oil supply forecast for 2027 by 1.3 mb/d to 106.9 mb/d, which is 5.6 mb/d above the 2026 average.
+At the same time, demand continues to feel the effects of the shock. The latest data show significant year-on-year contractions in many key consuming countries in September and October, including the United States, China, Japan, Korea and Germany. Global oil demand is projected to decline by 2.7 mb/d y-o-y in both 4Q26 and for 2026 as a whole.
+In 2027, demand is forecast to rebound by 2.2 mb/d to 104.4 mb/d, remaining below 2025 levels as supply disruptions, high prices and structural changes continue to weigh on consumption.
+Weaker fuel demand is undercutting refining margins, with gasoline cracks collapsing to negative territory in Europe and Singapore. Gasoline demand has come under increasing pressure from higher prices and a continued shift towards EVs and other modes of transport in many markets. Diesel and jet fuel cracks have also eased from record highs, but wholesale prices remain well above pre-war levels.
+Tightness in global diesel/gasoil markets is expected to extend into 2027 as easing prices and the replenishment of depleted consumer heating oil tanks boost demand at a time when refinery throughputs remain under pressure.
+Following a 1.7 mb/d build in October, global observed inventories fell by 1.3 mb/d in November, weighed down by lower volumes of oil on water. Inventories on land absorbed most of the previous month’s seaborne build and rose by 57 mb m-o-m, the first substantial increase since the start of the Strait of Hormuz crisis, but remained 419 mb below pre-war levels.
+While the market looks set to be in surplus for both 4Q26 and 2027, significant risks remain, and we have adopted a more cautious outlook for supply (see World Oil Balance). Moreover, careful scrutiny should be given to what a potential surplus in the overall market may look like in reality.
+Decisions to refill depleted inventories and build new emergency reserves will eventually absorb a large share of any overhang that may emerge, keeping markets tighter than the balance implies when considering only end-user demand.
+
+OPEC+ crude oil production¹
+million barrels per day
+| | Sep 2026 Supply | Oct 2026 Supply | Oct 2026 vs Target | Oct 2026 Implied Target¹ | Sustainable Capacity² | Eff Spare Cap vs Oct³ |
+| Algeria | 0.98 | 0.98 | -0.03 | 1.01 | 1.01 | 0.03 |
+| Congo | 0.29 | 0.26 | -0.02 | 0.28 | 0.29 | 0.03 |
+| Equatorial Guinea | 0.03 | 0.03 | -0.04 | 0.07 | 0.04 | 0.01 |
+| Gabon | 0.19 | 0.22 | 0.04 | 0.18 | 0.23 | 0.01 |
+| Iraq | 4.06 | 4.6 | 0.17 | 4.43 | 4.87 | |
+| Kuwait | 1.58 | 2.03 | -0.65 | 2.68 | 2.88 | |
+| Nigeria | 1.48 | 1.44 | -0.06 | 1.5 | 1.52 | 0.08 |
+| Saudi Arabia | 8.93 | 9.99 | -0.48 | 10.48 | 12.11 | |
+| Total OPEC-8 | 17.54 | 19.55 | -1.07 | 20.62 | 22.94 | 0.16 |
+| Iran⁴ | 1.94 | 1.86 | | | 3.8 | |
+| Libya⁴ | 1.26 | 1.28 | | | 1.34 | 0.06 |
+| Venezuela⁴ | 1.16 | 1.14 | | | 1.12 | 0 |
+| Total OPEC | 21.89 | 23.83 | | | 29.21 | 0.22 |
+| Azerbaijan | 0.44 | 0.43 | -0.12 | 0.55 | 0.44 | 0.01 |
+| Kazakhstan | 1.88 | 1.76 | 0.13 | 1.63 | 1.94 | 0.18 |
+| Mexico⁵ | 1.38 | 1.37 | | | 1.41 | 0.04 |
+| Oman | 0.89 | 0.88 | 0.04 | 0.84 | 0.9 | |
+| Russia | 8.52 | 8.73 | -1.22 | 9.95 | 9.3 | |
+| Others⁶ | 0.7 | 0.72 | -0.15 | 0.87 | 0.86 | |
+| Total Non-OPEC | 13.81 | 13.89 | -1.32 | 13.84 | 14.85 | 0.23 |
+| OPEC+ 18 in Nov 2022 deal⁵ | 29.97 | 32.07 | -2.39 | 34.45 | 36.38 | 0.35 |
+| Total OPEC+ | 35.71 | 37.72 | | | 44.05 | 0.45 |
+
+¹ Includes extra voluntary curbs and revised, additional compensation cutback volumes. ² Capacity levels can be reached within 90 days and sustained for an extended period. ³ Excludes shut in Iranian, Russian crude. ⁴ Iran, Libya, Venezuela exempt from cuts. ⁵ Mexico excluded from OPEC+ compliance. ⁶ Bahrain, Brunei, Malaysia, Sudan and South Sudan.
+
+Oil Market Report Documentation
+Definitions of key terms used in the OMR.
+For more info on the methodology, download the PDF below.
+[section not accessible: full analytical report sections such as World Oil Balance, Oil Supply, Oil Demand, Stocks, Prices and Refining are not displayed in the accessible page text.]
+
+Page buttons include “Download PDF”, but the web reader resolved the button to the report page rather than exposing a direct PDF URL. Methodology PDF link was not expanded to a direct URL by the reader.

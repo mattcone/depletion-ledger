@@ -300,11 +300,20 @@ const wsObsLast = wsObsCum[wsObsCum.length - 1];
 const wsObsLastMonthStr = new Date(wsObsLast.period + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
 const wsObsLastRebased = Math.round(wsObsLast.value - wsFcAnchorRec.value_mb);
 const wsObsSinceAnchorStr = ` ${Math.abs(wsObsLastRebased)} mb ${wsObsLastRebased < 0 ? "below" : "above"} the ${wsFcAnchorMonthStr} starting point`;
+// A plotted point whose world-stocks status is not "reported" (e.g. "derived" — a
+// value chained from published values) is drawn hollow and flagged in the tooltip;
+// the aria says so too. Empty clause while every point is directly published.
+const wsObsDerivedMonths = wsObsCum
+  .filter((p: any) => p.status && p.status !== "reported")
+  .map((p: any) => new Date(p.period + "-15T12:00:00").toLocaleDateString("en-US", { month: "long" }));
+const wsObsDerivedClause = wsObsDerivedMonths.length
+  ? `; the ${wsObsDerivedMonths.join(" and ")} point${wsObsDerivedMonths.length > 1 ? "s are" : " is"} not directly published — chained from published values (hollow marker)`
+  : "";
 // Oct 21, 2026: the beta layer's public checkbox, dataset and /beta/ method page
 // were removed with the scenario withdrawal. The beta research artifacts (the
 // dated data files, generator, tests and method document under research/) are
 // preserved and no longer referenced by the public pages.
-const wsPanelBAria = `Line chart of the change in global oil inventories since ${wsFcAnchorMonthStr}, in million barrels, starting at zero in ${wsFcAnchorMonthStr} — zero means inventories unchanged since that month, not empty storage. Three lines, all shown: the solid dark line is the IEA's reported global observed inventories, through ${wsObsLastMonthStr} (${wsSigned(wsObsLastRebased)} mb from the starting level); the dashed line is the EIA Short-Term Energy Outlook (Dec 8, 2026 release), with September–November estimates and forecasts from December, ${wsEiaEndStr} by ${wsMonthStr(wsEiaEnd.period)}; the dotted line is the recent trend, an extrapolation that repeats the June–August 2026 average monthly change (${wsPersMonthlyStr} million barrels a month), ${wsPersEndStr} by ${wsMonthStr(wsPersEnd.period)}. The scenario lines previously shown here were withdrawn on October 21, 2026; the original forecasts, assumptions, and results remain in the forecast archive. All lines combine crude oil and refined fuels, and none counts government stock releases as a loss.`;
+const wsPanelBAria = `Line chart of the change in global oil inventories since ${wsFcAnchorMonthStr}, in million barrels, starting at zero in ${wsFcAnchorMonthStr} — zero means inventories unchanged since that month, not empty storage. Three lines, all shown: the solid dark line is the IEA's reported global observed inventories, through ${wsObsLastMonthStr} (${wsSigned(wsObsLastRebased)} mb from the starting level)${wsObsDerivedClause}; the dashed line is the EIA Short-Term Energy Outlook (Dec 8, 2026 release), with September–November estimates and forecasts from December, ${wsEiaEndStr} by ${wsMonthStr(wsEiaEnd.period)}; the dotted line is the recent trend, an extrapolation that repeats the June–August 2026 average monthly change (${wsPersMonthlyStr} million barrels a month), ${wsPersEndStr} by ${wsMonthStr(wsPersEnd.period)}. The scenario lines previously shown here were withdrawn on October 21, 2026; the original forecasts, assumptions, and results remain in the forecast archive. All lines combine crude oil and refined fuels, and none counts government stock releases as a loss.`;
 
 // Watch list as flat ledger rows (date column + text). Tufte: structure from the date
 // column and whitespace, not boxes or shaded bands.
@@ -725,18 +734,18 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.75 on Dec 8, up $0.86, and January WTI at $82.29, up $0.70. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.18 on Dec 10, up $0.48, and January WTI at $81.91, down $0.10. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 8, February Brent settled at $90.75, up $0.86 (1%), after three straight
-            drops. On Dec 7 it had settled at $89.89, its first close below $90 since Nov 23,
-            as an IEA forecast of a return to an oil surplus outweighed the tanker attacks in
-            the strait. The chart switches from the January contract, which last
+            On Dec 10, February Brent settled at $90.18, up $0.48 (0.5%), back above $90
+            after closing below it on Dec 7 and Dec 9.
+            The chart
+            switches from the January contract, which last
             settled at $95.66 on Nov 30, to February; the dip between those dates is the
             switch, not a price move. Brent lost more than 18% in November, its first
-            monthly decline since June. January WTI settled at $82.29 on Dec 8, up $0.70,
-            after losing nearly 21% in November, its largest monthly decline since March 2020
-            (Reuters, DTN, CNBC, Cornerstone).
+            monthly decline since June. January WTI settled at $81.91 on Dec 10, down $0.10,
+            its lowest settlement since Nov 23; in November it lost nearly 21%,
+            its largest monthly decline since March 2020 (Reuters, DTN, CNBC, Cornerstone).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             Brent combines selected observations and monthly averages; gray WTI combines
@@ -803,14 +812,16 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             used. Since the war began, it has used stored oil to cover the shortfall in most
             months. The EIA's Dec 8 estimates show the world roughly in balance in July and stocks
             building in October (2.8 million barrels per day) and November (0.7).
-            The IEA's Nov 13 report expects world supply to average 4.8 million barrels per
-            day less in 2026 than in 2025. Gulf exports are recovering: excluding Oman, they
-            reached 18.4 million barrels per day in October, still 26% below pre-war levels.
+            The IEA's Dec 11 report says world supply fell 2.3 million barrels per day in
+            November, to 103.1 million, and expects it to average 5 million less in 2026 than
+            in 2025. Gulf exports fell by nearly 1 million barrels per day in November, to 17.8
+            million, 28% below pre-war levels.
           </p>
           <p class="mt-3 max-w-prose text-sm leading-relaxed text-ink/80">
             The IEA has coordinated a release of 400 million barrels from 32 countries.
-            Its estimate that observed inventories have fallen 462 million barrels since the
-            war began includes stocks held by companies, governments, and ships.
+            Its figures put the fall in observed inventories since the war began at about 500
+            million barrels: 462 million through October, then 38 million in November. These
+            include stocks held by companies, governments, and ships.
             That inventory change is separate from the announced release program.
           </p>
         </div>
@@ -821,9 +832,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           World production minus consumption, million barrels/day. EIA Short-Term Energy Outlook (STEO),
           Table 3a, Dec 8 2026 release, {wbMonthName(wbFirst.date)}–{wbMonthName(wbLast.date)} 2026; forecasts aren't shown. OPEC's unplanned production outages peaked at
           12.0 million barrels/day in May, up from 0.9 in February; lower consumption and supply from elsewhere offset much of the loss.
-          Separately, the IEA’s Nov 13 report estimates that observed stocks have fallen by a cumulative
-          462 million barrels since the war began. In October they rose by 52 million barrels, the first
-          increase since June, as oil on water jumped 86 million barrels; stocks on land kept falling.
+          Separately, the IEA’s Dec 11 report estimates that observed stocks fell 38 million barrels in
+          November, after a 52 million rise in October, as oil on water fell 95 million. Stocks on land
+          rose 57 million but remain 419 million below pre-war levels.
         </p>
 
         <!-- Oil transit by route -->
@@ -907,7 +918,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular max-w-prose">
           Change since { wsFcAnchorMonthStr }, in million barrels. Dark line: the IEA's
-          reported global observed inventories (Nov 13, 2026 edition), through October 2026.
+          reported global observed inventories (Dec 11, 2026 edition), through November 2026.
           Dashed: the EIA Short-Term Energy Outlook, Dec 8, 2026 release — September–November
           estimates plus forecasts from December. Dotted: the recent trend, repeating the
           June–August average monthly change ({ wsPersMonthlyStr } million barrels a month).
@@ -927,13 +938,13 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="mb-6 max-w-[65ch] text-[13px]">
           <p class="text-[13px] leading-relaxed text-ink/80">
             Commercial crude stocks exclude the Strategic Petroleum Reserve (SPR). They rose
-            by 3.3 million barrels to 422.2 million in the week ending Nov 27, a fourth
-            straight weekly build, though 2% below the five-year average (EIA). Moving oil
+            by 2.4 million barrels to 424.6 million in the week ending Dec 4, a fifth
+            straight weekly build, though 1% below the five-year average (EIA). Moving oil
             from the SPR to commercial storage leaves their combined total unchanged.
           </p>
         </div>
         <div class="relative h-72">
-          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Nov 27 they rose 3.3 million to 422.2 million, a fourth straight weekly build, though 2% below the five-year average."></canvas>
+          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Dec 4 they rose 2.4 million to 424.6 million, a fifth straight weekly build, though 1% below the five-year average."></canvas>
         </div>
 
         <p class="mt-3 font-mono text-[11px] text-faint">EIA weekly stocks, excluding the SPR, in million barrels. The Jul 24 low was 22.2M below the same week in 2025.</p>
@@ -947,8 +958,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="text-[13px] leading-relaxed text-ink/80">
             The Strategic Petroleum Reserve (SPR) is the US government's emergency crude supply,
             created after the energy shortages of the 1970s. It held 415.4 million barrels when
-            the war began; the report for the week ending Nov 27 puts it at 270.5 million, down 3.0 million,
-            a fourth straight weekly withdrawal above 2.5 million. It peaked at 727 million in 2009 and
+            the war began; the report for the week ending Dec 4 puts it at 267.1 million, down 3.4 million,
+            a fifth straight weekly withdrawal above 2.5 million. It peaked at 727 million in 2009 and
             is now below every month-end level after July 1982; August 1982 ended at 273.6 million (EIA monthly data).
             SPR releases help offset supplies that cannot leave the Gulf.
           </p>
@@ -972,8 +983,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               SPR deliveries depend on contracts and schedules
             </h3>
             <p id="sprChartAssumptions" class="mt-1.5 text-[13px] leading-relaxed text-ink/70">
-              SPR stocks fell 3.0 million barrels in the week ending Nov 27, about
-              430,000 barrels a day, after a 2.9 million drop the week before. From Sep 11
+              SPR stocks fell 3.4 million barrels in the week ending Dec 4, about
+              480,000 barrels a day, after a 3.0 million drop the week before. From Sep 11
               through Oct 30, weekly withdrawals had stayed under 1 million barrels. DOE's September offering scheduled deliveries for
               November–December. On Oct 16, <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://boereport.com/2026/10/16/us-solicits-exchange-of-up-to-17-million-barrels-of-oil-from-strategic-reserve/">DOE sought bids</a> to exchange up to
               17 million barrels. This request does not confirm the earlier awards of
@@ -986,7 +997,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <!-- SPR chart (full width) -->
         <div class="relative h-96">
-            <canvas id="sprChart" role="img" aria-describedby="sprChartAssumptions" aria-label="Strategic Petroleum Reserve, 2026 weekly: 415.4 million barrels pre-war, 270.5 million on Nov 27. Reference levels at 300, 250, 180, and 70 million barrels. Actual withdrawals depend on release decisions, contracts, and delivery schedules."></canvas>
+            <canvas id="sprChart" role="img" aria-describedby="sprChartAssumptions" aria-label="Strategic Petroleum Reserve, 2026 weekly: 415.4 million barrels pre-war, 267.1 million on Dec 4. Reference levels at 300, 250, 180, and 70 million barrels. Actual withdrawals depend on release decisions, contracts, and delivery schedules."></canvas>
             <div
               id="sprFloorTip"
               class="pointer-events-none absolute z-10 hidden max-w-[300px] border border-rule bg-[rgba(255,255,248,0.97)] px-3 py-2 text-[12px] leading-snug text-ink shadow-sm"
@@ -1237,18 +1248,18 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               <p class="font-mono text-[11px] text-faint">Share of available refinery capacity in use, weekly.</p>
             </div>
             <p class="mb-4 text-[13px] leading-relaxed text-ink/70">
-              US refineries used 97.8% of their available capacity in the week ending Nov 27,
-              the fourth straight week above 95% after seven weeks below it (Sep 18–Oct 30),
-              up from 97.5% the week before. Crude runs rose by 58,000 barrels a day, to
-              17.4 million. Across the January–November weeks shown, utilization averaged 93.8% in
-              2026 and 90.5% in 2025. It peaked at 98.0% on Aug 28.
+              US refineries used 97.7% of their available capacity in the week ending Dec 4,
+              the fifth straight week above 95% after seven weeks below it (Sep 18–Oct 30),
+              down from 97.8% the week before. Crude runs were 17.4 million barrels a day,
+              flat with the week before. Across the January–December weeks shown, utilization
+              averaged 93.9% in 2026 and 90.6% in 2025. It peaked at 98.0% on Aug 28.
             </p>
             <div class="relative h-96">
-              <canvas id="refineryChart" role="img" aria-label={`US refinery utilization, percent of operable capacity, weekly through Nov 27. The 2026 line is above 2025 in 46 of 48 comparable weeks. Utilization peaked at 98.0% on Aug 28 and was 97.8% in the week ending Nov 27, its fourth straight week above 95% after seven weeks below it (Sep 18 through Oct 30). The corresponding 2025 reading is 94.1%. Weekly averages for the periods shown are 93.8% in 2026 and 90.5% in 2025.`}></canvas>
+              <canvas id="refineryChart" role="img" aria-label={`US refinery utilization, percent of operable capacity, weekly through Dec 4. The 2026 line is above 2025 in 47 of 49 comparable weeks. Utilization peaked at 98.0% on Aug 28 and was 97.7% in the week ending Dec 4, its fifth straight week above 95% after seven weeks below it (Sep 18 through Oct 30). The corresponding 2025 reading is 94.5%. Weekly averages for the periods shown are 93.9% in 2026 and 90.6% in 2025.`}></canvas>
             </div>
             <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular">
               EIA Weekly Petroleum Status Report (WPULEUS3), weeks ending Friday. Utilization is the
-              amount processed divided by available capacity. Both lines cover the same Jan–Nov period.
+              amount processed divided by available capacity. Both lines cover the same Jan–Dec period.
               Monthly crude inputs to refineries ran 15.9–17.5 million barrels/day in the
               January–November months (STEO Table 4a, Dec 8 release), above 2025 in every month.
               The fuel price gap chart in Prices shows how fuel and crude prices compare.
@@ -1353,13 +1364,13 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               strain on the economy.
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              The IEA now expects demand to fall by 2.5 million barrels per day across 2026,
-              compared with its August estimate of 1.6 million. It expects the quarterly decline to
-              ease from 5.3 million in Q2 to 3.4 million in Q3 and 2.0 million in Q4, followed by a
-              2.6 million barrel per day recovery in 2027. The losses are concentrated in fuels such
+              The IEA now expects demand to fall by 2.7 million barrels per day in 2026, a
+              deeper drop than the 2.5 million in its November report, and by the same amount
+              year on year in the fourth quarter. It expects a 2.2 million barrel per day recovery in 2027,
+              led by petrochemical feedstock demand. The losses are concentrated in fuels such
               as diesel and in raw materials used to make chemicals, especially in Asia.
               OPEC expects a different result: demand growth of 0.4 million barrels per day in
-              2026. That's a difference of 2.9 million between the two forecasts.
+              2026. That's a difference of 3.1 million between the two forecasts.
             </p>
             <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular">
               EIA STEO Table 3e, Dec 8 2026. The release lists Jan–Nov
@@ -1399,24 +1410,24 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold tracking-tight">The Fed held rates on Oct 28</h3>
+            <h3 class="text-lg font-bold tracking-tight">The Fed raised rates on Dec 9</h3>
             <p class="mt-2 max-w-prose text-[13px] leading-relaxed text-faint">
               The Federal Reserve can cut interest rates to help a slowing economy, but inflation
               makes that harder when prices are still rising too quickly. October producer prices rose 6.5% from a year
               earlier — the largest annual increase since November 2022 — with prices excluding food, energy and trade services up 4.9%.
-              Consumer inflation ran 3.7% in September, with core inflation at 2.6%; BLS could not publish October's
+              Consumer prices fell 0.1% in November, their first monthly drop since June, and ran 3.7%
+              for the year, with core inflation at 2.9%; BLS still could not publish October's
               annual rate because October 2025 data were unavailable during last year's shutdown.
             </p>
             <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
-              On Oct 28, the Fed voted 10-to-2 to hold rates at 3.75–4.00%, six weeks after
-              its Sep 16 increase. Two members, Cook and Hammack, voted for a quarter-point
-              increase. The statement said inflation remained elevated and that the Committee
-              "will deliver price stability," citing geopolitical uncertainty. Higher borrowing
-              costs add to the pressure from rising energy prices. After October CPI came in
-              above expectations on Nov 10, traders began pricing a possible December increase
-              (CNBC).
+              On Dec 9, the Fed voted 12-to-0 to raise rates by a quarter point to 4.00–4.25%,
+              its second increase of 2026 after the Sep 16 hike. Oct 28 had been a 10-to-2 hold,
+              with Cook and Hammack voting to raise. The statement said inflation remained
+              elevated and that the Committee "will deliver price stability." The dot plot now
+              points to 4.6% by end-2027, up from 4.1% in September — two more quarter-point
+              hikes. Higher borrowing costs add to the pressure from rising energy prices.
             </p>
-            <div class="mt-5 grid grid-cols-1 border border-rule sm:grid-cols-3">
+            <div class="mt-5 grid grid-cols-1 border border-rule sm:grid-cols-2">
               {
                 ratesStats.map((s, i) => (
                   <div class={`px-4 py-4 ${i > 0 ? "border-l border-rule" : ""}`}>
@@ -1437,9 +1448,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="mt-12">
           <h3 class="text-lg font-bold tracking-tight">Borrowing costs and inflation</h3>
           <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink/80">
-            Borrowing costs and everyday prices are both at multi-year highs. In its Oct 28
-            decision, the Fed said inflation remained elevated and that it would deliver
-            price stability.
+            Borrowing costs and everyday prices are both at multi-year highs. On Dec 9, the Fed
+            raised rates a quarter point to 4.00–4.25%, its second hike of 2026, saying
+            inflation remained elevated and that it would deliver price stability.
           </p>
 
           <div class="mt-6 grid gap-10 lg:grid-cols-2">
@@ -1474,9 +1485,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </div>
             <div>
               <h3 class="text-lg font-bold tracking-tight">US producer prices are rising faster than consumer prices</h3>
-              <p class="mt-2 font-mono text-[11px] text-faint">CPI (retail, amber) + PPI final demand (wholesale, blue) · % year-over-year · monthly (BLS) · CPI Jan – Sep; PPI Jan – Oct.</p>
+              <p class="mt-2 font-mono text-[11px] text-faint">CPI (retail, amber) + PPI final demand (wholesale, blue) · % year-over-year · monthly (BLS) · CPI Jan – Nov (no October); PPI Jan – Oct.</p>
               <div class="mt-4 h-72">
-                <canvas id="cpiChart" role="img" aria-label="US price inflation, 2026, percent year-over-year: consumer prices (CPI) 2.39 in January and 2.41 in February before the war, jumping to 3.3 in March and 3.8 in April, peaking at 4.2 in May, easing to 3.4 in July and August, then rising to 3.7 in September — the latest headline annual rate; BLS could not publish October's because October 2025 data were unavailable during last year's shutdown. Wholesale prices (PPI) rose from 3.1 in January to a September reading of 6.3, then 6.5 in October — the largest annual gain since November 2022 (May 5.9, August 5.5). Reference line at the Fed's 2 percent target."></canvas>
+                <canvas id="cpiChart" role="img" aria-label="US price inflation, 2026, percent year-over-year: consumer prices (CPI) 2.39 in January and 2.41 in February before the war, jumping to 3.3 in March and 3.8 in April, peaking at 4.2 in May, easing to 3.4 in July and August, then rising to 3.7 in September, and 3.7 again in November; BLS could not publish October's because October 2025 data were unavailable during last year's shutdown. Wholesale prices (PPI) rose from 3.1 in January to a September reading of 6.3, then 6.5 in October — the largest annual gain since November 2022 (May 5.9, August 5.5). Reference line at the Fed's 2 percent target."></canvas>
               </div>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 Consumer inflation rose from about 2.4% to 4.2% in three months as fuel became more
@@ -1487,11 +1498,12 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 matching August’s monthly increase.
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-                October CPI rose 0.4% month over month, above the 0.3% consensus; core CPI rose
-                0.3% for a third straight month. BLS could not publish October's headline or
-                core annual rate because October 2025 data were unavailable during last year's
-                shutdown. September's 3.7% remains the latest headline rate. Gasoline's annual
-                change was still available: +37.4% (BLS, Nov 10).
+                October CPI rose 0.4% for the month, above the 0.3% consensus, but BLS could
+                not publish its annual rate because October 2025 data were unavailable during
+                last year's shutdown. In November, prices fell 0.1% for the month, seasonally
+                adjusted — the first monthly decline since June — on gasoline prices falling
+                8.6%; the annual rate was 3.7%, flat with September. Core prices rose 0.2% for
+                the month and run 2.9% for the year (BLS, Dec 10).
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 Producer prices rose 6.5% in October compared with a year earlier, the
@@ -3041,10 +3053,20 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // 63.0); Dec 7 AAA → Dec 7 WTI settle 81.59 (same-day — re-paired from the Dec 4 basis once
       // the Dec 7 settlement landed, Dec 8 morning pass; diesel 147.8 / gasoline 64.5); Dec 8 AAA
       // → Dec 7 WTI settle 81.59 (no same-day settlement at the Dec 8 morning pass — the Dec 8
-      // settlement lands 14:30 ET; diesel 146.9 / gasoline 63.7).
-      // This retail-minus-WTI chart does not use heating-oil futures: Dec 8 diesel gap = 146.9;
-      // gasoline gap = 63.7 dollars per barrel (Dec 7: 147.8 / 64.5 same-day — re-paired from the
-      // Dec 4 basis once the Dec 7 settlement landed; Dec 6: 149.2 / 64.6 — re-paired to the Dec 7
+      // settlement lands 14:30 ET; diesel 146.9 / gasoline 63.7); Dec 8 AAA → Dec 8 WTI settle
+      // 82.29 (same-day — re-paired from the Dec 7 basis once the Dec 8 settlement landed, Dec 9
+      // morning pass; diesel 146.2 / gasoline 63.0); Dec 9 AAA → Dec 8 WTI settle 82.29 (no
+      // same-day settlement at the Dec 9 morning pass — the Dec 9 settlement lands 14:30 ET;
+      // diesel 144.9 / gasoline 63.1); Dec 9 AAA → Dec 9 WTI settle 82.01 (same-day — re-paired
+      // from the Dec 8 basis once the Dec 9 settlement landed, Dec 10 morning pass; diesel 145.2 /
+      // gasoline 63.3); Dec 10 AAA → Dec 9 WTI settle 82.01 (no same-day settlement at the Dec 10
+      // morning pass — the Dec 10 settlement lands 14:30 ET; diesel 143.7 / gasoline 63.4).
+      // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
+      // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
+      // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired
+      // from the Dec 7 basis once the Dec 8 settlement landed; Dec 7: 147.8 / 64.5 same-day —
+      // re-paired from the Dec 4 basis once the Dec 7 settlement landed; Dec 6: 149.2 / 64.6 —
+      // re-paired to the Dec 7
       // settlement, the nearer trading day, once it landed (was 147.6 / 63.0 on the Dec 4 basis); Dec 4: 149.6 / 63.7 same-day; Dec 3: 149.6 / 62.8 same-day; Dec 2: 148.0 / 59.8 same-day; Dec 1: 149.4 / 60.1 same-day; Nov 30: 154.2 / 64.9 same-day; Nov 29: 154.5 / 64.7 — paired to the Nov 27 settlement,
       // no WTI settle Nov 28–29; Nov 28: 154.9 / 65.2; Nov 27: 156.5 / 65.9 same-day; Nov 26: 156.8 / 65.6 — paired to the Nov 25
       // settlement, no WTI settle Nov 26; Nov 25: 158.4 / 67.0 same-day; Nov 24: 161.5 / 69.8 same-day; Nov 23: 160.4 / 68.8 — paired to the Nov 20;
@@ -3349,7 +3371,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           directLabels([
             { dataset: 0, index: 1, text: "Feb · 2.4% — pre-war", dy: 18, color: "#8a867a", halo: "#f2f1ec" },
             { dataset: 0, index: 4, text: "May · 4.2% — CPI peak", dy: 18, color: "#1c1b17", halo: "#f2f1ec" },
-            { dataset: 0, index: cpiYtd.length - 1, text: "Sep · 3.7% — up", ...endpoint, dy: 18, color: "#1c1b17", halo: "#f2f1ec" },
+            { dataset: 0, index: cpiYtd.length - 1, text: "Nov · 3.7% — flat", ...endpoint, dy: 18, color: "#1c1b17", halo: "#f2f1ec" },
             { dataset: 1, index: 4, text: "May · 5.9% — prior high", dy: -14, color: "#1c1b17", halo: "#f2f1ec" },
             { dataset: 1, index: ppiYtd.length - 1, text: "Sep · 6.3% — latest", ...endpoint, color: "#1c1b17", halo: "#f2f1ec" },
           ]),
@@ -3670,6 +3692,11 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           const p = obsPts.find((p) => p.period === m);
           return p ? rebase(p.value) : null;
         });
+        // Per-point marker style: filled = status "reported" (published directly by
+        // the IEA); hollow = any other status in world-stocks.json (e.g. "derived" —
+        // chained from published values). All-filled while every point is reported.
+        const obsStatusOf = (m: string) => obsPts.find((p) => p.period === m)?.status ?? "reported";
+        const obsIsReported = (m: string) => obsStatusOf(m) === "reported";
         const signFmt = (v: number) => `${v > 0 ? "+" : "−"}${Math.abs(Math.round(v)).toLocaleString()}`;
         // Y range: sized to the plotted data (observed + the two comparisons), then
         // rounded OUTWARD to a clean step so the axis limits and every tick are round
@@ -3729,9 +3756,11 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 pointBorderWidth: 1,
                 tension: 0,
               },
-              // The reported path (always on, not an overlay): solid, thickest, FILLED
-              // markers — the page convention for observations (hollow = projections).
-              // Drawn last = on top, so reality stays visible against the overlays.
+              // The reported path (always on, not an overlay): solid, thickest. Markers
+              // are FILLED for directly published values (status "reported") and HOLLOW
+              // for any other status (e.g. "derived" — chained from published values),
+              // per the world-stocks.json conventions block. Drawn last = on top, so
+              // reality stays visible against the overlays.
               {
                 type: "line" as const,
                 label: `Observed (IEA OMR, mb since ${anchorMonthShort})`,
@@ -3740,8 +3769,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 borderWidth: 2,
                 pointRadius: 3,
                 pointHoverRadius: 4,
-                pointBackgroundColor: "#1c1b17",
+                pointBackgroundColor: obsLine.map((v, i) => (v == null || obsIsReported(labelsB[i]) ? "#1c1b17" : "#faf9f5")),
                 pointBorderColor: "#1c1b17",
+                pointBorderWidth: obsLine.map((_, i) => (obsIsReported(labelsB[i]) ? 0 : 1.5)),
                 tension: 0,
               },
             ],
@@ -3802,7 +3832,12 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                     if (ctx.datasetIndex === 3) {
                       const p = obsPts.find((p) => p.period === labelsB[ctx.dataIndex]);
                       const ed = p?.published ? String(p.published).match(/[A-Z][a-z]+ \d{4}/)?.[0] + " edition" : "";
-                      return ` Observed (IEA OMR${ed ? " " + ed : ""}): ${signFmt(ctx.parsed.y)} mb since ${anchorMonthStr}`;
+                      const flagText: Record<string, string> = {
+                        derived: "derived — chained from published values",
+                        reported_preliminary: "preliminary",
+                      };
+                      const flag = p?.status && flagText[p.status] ? ` [${flagText[p.status]}]` : "";
+                      return ` Observed (IEA OMR${ed ? " " + ed : ""}${flag}): ${signFmt(ctx.parsed.y)} mb since ${anchorMonthStr}`;
                     }
                     return null;
                   },
@@ -3830,7 +3865,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 const obsLastP = obsPts[obsPts.length - 1]?.period;
                 if (obsLastP && labelsB.includes(obsLastP)) {
                   const obsMonthShort = new Date(obsLastP + "-15T12:00:00").toLocaleDateString("en-US", { month: "short" });
-                  out.push({ dataset: 3, index: axisIdx(obsLastP), text: `${signFmt(obsLine[axisIdx(obsLastP)]!)} — observed (${obsMonthShort})`, dy: -14, color: "#1c1b17", font: "10.5px Georgia, serif" });
+                  const obsLastWord = obsStatusOf(obsLastP) === "reported" ? "observed" : "derived";
+                  out.push({ dataset: 3, index: axisIdx(obsLastP), text: `${signFmt(obsLine[axisIdx(obsLastP)]!)} — ${obsLastWord} (${obsMonthShort})`, dy: -14, color: "#1c1b17", font: "10.5px Georgia, serif" });
                 }
                 return out;
               })()

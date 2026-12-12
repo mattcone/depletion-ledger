@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-10T13:45:31.579953+00:00",
+  "sha256": "ff31a8ac9a0d4926f1b48cd7883d875067166aeed6d0a8deeb8507286660a032",
+  "entries": 227,
+  "note": "Dec 10 daily pass fetch (06:45 MST). API window widened from #150 (Dec 8 pull) to #1: 226 sequential records #1-#238 plus advisory IDs. +1 append (#77, 2026-07-01, 'Illegal Boarding' - new type added to vocabulary); pre-coverageStart records (#61-#76) skipped by design. Two type-field flags adjudicated as lags: #202 and #233 both carry UKMTO Update 001 text reclassifying them as Attacks (crew safe / 3 crew evacuated); array keeps 'attack' per the Nov 13 precedent. Identity sidecar updated to 226 records.",
+  "file": "ukmto-all-20261210T1345Z.json"
+}

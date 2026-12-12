@@ -12,17 +12,17 @@
   "omr": {
     "lastPub": "2026-06-17",
     "dir": "/home/mcone/depletion-ledger/research/data/omr/omr-2026-06-17",
-    "at": "2026-11-13T13:14:31.514Z",
-    "lastSummary": "2026-11-01",
-    "summaryDir": "/home/mcone/depletion-ledger/research/data/omr/omr-2026-11-01"
+    "at": "2026-12-11T13:12:27.666Z",
+    "lastSummary": "2026-12-01",
+    "summaryDir": "/home/mcone/depletion-ledger/research/data/omr/omr-2026-12-01"
   },
   "bls": {
     "periods": {
-      "CUUR0000SA0": "2026-10",
-      "CUUR0000SA0L1E": "2026-10",
+      "CUUR0000SA0": "2026-11",
+      "CUUR0000SA0L1E": "2026-11",
       "WPUFD4": "2026-10"
     },
-    "dir": "/home/mcone/depletion-ledger/research/data/bls/bls-2026-10",
-    "at": "2026-11-14T13:22:26.074Z"
+    "dir": "/home/mcone/depletion-ledger/research/data/bls/bls-2026-11",
+    "at": "2026-12-10T13:34:06.433Z"
   }
 }

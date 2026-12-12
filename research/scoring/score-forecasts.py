@@ -3,6 +3,9 @@
 against IEA OMR observations, frozen-at-issue.
 
 Input (one file per OMR edition, e.g. outcomes-2026-10.json):
+  Naming: one file per OMR EDITION, named by the EDITION's month — not the scored
+  period (the edition is always one month ahead: the December edition scores 2026-11
+  and lives in outcomes-2026-12.json). Never overwrite an existing edition file.
     {
       "edition": "IEA OMR, October 2026 (published 2026-10-12)",
       "published_date": "2026-10-12",

@@ -67,7 +67,7 @@ import path from "node:path";
 const API_URL = "https://sccd.royalnavy.mod.uk/api/ukmto/all";
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
-const KNOWN_TYPES = new Set(["attack", "hijack", "attempted boarding", "advisory", "suspicious activity"]);
+const KNOWN_TYPES = new Set(["attack", "hijack", "attempted boarding", "illegal boarding", "advisory", "suspicious activity"]);
 const CRISIS_PATH = process.env.UKMTO_CRISIS_PATH
   ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "crisis.ts");
 // Test hooks (used by the mock-input checks in the Oct 5 review):
@@ -306,6 +306,16 @@ const newEntries = apiOnce
   .filter((d) => !ourNums.has(d.incidentNumber) && !aliasFlags.some((a) => a.num === d.incidentNumber))
   .sort((a, b) => a.incidentNumber - b.incidentNumber)
   .map((d) => ({ num: d.incidentNumber, type: String(d.incidentTypeName).toLowerCase(), date: d.utcDateOfIncident.slice(0, 10) }));
+// Skip (don't append) reports dated BEFORE coverageStart: the array is the
+// chart's cumulative record, and ukmtoReportsBeforeWindow = min(num) - 1 is
+// copied as "N reports came before this chart's start" — appending an
+// older-dated report would break that sentence. (Dec 10: the API window
+// widened to include #76, June 27 — before the July 1 start — and #77,
+// July 1, in a new "Illegal Boarding" type.)
+const keptNewEntries = newEntries.filter((e) => !(coverageStart && e.date < coverageStart));
+for (const e of newEntries) if (!keptNewEntries.includes(e)) console.log(`  skip: #${e.num} (${e.date}, ${e.type}) is before coverageStart ${coverageStart} — not appended (it stays below the window count)`);
+newEntries.length = 0;
+newEntries.push(...keptNewEntries);
 
 // Sidecar write — ONLY in the --apply path (quiet-day apply and post-merge
 // apply, below). Read-only and dry-run modes make no writes at all. Mock mode

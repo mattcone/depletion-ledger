@@ -66,6 +66,25 @@ const endMonthStr = new Date(labels[labels.length - 1] + "-15T12:00:00").toLocal
   month: "long",
   year: "numeric",
 });
+
+// Observed line for the caption: same points the card's script plots (value != null,
+// at/after the anchor). The month is DERIVED from the series' last point — a hand-typed
+// month lagged one edition behind the data (Dec 11 review: caption said "through October"
+// after the November point landed).
+const obsPts = (ws as any).series.global_observed_cumulative_mb.points.filter(
+  (p: any) => p.value != null && p.period >= anchor.period,
+);
+const obsLastMonthStr = new Date(
+  obsPts[obsPts.length - 1].period + "-15T12:00:00",
+).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+// A point whose status is not "reported" (e.g. "derived" — chained from published
+// values) is flagged in the caption and drawn hollow in the script below.
+const obsDerivedMonths = obsPts
+  .filter((p: any) => p.status && p.status !== "reported")
+  .map((p: any) => new Date(p.period + "-15T12:00:00").toLocaleDateString("en-US", { month: "short" }));
+const obsCaptionClause = obsDerivedMonths.length
+  ? `Dark: IEA observations through ${obsLastMonthStr} (${obsDerivedMonths.join(", ")} chained from published values).`
+  : `Dark: IEA observations through ${obsLastMonthStr}.`;
 ---
 
 <!doctype html>
@@ -112,7 +131,7 @@ const endMonthStr = new Date(labels[labels.length - 1] + "-15T12:00:00").toLocal
       </h1>
       <p class="faint" style="margin: 8px 0 0; font-size: 14.5px;">
         Change in global oil inventories since {anchorMonthStr}, in million barrels. Zero means
-        unchanged stocks, not empty tanks. Dark: IEA observations through October. Dashed:
+        unchanged stocks, not empty tanks. {obsCaptionClause} Dashed:
         EIA Dec 8 outlook. Dotted: June–August trend continued. Coverage differs. Updated {asOf}.
       </p>
 
@@ -162,6 +181,10 @@ const endMonthStr = new Date(labels[labels.length - 1] + "-15T12:00:00").toLocal
           const p = observed.find((p: any) => p.period === m && p.value != null);
           return p ? rebase(p.value) : null;
         });
+        // Filled marker = a value the IEA published directly (status "reported");
+        // hollow = any other status (e.g. "derived" — chained from published values).
+        const obsStatusOf = (m: string) =>
+          observed.find((p: any) => p.period === m && p.value != null)?.status ?? "reported";
         const vals = [...eiaLine, ...trendLine, ...obsLine].filter((v): v is number => v != null);
         const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
         const pad = (hi - lo) * 0.15;
@@ -218,7 +241,13 @@ const endMonthStr = new Date(labels[labels.length - 1] + "-15T12:00:00").toLocal
               },
               { ...comparisonDs(eiaLine, "#6b675c", [7, 4]), label: "EIA outlook" },
               { ...comparisonDs(trendLine, "#a39d8f", [2, 3]), label: "Recent trend" },
-              { ...comparisonDs(obsLine, "#1c1b17", undefined), label: "Observed (IEA)", pointRadius: 3, spanGaps: false },
+              {
+                ...comparisonDs(obsLine, "#1c1b17", undefined), label: "Observed (IEA)",
+                pointRadius: 3, spanGaps: false,
+                pointBackgroundColor: labels.map((m) => (obsStatusOf(m) === "reported" ? "#1c1b17" : "#f2f1ec")),
+                pointBorderColor: "#1c1b17",
+                pointBorderWidth: labels.map((m) => (obsStatusOf(m) === "reported" ? 0 : 1.5)),
+              },
             ],
           },
           options: {
