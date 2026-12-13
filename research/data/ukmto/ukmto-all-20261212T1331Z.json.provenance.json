@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-12T13:26:43.546948+00:00",
+  "sha256": "1c04e92fed8d382a9abcd83fbe7213826a9925dff897f747faf066b55aacf674",
+  "entries": 229,
+  "note": "Dec 12 daily pass fetch (~06:30 MST). +2 appends: #239 (2026-12-11, Attack, Gulf of Aden 60NM SW of Aden - tanker fired on by small skiff, AST returned fire, all safe; the Dec 11 watchlist incident) and #240 (2026-12-11, Attack, Strait of Hormuz 15NM NE of Khasab - tanker struck on port side by unknown projectile, time-late report, all crew safe, no environmental impact). No confirmed losses. Type-field flags #202/#233 (API 'suspicious activity') remain adjudicated as Attack per the Dec 5/6 adjudications (UKMTO Update 001 reclassifications; body text wins).",
+  "file": "ukmto-all-20261212T1331Z.json"
+}

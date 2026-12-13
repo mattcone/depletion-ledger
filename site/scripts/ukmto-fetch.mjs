@@ -74,7 +74,7 @@ const CRISIS_PATH = process.env.UKMTO_CRISIS_PATH
 //   UKMTO_CRISIS_PATH — crisis.ts to read/write instead of the repo copy
 //   UKMTO_MOCK_FILE   — read a local JSON file instead of calling the API
 const ARRAY_RE = /export const ukmtoIncidents[^=]*=\s*\[([\s\S]*?)\n\];/;
-const ARRAY_HEADER = 'export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempted boarding" | "advisory" | "suspicious activity"; date: string }[] = [';
+const ARRAY_HEADER = 'export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempted boarding" | "illegal boarding" | "advisory" | "suspicious activity"; date: string }[] = [';
 const ENTRY_RE = /\{\s*num:\s*(\d+),\s*type:\s*"([^"]+)",\s*date:\s*"([^"]+)"\s*\}/;
 // Reconciled date exceptions: the API's utcDateOfIncident is a registration-time
 // placeholder for these records; the original UKMTO warnings print the incident
