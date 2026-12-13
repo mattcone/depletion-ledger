@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-11";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-12";
+export const PASS_DATE = "2026-12-13";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -374,6 +374,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-10", value: 3.4631, note: "user phone read of the AAA page, Dec 10 (the site fetch failed again; Dec 5 remains unobserved) — up 0.2¢ from Dec 9's 3.4609" },
   { date: "2026-12-11", value: 3.4514, note: "user phone read of the AAA page, Dec 11 (the site fetch failed again; Dec 5 remains unobserved) — down 1.2¢ from Dec 10’s 3.4631" },
   { date: "2026-12-12", value: 3.4339, note: "AAA, Dec 12 — down 1.8¢ from Dec 11's 3.4514" },
+  { date: "2026-12-13", value: 3.4228, note: "AAA, Dec 13 — down 1.1¢ from Dec 12's 3.4339" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -483,6 +484,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-10", value: 5.3750, note: "user phone read of the AAA page, Dec 10 (the site fetch failed again) — down from Dec 9's 5.41 (Dec 5 unobserved)" },
   { date: "2026-12-11", value: 5.3377, note: "user phone read of the AAA page, Dec 11 (the site fetch failed again) — down 3.7¢ from Dec 10’s 5.3750, the fifth straight daily drop" },
   { date: "2026-12-12", value: 5.3025, note: "AAA, Dec 12 — down 3.5¢ from Dec 11's 5.3377, the sixth straight daily drop" },
+  { date: "2026-12-13", value: 5.2756, note: "AAA, Dec 13 — down 2.7¢ from Dec 12's 5.3025, the seventh straight daily drop" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -897,11 +899,12 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
     when: "Any day",
     items: [
       { item: "Another US aircraft likely downed the F-16 lost off Oman on Dec 4, CENTCOM's preliminary assessment found. The pilot was rescued (CNBC, UPI).", why: "Watch the investigation's full findings." },
-      { item: "On Dec 11, a projectile hit a tanker leaving the strait, and men in a small boat fired on another in the Gulf of Aden; no crew were hurt (UKMTO). On Dec 7, projectiles hit two ships in the strait, and the Qatari LNG carrier Umm Slal caught fire; Qatar blamed Iran (UKMTO, Seatrade). A Nave Andromeda crew member was reported killed on Dec 5, which gCaptain hasn't confirmed (Cyprus Mail).", why: "Watch whether the death is confirmed and whether the IRGC acts on its threat to counter the US blockade." },
+      { item: "The tanker hit leaving the strait on Dec 11 was the Captain Leon, with 19 Indian crew, all safe; it was also hit on Nov 20 (India's shipping minister, UKMTO, via The Week). The IRGC says three tankers hit mines in the strait from the night of Dec 12; no one else has confirmed it (Anadolu). A Nave Andromeda crew member was reported killed on Dec 5, which gCaptain hasn't confirmed (Cyprus Mail).", why: "Watch whether UKMTO confirms the mine claims or the death." },
       { item: "Traffic through the strait is thin. Windward counted about 11 crossings on Dec 3, nine with tracking off (Engine Online). Kpler's latest count, now a month old, put flows 67% below pre-war in the week to Nov 11.", why: "Watch for Kpler's next strait count." },
       { item: "OPEC+ will keep its current output quotas into 2027, Russia's Alexander Novak said Dec 7, with new targets due by June. Iraq wants its quota raised to 5.9M b/d from 4.431M (Reuters).", why: "Watch whether the dispute deepens before the June deadline." },
-      { item: "The Houthis keep attacking Saudi Arabia. A Houthi strike damaged Riyadh's Kingdom Tower early on Dec 9, wounding 13 (Saudi Civil Defense, via AP). Reuters called it the third strike on a building in central Riyadh in under a week. The Houthis sent a ceasefire proposal through Oman on Nov 30 (Al Jazeera).", why: "Watch whether Saudi Arabia takes up the proposal." },
-      { item: "The Knesset confirmed Gadi Eisenkot as prime minister on Dec 10, ending Netanyahu's rule, and Trump has invited him to the White House (Jewish Insider, LA Times). The same day, the House voted 213 to 208 for Rep. Massie's resolution to withdraw US forces from the war with Iran unless Congress authorizes it (NYT, Guardian). Brent fell 6% on Dec 11.", why: "Watch whether these steps lead to a ceasefire or a reopened strait." },
+      { item: "The Houthis keep attacking Saudi Arabia. A Dec 9 strike damaged Riyadh's Kingdom Tower, wounding 13 (Saudi Civil Defense, via AP), and Saudi air defenses downed a Houthi drone near Riyadh on Dec 13. Yemen's army says Houthi drones hit the coast guard headquarters in Aden on Dec 12, killing four (Al Jazeera, Eurasia Review). The Houthis sent a ceasefire proposal through Oman on Nov 30.", why: "Watch whether Saudi Arabia takes up the proposal." },
+      { item: "Gadi Eisenkot was confirmed prime minister on Dec 10, and Trump has invited him to the White House. At their Dec 11 handover, Netanyahu pressed for an immediate strike on Iran; Eisenkot left unconvinced (Channel 12, via Times of Israel). The US House voted 213 to 208 on Dec 10 for the Massie war-powers resolution (NYT, Guardian). Brent fell 6% on Dec 11.", why: "Watch whether Eisenkot's government moves toward a ceasefire or a strike." },
+      { item: "The US–Saudi civil nuclear deal is reported to be held until Riyadh joins the Abraham Accords, with diplomatic notes expected “as early as Monday” (WSJ, via Anadolu); a Saudi source denies the report (Times of Israel).", why: "Watch whether it is signed and whether the normalization condition holds." },
       { item: "Treasury sanctioned 11 people and 21 companies in an IRGC-linked oil shipping network on Dec 8 and blocked two tankers. It says Iran hasn't loaded oil onto any vessel since its sanctions campaign began (Treasury, Seatrade).", why: "Watch whether Iran's exports stay at zero, as Treasury and the CIA claim." },
       { item: "The Fed raised rates a quarter point to 4.00–4.25% on Dec 9 and projects two more increases in 2027. The 10-year yield has closed below 5% three days running, most recently at 4.883% on Dec 11.", why: "Watch whether the 10-year stays below 5% and how mortgage and auto rates respond." },
     ],
@@ -1021,7 +1024,7 @@ const russiaStruckRefineries = [
 export const russiaSnapshot = [
   { name: "Capacity out of service", value: "55%", delta: "Ukraine's estimate (Zelensky, Nov 15), unverified. Nearly half of Russia's refining capacity, about 930,000 tonnes a day, has been idle since November (Reuters, Dec 8).", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11). Industry sources put processing down 45% since late October, to about 3M b/d (Reuters, Nov 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
-  { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, including from Egypt (Fontanka, The Insider). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
+  { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
 ];
 
 export const russiaBanCascade = [
