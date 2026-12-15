@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-11";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-13";
+export const PASS_DATE = "2026-12-14";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -20,8 +20,8 @@ export interface SeriesPoint {
   date: string; // ISO date of observation
   value: number;
   approx?: boolean; // source gave a rounded estimate
-  note?: string;
-  tip?: string; // short tooltip-only label; the tooltip shows tip when set, else note
+  note?: string; // DATA-ONLY provenance — never rendered on the site (tooltip-hygiene rule, Dec 14; see references/charts.md). Keep the full per-day record here; it just doesn't go on a chart.
+  tip?: string; // short tooltip-only label (price + source). Tooltips render tip or the chart's source-type fallback — never note. Never put ephemeral streak state here (it goes stale).
   fred?: boolean; // true = value from the FRED weekly spot series; unset/false = futures close or settlement (tooltip source labels derive from this)
 }
 
@@ -375,6 +375,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-11", value: 3.4514, note: "user phone read of the AAA page, Dec 11 (the site fetch failed again; Dec 5 remains unobserved) — down 1.2¢ from Dec 10’s 3.4631" },
   { date: "2026-12-12", value: 3.4339, note: "AAA, Dec 12 — down 1.8¢ from Dec 11's 3.4514" },
   { date: "2026-12-13", value: 3.4228, note: "AAA, Dec 13 — down 1.1¢ from Dec 12's 3.4339" },
+  { date: "2026-12-14", value: 3.4171, note: "AAA, Dec 14 — down 0.6¢ from Dec 13's 3.4228" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -485,6 +486,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-11", value: 5.3377, note: "user phone read of the AAA page, Dec 11 (the site fetch failed again) — down 3.7¢ from Dec 10’s 5.3750, the fifth straight daily drop" },
   { date: "2026-12-12", value: 5.3025, note: "AAA, Dec 12 — down 3.5¢ from Dec 11's 5.3377, the sixth straight daily drop" },
   { date: "2026-12-13", value: 5.2756, note: "AAA, Dec 13 — down 2.7¢ from Dec 12's 5.3025, the seventh straight daily drop" },
+  { date: "2026-12-14", value: 5.2403, note: "AAA, Dec 14 — down 3.5¢ from Dec 13's 5.2756, the eighth straight daily drop" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -898,15 +900,11 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "Another US aircraft likely downed the F-16 lost off Oman on Dec 4, CENTCOM's preliminary assessment found. The pilot was rescued (CNBC, UPI).", why: "Watch the investigation's full findings." },
-      { item: "The tanker hit leaving the strait on Dec 11 was the Captain Leon, with 19 Indian crew, all safe; it was also hit on Nov 20 (India's shipping minister, UKMTO, via The Week). The IRGC says three tankers hit mines in the strait from the night of Dec 12, which no one else has confirmed (Anadolu). A Dec 5 report of a crew death on the Nave Andromeda is still unconfirmed (Cyprus Mail).", why: "Watch whether UKMTO confirms the mine claims or the death." },
+      { item: "On Dec 14, a projectile set a tanker on fire as it left the strait off Limah, Oman, and a second tanker reported a security incident (UKMTO). Iran says five tankers hit mines on Dec 13 and four more on Dec 14, the last of which had switched off its identification systems (Reuters); CENTCOM says the main shipping lanes are clear of mines (US News, Middle East Monitor, IranWire). Two Indian sailors are missing after a missile reportedly hit the Dubai-registered Emirate-5 off Oman (Firstpost). A Dec 5 report of a crew death on the Nave Andromeda is still unconfirmed (Cyprus Mail).", why: "Watch whether the mine claims or the missing sailors are confirmed." },
       { item: "Traffic through the strait is thin. Windward counted about 11 crossings on Dec 3, nine with tracking off (Engine Online). Kpler's count of crossings alone, now a month old, was 67% below pre-war in the week to Nov 11; a broader Kpler measure was 48% below in the week to Dec 2 (The National).", why: "Watch for Kpler's next strait count." },
       { item: "OPEC+ will keep its current output quotas into 2027, Russia's Alexander Novak said Dec 7, with new targets due by June. Iraq wants its quota raised to 5.9M b/d from 4.431M (Reuters).", why: "Watch whether the dispute deepens before the June deadline." },
-      { item: "The Houthis keep attacking Saudi Arabia. A Dec 9 strike damaged Riyadh's Kingdom Tower, wounding 13 (Saudi Civil Defense, via AP), and Saudi air defenses downed a Houthi drone near Riyadh on Dec 13. Yemen's army blames Houthi drones for a Dec 12 strike in Aden that killed four (Eurasia Review). The Houthis sent a ceasefire proposal through Oman on Nov 30.", why: "Watch whether Saudi Arabia takes up the proposal." },
-      { item: "Gadi Eisenkot was confirmed prime minister on Dec 10, and Trump has invited him to the White House. At their Dec 11 handover, Netanyahu pressed for an immediate strike on Iran; Eisenkot left unconvinced (Channel 12, via Times of Israel). The US House also passed a resolution Dec 10 to pull US forces from the war (NYT).", why: "Watch whether Eisenkot's government moves toward a ceasefire or a strike." },
-      { item: "The US is holding up a civil nuclear deal with Saudi Arabia until it normalizes ties with Israel; notes could be exchanged as early as Dec 14 (WSJ, via Anadolu). A Saudi source denies it (Times of Israel).", why: "Watch whether the deal is signed." },
-      { item: "Treasury sanctioned 11 people and 21 companies in an IRGC-linked oil shipping network on Dec 8 and blocked two tankers. It says Iran hasn't loaded oil onto any vessel since its sanctions campaign began (Treasury, Seatrade).", why: "Watch whether Iran's exports stay at zero, as Treasury and the CIA claim." },
-      { item: "The Fed raised rates a quarter point to 4.00–4.25% on Dec 9 and projects two more increases in 2027. The 10-year yield has closed below 5% three days running, most recently at 4.883% on Dec 11.", why: "Watch whether the 10-year stays below 5% and how mortgage and auto rates respond." },
+      { item: "The Houthis keep attacking Saudi Arabia. On Dec 12 they claimed five attacks, including fires at an East-West pipeline pumping station and a gas plant; the claims couldn't be verified, and Saudi Arabia hasn't commented (Defense Post). Saudi air defenses downed a Houthi drone near Riyadh on Dec 13, after a Dec 9 strike damaged Riyadh's Kingdom Tower, wounding 13 (AP). The Houthis sent a ceasefire proposal through Oman on Nov 30.", why: "Watch whether the pipeline attacks disrupt flows, and whether Saudi Arabia takes up the proposal." },
+      { item: "Gadi Eisenkot, prime minister since Dec 10, is expected to meet Trump at Mar-a-Lago later this month (NBC, CNN). At their Dec 11 handover, Netanyahu pressed for an immediate strike on Iran; Eisenkot left unconvinced (Channel 12, via Times of Israel). Kuwait's army reported drone attacks early Dec 14, and Iran's Revolutionary Guards said they hit a US drone center at a Kuwaiti air base (AP, Defense Post).", why: "Watch whether Eisenkot's government moves toward a ceasefire or a strike, and whether Iran keeps hitting Gulf states that host US forces." },
     ],
   },
   {
@@ -919,7 +917,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
     when: "Dec 31",
     items: [
       { item: "CIA Director John Ratcliffe said Dec 5 that by the end of December, “the last drops of Iranian oil that were outside the blockade will be gone,” leaving Iran with no oil income for the first time in 47 years (NBC).", why: "Watch whether Iran's exports actually stop by year-end." },
-      { item: "Trump said Dec 11 that Putin agreed to Russia-Ukraine holiday ceasefires on Dec 31–Jan 2 and Jan 6–8. Zelenskyy backs the plan but says the dates are still being discussed. The two sides also agreed to swap 3,404 prisoners (Kyiv Independent).", why: "Watch whether both sides confirm the dates and the truces hold." },
+      { item: "Trump said Dec 11 that Putin agreed to Russia-Ukraine holiday ceasefires on Dec 31–Jan 2 and Jan 6–8 (Washington Post); the Kremlin says Putin proposed them (Defense Post). Zelenskyy backs the plan, though he says the dates are still being discussed. Peskov says Russia is preparing a statement on a Dec 24–26 truce. The two sides also agreed to swap 3,404 prisoners (Kyiv Independent).", why: "Watch whether the truces hold and whether a Dec 24–26 truce is added." },
     ],
   },
 ];
@@ -1022,7 +1020,7 @@ const russiaStruckRefineries = [
 // (Bloomberg, Moscow Times, Kyiv Independent, Oct 16). Counted on the strike-plus-fire
 // criterion; any halt is unverified.
 export const russiaSnapshot = [
-  { name: "Capacity out of service", value: "55%", delta: "Ukraine's estimate (Zelensky, Nov 15), unverified. Nearly half of Russia's refining capacity, about 930,000 tonnes a day, has been idle since November (Reuters, Dec 8).", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11). Industry sources put processing down 45% since late October, to about 3M b/d (Reuters, Nov 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
+  { name: "Capacity out of service", value: "~50%", delta: "Nearly half of Russia's refining capacity, about 930,000 tonnes a day, has been idle since November (Reuters, Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11). Industry sources put processing down 45% since late October, to about 3M b/d (Reuters, Nov 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
   { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
 ];
@@ -1042,13 +1040,16 @@ export const russiaBanCascade = [
 // NY Fed yield-curve model (newyorkfed.org prob_rec.pdf): printed 25 in early Sep; 12.76%
 // for the Sep 2027 horizon using data through Sep 2026, checked Oct 16 → dot at 13.
 export const recessionOdds = [
-  { name: "Moody's", pct: 50, note: "highest estimate" },
-  { name: "JPMorgan", pct: 35, note: "" },
-  { name: "Polymarket (by end-2027)", pct: 32.5, note: "covers a longer period · Dec 9" },
-  { name: "TD Securities", pct: 25, note: "Sep 7" },
-  { name: "WSJ poll (71 economists)", pct: 24, note: "Oct 11 · Jul 25% · Apr 33%" },
-  { name: "Goldman Sachs", pct: 15, note: "since Jun 26 · restated Sep 14" },
-  { name: "NY Fed model", pct: 13, note: "yield-curve model · data through Sep" },
+  // `tip` (not `note`): these are short tooltip labels — the chart renders the tip,
+  // and the tooltip-hygiene rule (Dec 14) keeps the long-form `note` field out of
+  // page code entirely. Don't rename back.
+  { name: "Moody's", pct: 50, tip: "highest estimate" },
+  { name: "JPMorgan", pct: 35, tip: "" },
+  { name: "Polymarket (by end-2027)", pct: 32.5, tip: "covers a longer period · Dec 9" },
+  { name: "TD Securities", pct: 25, tip: "Sep 7" },
+  { name: "WSJ poll (71 economists)", pct: 24, tip: "Oct 11 · Jul 25% · Apr 33%" },
+  { name: "Goldman Sachs", pct: 15, tip: "since Jun 26 · restated Sep 14" },
+  { name: "NY Fed model", pct: 13, tip: "yield-curve model · data through Sep" },
 ];
 
 export const ratesStats = [
@@ -1754,6 +1755,8 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 238, type: "attack", date: "2026-12-08" },
   { num: 239, type: "attack", date: "2026-12-11" },
   { num: 240, type: "attack", date: "2026-12-11" },
+  { num: 241, type: "attack", date: "2026-12-14" },
+  { num: 242, type: "attack", date: "2026-12-14" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1764,7 +1767,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-12";
+export const ukmtoCoverageEnd = "2026-12-14";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

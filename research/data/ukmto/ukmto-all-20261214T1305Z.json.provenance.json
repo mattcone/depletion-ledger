@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-14T13:02:31.479213+00:00",
+  "sha256": "c8108725997f73a5401f0f2dcfdecc1abb0506b6bb27a52938e9bc96170803bd",
+  "entries": 231,
+  "note": "Dec 14 daily pass fetch (~06:05 MST). +2 appends: #241 (2026-12-14 0005UTC, Attack, Strait of Hormuz 11NM NE of Limah, Oman - tanker outbound struck on starboard side by unknown projectile, fire onboard, no casualties, environmental impact unknown) and #242 (2026-12-14 1032UTC, Attack, time-late report, Strait of Hormuz, tanker inbound, no injuries, no environmental impact). No confirmed losses - tanker-loss input stays 1. Type-field flags #202/#233 (API 'suspicious activity') remain adjudicated as Attack per the body-text reclassifications (Update 001s).",
+  "file": "ukmto-all-20261214T1305Z.json"
+}

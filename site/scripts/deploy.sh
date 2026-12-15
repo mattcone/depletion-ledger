@@ -180,6 +180,17 @@ if [[ -z "$BUNDLE" ]]; then
 fi
 echo "  bundle: $BUNDLE"
 
+# Tooltip-hygiene lint (Dec 14): chart hover labels are price + a short source tip;
+# the per-day `note` (provenance) must never render in page code, and no `tip` may
+# carry ephemeral streak state ("Nth straight decline" goes stale). Source-level check
+# on src/ — refuses the deploy before it ships. Details: references/charts.md.
+echo "→ tooltip-hygiene lint…"
+if ! node "$SITE/scripts/lint-chart-labels.mjs"; then
+  echo "FATAL: tooltip-hygiene lint failed — a chart label would render stale commentary" >&2
+  echo "or provenance. Fix per references/charts.md and re-run. The deploy was NOT run." >&2
+  exit 10
+fi
+
 # Chart geometry + console check on the EXACT bytes about to be deployed (local mirror
 # of dist/ — no propagation lag). CLIP/NOTBUILT/missing-endpoint-dot fails the deploy
 # before it ships; the pass can still re-run `python3 scripts/verify-live.py staging`

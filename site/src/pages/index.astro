@@ -2356,7 +2356,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                     if (ctx.datasetIndex !== 0) return "";
                     const r = byName[String(ctx.raw.y)];
                     const horizon = r?.name === "Polymarket (by end-2027)" ? "US recession by end-2027" : "12-mo US recession";
-                    return r ? ` ${r.pct}% — ${horizon}${r.note ? " · " + r.note : ""}` : "";
+                    return r ? ` ${r.pct}% — ${horizon}${r.tip ? " · " + r.tip : ""}` : "";
                   },
                 },
               },
@@ -2619,13 +2619,18 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           plugins: {
             tooltip: {
               filter: (item: { datasetIndex: number }) => item.datasetIndex === 0,
-              // Same shape as the gas tooltips: price + short source tip, no commentary.
-              // The full per-day provenance stays in the data as `note`.
+              // Price + short source tip only, no commentary (user ask, Dec 14): the
+              // `note` fallback used to leak the per-day provenance into the hover label,
+              // and the streak counts in it ("Nth straight decline", "eighth straight
+              // daily drop") went stale the moment the streak moved on — a dot from six
+              // weeks ago still read "fifth straight decline". Same shape as the earlier
+              // dots, which all carry tip: "AAA" → "$5.85 — AAA". The full per-day
+              // provenance stays in the data as `note`; it just doesn't render on hover.
               callbacks: {
                 title: (items: { dataIndex: number }[]) => fmt(dieselYtd[items[0].dataIndex].date),
                 label: (ctx) =>
                   ctx.datasetIndex === 0
-                    ? ` $${ctx.parsed.y.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} — ${dieselYtd[ctx.dataIndex].tip || dieselYtd[ctx.dataIndex].note || "AAA"}`
+                    ? ` $${ctx.parsed.y.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} — ${dieselYtd[ctx.dataIndex].tip || "AAA"}`
                     : null,
               },
             },
@@ -2656,15 +2661,17 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // Reference lines run the full axis width — the endpoint follows the scale's max
       // (a hardcoded doy stopped short of the right edge once the scale was extended).
       const gasRef = (val: number) => [{ x: 0, y: val }, { x: gasXScale.max, y: val }];
-      // Tooltip shows the SHORT label (tip, like the Brent chart's tip/note split) — the
-      // full provenance note runs ~120 chars and overflowed the canvas as one line.
-      const gasTooltip = (pts: { date: string; value: number; assessed?: boolean; tip?: string; note?: string }[]) => ({
+      // Tooltip shows the SHORT label only: the point's `tip`, else its source type
+      // (assessed spot vs EIA weekly avg). It must NOT fall back to `note` — the
+      // per-day provenance is data-only; rendering it leaked long commentary into the
+      // hover label (tooltip-hygiene rule, Dec 14 — see references/charts.md).
+      const gasTooltip = (pts: { date: string; value: number; assessed?: boolean; tip?: string }[]) => ({
         filter: (item: { datasetIndex: number }) => item.datasetIndex === 0,
         callbacks: {
           title: (items: { dataIndex: number }[]) => fmt(pts[items[0].dataIndex].date),
           label: (ctx: { dataIndex: number }) => {
             const p = pts[ctx.dataIndex];
-            return ` $${p.value.toFixed(2)} — ${p.tip || p.note || (p.assessed ? "assessed spot" : "EIA weekly avg")}`;
+            return ` $${p.value.toFixed(2)} — ${p.tip || (p.assessed ? "assessed spot" : "EIA weekly avg")}`;
           },
         },
       });
@@ -2877,7 +2884,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 },
                 label: (ctx) =>
                   ctx.dataset.label === "Brent"
-                    ? ` $${ctx.parsed.y.toFixed(2)} — Brent${(brentYtd[ctx.dataIndex].tip ?? brentYtd[ctx.dataIndex].note) ? " · " + (brentYtd[ctx.dataIndex].tip ?? brentYtd[ctx.dataIndex].note) : ""}`
+                    ? ` $${ctx.parsed.y.toFixed(2)} — Brent${brentYtd[ctx.dataIndex].tip ? " · " + brentYtd[ctx.dataIndex].tip : ""}`
                     : ctx.dataset.label === "WTI"
                       ? ` $${ctx.parsed.y.toFixed(2)} — WTI (${wtiNonFred.has(wtiWeekly[ctx.dataIndex].date) ? "front-month futures close" : "FRED weekly spot"})`
                       : null,
@@ -3062,7 +3069,15 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // diesel 144.9 / gasoline 63.1); Dec 9 AAA → Dec 9 WTI settle 82.01 (same-day — re-paired
       // from the Dec 8 basis once the Dec 9 settlement landed, Dec 10 morning pass; diesel 145.2 /
       // gasoline 63.3); Dec 10 AAA → Dec 9 WTI settle 82.01 (no same-day settlement at the Dec 10
-      // morning pass — the Dec 10 settlement lands 14:30 ET; diesel 143.7 / gasoline 63.4).
+      // morning pass — the Dec 10 settlement lands 14:30 ET; diesel 143.7 / gasoline 63.4);
+      // Dec 11 AAA → Dec 10 WTI settle 81.91 (no same-day settlement at the Dec 11 morning pass —
+      // the Dec 11 settlement lands 14:30 ET; diesel 142.3 / gasoline 63.0); Dec 11 AAA → Dec 11
+      // WTI settle 77.20 (same-day — re-paired once the Dec 11 settlement landed, Dec 12 pass;
+      // diesel 147.0 / gasoline 67.8); Dec 12 AAA → Dec 11 WTI settle 77.20 (no same-day
+      // settlement — Dec 12–13 are the weekend; diesel 145.5 / gasoline 67.0); Dec 13 AAA →
+      // Dec 11 WTI settle 77.20 (no same-day settlement at the Dec 13 morning pass; diesel 144.4 /
+      // gasoline 66.6); Dec 14 AAA → Dec 11 WTI settle 77.20 (no same-day settlement at the
+      // Dec 14 morning pass — the Dec 14 settlement lands 14:30 ET; diesel 142.9 / gasoline 66.3).
       // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
       // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
       // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired
