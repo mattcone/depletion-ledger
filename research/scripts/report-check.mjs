@@ -81,6 +81,35 @@ async function getBuf(url) {
 }
 const cp1252 = (buf) => new TextDecoder("cp1252").decode(buf);
 
+// ── EIA wstk API fallback (added Dec 15) ─────────────────────────────────────
+// ir.eia.gov IP-blocks this box since ~Dec 1 (403 "Access Restricted" on every
+// UA/-L/header variant for every wpsr/*.csv) — api.eia.gov works and carries the
+// same numbers. Verified Dec 15: WCSSTUS1 (the SPR itself) w/e Dec 4 = 267,072 →
+// 267.072M, exactly the WPSR Table 1 value. Unit gotcha: API labels units "MBBL"
+// but values are THOUSANDS of barrels — divide by 1000. The API can lag ~1h on
+// release morning (API-RECIPES Sep 23); a stale period reads as CURRENT, never wrong.
+async function eiaWstkLatest(seriesId) {
+  const keyPath = join(REPO, ".eia_api_key");
+  if (!existsSync(keyPath)) throw new Error(`no ${keyPath} — wstk API fallback unavailable`);
+  const key = readFileSync(keyPath, "utf8").trim();
+  const url = new URL("https://api.eia.gov/v2/petroleum/stoc/wstk/data/");
+  url.searchParams.set("api_key", key);
+  url.searchParams.set("data[0]", "value");
+  url.searchParams.set("facets[series][]", seriesId);
+  url.searchParams.set("frequency", "weekly");
+  url.searchParams.set("sort[0][column]", "period");
+  url.searchParams.set("sort[0][direction]", "desc");
+  url.searchParams.set("length", "1");
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`eia wstk API ${seriesId}: HTTP ${res.status}`);
+  const rows = (await res.json())?.response?.data;
+  if (!Array.isArray(rows) || !rows.length) throw new Error(`eia wstk API ${seriesId}: no rows`);
+  const { period, value } = rows[0];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(period) || value == null || Number.isNaN(+value))
+    throw new Error(`eia wstk API ${seriesId}: unexpected shape`);
+  return { period, mbbl: +(Number(value) / 1000).toFixed(3) }; // API returns value as a STRING
+}
+
 // python3 program: parses STEO_m.xlsx (argv[1]) + the STEO page HTML (argv[2]) → JSON.
 // Layout verified Oct 6 against the Sep 2026 edition (values match crisis.ts: Aug 2026
 // world net withdrawal +4.07 mb/d; 2026 Brent 2H26 ~$90 / 2027 $74 from the page prose).
@@ -172,36 +201,56 @@ const WPSR_ROWS = new Set(["Crude Oil", "Commercial (Excluding SPR)", "Strategic
 
 async function runWpsr(man) {
   say("## WPSR (weekly, Wed 10:30 ET, w/e preceding Friday)");
-  const buf = await getBuf("https://ir.eia.gov/wpsr/table1.csv");
-  const rows = csvRows(cp1252(buf));
-  const hdr = rows[0];
-  const week = wEndUS(hdr[1]); // col 1 = newest week-ending date (col 0 is the stub header)
+  let week = null;
+  let rows = null;
+  try {
+    const buf = await getBuf("https://ir.eia.gov/wpsr/table1.csv");
+    rows = csvRows(cp1252(buf));
+    week = wEndUS(rows[0][1]); // col 1 = newest week-ending date (col 0 is the stub header)
+    if (!week) throw new Error("WPSR table1.csv header layout changed");
+  } catch (e) {
+    // ir.eia.gov IP-blocks this box (403 "Access Restricted" on every UA/-L variant,
+    // verified Dec 15) — wstk API fallback for the period check + headline series.
+    say(`  table1.csv unavailable (${e.message}) — wstk API fallback (ir.eia.gov IP-blocked)`);
+    week = (await eiaWstkLatest("WGTSTUS1")).period;
+  }
   const prev = man.wpsr?.lastWeekEnd;
-  if (!week) throw new Error("WPSR table1.csv header layout changed");
   if (prev && week <= prev) { say(`  w/e ${week} — CURRENT (last ingested ${prev}). Nothing to do.`); return man; }
   say(`  w/e ${week} — **NEW** (last ingested ${prev || "never"})`);
 
   const dir = join(DATA, "wpsr", `wpsr-${week}`);
-  const prov = { report: "EIA WPSR", weekEnd: week, url: "https://www.eia.gov/petroleum/supply/weekly/", retrievedAt: new Date().toISOString(), files: [] };
-  for (const [t, desc] of Object.entries(WPSR_TABLES)) {
-    const b = await getBuf(`https://ir.eia.gov/wpsr/${t}.csv`);
-    saveEdition(dir, `${t}.csv`, b, prov);
-  }
-  writeFileSync(join(dir, "provenance.json"), JSON.stringify(prov, null, 2));
-  say(`  saved ${Object.keys(WPSR_TABLES).length} tables → ${dir}`);
-
-  // key rows: newest value, WoW difference, YoY (cols: 0 label, 1 newest, 3 WoW diff, 6 YoY)
-  say("  key rows (latest / WoW / YoY):");
-  let inStocks = true;
-  for (const row of rows.slice(1)) {
-    if (row[0] === "STUB_1") { if (!inStocks) break; inStocks = false; continue; } // 2nd section starts
-    if (inStocks && WPSR_ROWS.has(row[0])) {
-      const wow = row[3] != null && row[3] !== "" ? +row[3] : null;
-      const yoy = row[6] != null && row[6] !== "" ? +row[6] : null;
-      say(`    ${row[0]}: ${row[1]}M  (${wow == null ? "n/a" : `${wow >= 0 ? "+" : ""}${wow}M WoW`}, ${yoy == null ? "n/a" : `${yoy}M YoY`})`);
+  if (rows) {
+    const prov = { report: "EIA WPSR", weekEnd: week, url: "https://www.eia.gov/petroleum/supply/weekly/", retrievedAt: new Date().toISOString(), files: [] };
+    for (const [t, desc] of Object.entries(WPSR_TABLES)) {
+      const b = await getBuf(`https://ir.eia.gov/wpsr/${t}.csv`);
+      saveEdition(dir, `${t}.csv`, b, prov);
     }
+    writeFileSync(join(dir, "provenance.json"), JSON.stringify(prov, null, 2));
+    say(`  saved ${Object.keys(WPSR_TABLES).length} tables → ${dir}`);
+
+    // key rows: newest value, WoW difference, YoY (cols: 0 label, 1 newest, 3 WoW diff, 6 YoY)
+    say("  key rows (latest / WoW / YoY):");
+    let inStocks = true;
+    for (const row of rows.slice(1)) {
+      if (row[0] === "STUB_1") { if (!inStocks) break; inStocks = false; continue; } // 2nd section starts
+      if (inStocks && WPSR_ROWS.has(row[0])) {
+        const wow = row[3] != null && row[3] !== "" ? +row[3] : null;
+        const yoy = row[6] != null && row[6] !== "" ? +row[6] : null;
+        say(`    ${row[0]}: ${row[1]}M  (${wow == null ? "n/a" : `${wow >= 0 ? "+" : ""}${wow}M WoW`}, ${yoy == null ? "n/a" : `${yoy}M YoY`})`);
+      }
+    }
+    man.wpsr = { lastWeekEnd: week, dir, via: "table1.csv", at: prov.retrievedAt };
+  } else {
+    // API route: print the headline series (values match Table 1 exactly — verified
+    // Dec 15). CSV tables can't be archived while ir.eia.gov is IP-blocked; the API
+    // response IS the provenance (recorded in the manifest via `via`).
+    for (const [id, label] of [["WCSSTUS1", "SPR"], ["WCESTUS1", "commercial crude (ex-SPR)"], ["WCRSTUS1", "total crude incl SPR"], ["WDISTUS1", "distillates"], ["WGTSTUS1", "gasoline"]]) {
+      try { const r = await eiaWstkLatest(id); say(`    ${label} (${id}): ${r.mbbl}M (w/e ${r.period})`); }
+      catch (e) { say(`    ${label} (${id}): unavailable (${e.message})`); }
+    }
+    say("  (CSV tables not archived — ir.eia.gov IP-blocked; API values verified against Table 1 Dec 15)");
+    man.wpsr = { lastWeekEnd: week, via: "eia-wstk-api", at: new Date().toISOString() };
   }
-  man.wpsr = { lastWeekEnd: week, dir, at: prov.retrievedAt };
   say(`  next: WPSR w/e ${nextWeekEnd(week)} prints next Wednesday 10:30 ET · ingestion into crisis.ts (sprWeekly etc.) is the pass's step`);
   return man;
 }

@@ -6,8 +6,12 @@
 //   AAA retail (regular + diesel)   via the brave-search skill's content.js
 //   WTI / Brent closes (CL=F, BZ=F) Yahoo v8 chart API (no key)
 //   10-yr close (^TNX)              Yahoo v8 chart API (no key, direct percentage)
-//   SPR level                       WPSR table1.csv (no key, cp1252, week-ending Fri)
-//   commercial crude (ex-SPR)       WPSR table1.csv "Crude Oil" − SPR row (no key;
+//   SPR level                       WPSR table1.csv (cp1252, week-ending Fri), fallback
+//                                   EIA wstk API WCSSTUS1 — ir.eia.gov IP-blocks this box
+//                                   (403 "Access Restricted" on every UA/-L variant,
+//                                   verified Dec 15); API values match Table 1 exactly
+//   commercial crude (ex-SPR)       WPSR table1.csv "Crude Oil" − SPR row, fallback EIA
+//                                   wstk API WCESTUS1 (commercial-only, direct;
 //                                   table1's "Crude Oil" INCLUDES the SPR)
 //   TTF / JKM                       brave search for the Global LNG Hub post, then
 //                                   content.js on the body — the TTF/JKM lines are
@@ -54,6 +58,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SITE = join(here, "..");
+const REPO = join(SITE, ".."); // .eia_api_key lives at the repo root — never in site/
+const EIA_KEY = join(REPO, ".eia_api_key");
 const CRISIS = join(SITE, "src", "data", "crisis.ts");
 const LOGS = join(SITE, "..", "research", "logs");
 const BRAVE = "/home/mcone/.pi/agent/skills/pi-skills/brave-search";
@@ -112,23 +118,67 @@ async function yahoo(sym, range = "5d") {
     .filter((p) => p.value != null);
 }
 
+// ── EIA wstk API fallback (added Dec 15) ─────────────────────────────────────
+// ir.eia.gov IP-blocks this box since ~Dec 1 (403 "Access Restricted" on every
+// UA/-L/header variant for every wpsr/*.csv) — api.eia.gov works and carries the
+// same numbers. Verified Dec 15: WCSSTUS1 w/e Dec 4 = 267,072 → 267.072M, exactly
+// the WPSR Table 1 / sprWeekly value; WCESTUS1 = 424,555 → 424.555M =
+// commercialCrude2026. WCSSTUS1 IS the SPR itself (API-RECIPES Sep 16) — the old
+// "SPR is not in the API" note was wrong. Unit gotcha (API-RECIPES Sep 16): the API
+// labels units "MBBL" but values are THOUSANDS of barrels — divide by 1000. The API
+// can lag ~1h on release morning (API-RECIPES Sep 23); a stale period reads as
+// "not landed", never a wrong value, and apply is idempotent + strictly-increasing.
+async function eiaWstkLatest(seriesId) {
+  if (!existsSync(EIA_KEY)) throw new Error(`no ${EIA_KEY} — wstk API fallback unavailable`);
+  const key = readFileSync(EIA_KEY, "utf8").trim();
+  const url = new URL("https://api.eia.gov/v2/petroleum/stoc/wstk/data/");
+  url.searchParams.set("api_key", key);
+  url.searchParams.set("data[0]", "value");
+  url.searchParams.set("facets[series][]", seriesId);
+  url.searchParams.set("frequency", "weekly");
+  url.searchParams.set("sort[0][column]", "period");
+  url.searchParams.set("sort[0][direction]", "desc");
+  url.searchParams.set("length", "1");
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`eia wstk API ${seriesId}: HTTP ${res.status}`);
+  const rows = (await res.json())?.response?.data;
+  if (!Array.isArray(rows) || !rows.length) throw new Error(`eia wstk API ${seriesId}: no rows`);
+  const { period, value } = rows[0];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(period) || value == null || Number.isNaN(+value))
+    throw new Error(`eia wstk API ${seriesId}: unexpected shape`);
+  return { period, mbbl: +(Number(value) / 1000).toFixed(3) }; // API returns value as a STRING
+}
+
 async function fetchSPR() {
-  const buf = await (await fetch("https://ir.eia.gov/wpsr/table1.csv", {
-    headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
-  })).arrayBuffer();
-  const csv = new TextDecoder("cp1252").decode(buf);
-  const lines = csv.split(/\r?\n/);
-  const hdr = lines[0].split(",");
-  const weekM = hdr[1].replace(/"/g, "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
-  const spr = lines.find((l) => l.startsWith('"Strategic Petroleum Reserve (SPR)"'));
-  if (!weekM || !spr) throw new Error("SPR: table1.csv layout changed");
-  // strip quotes first, then take the first numeric cell — a naive split(',') breaks
-  // if EIA ever puts a thousands separator inside the quotes ("1,528.080")
-  const cells = spr.replace(/"/g, "").split(",").map((s) => s.trim());
-  const levelCell = cells.find((c) => /^\d[\d,]*\.\d+$/.test(c));
-  if (!levelCell) throw new Error("SPR: table1.csv layout changed (no numeric level)");
-  const date = `20${weekM[3]}-${weekM[1].padStart(2, "0")}-${weekM[2].padStart(2, "0")}`;
-  return { date, level: +levelCell.replace(/,/g, "") };
+  try {
+    const res = await fetch("https://ir.eia.gov/wpsr/table1.csv", {
+      headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`); // IP-block → 403; wstk API fallback below
+    const buf = await res.arrayBuffer();
+    const csv = new TextDecoder("cp1252").decode(buf);
+    const lines = csv.split(/\r?\n/);
+    const hdr = lines[0].split(",");
+    const weekM = hdr[1].replace(/"/g, "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
+    const spr = lines.find((l) => l.startsWith('"Strategic Petroleum Reserve (SPR)"'));
+    if (!weekM || !spr) throw new Error("SPR: table1.csv layout changed");
+    // strip quotes first, then take the first numeric cell — a naive split(',') breaks
+    // if EIA ever puts a thousands separator inside the quotes ("1,528.080")
+    const cells = spr.replace(/"/g, "").split(",").map((s) => s.trim());
+    const levelCell = cells.find((c) => /^\d[\d,]*\.\d+$/.test(c));
+    if (!levelCell) throw new Error("SPR: table1.csv layout changed (no numeric level)");
+    const date = `20${weekM[3]}-${weekM[1].padStart(2, "0")}-${weekM[2].padStart(2, "0")}`;
+    return { date, level: +levelCell.replace(/,/g, ""), source: "table1.csv" };
+  } catch (e1) {
+    // ir.eia.gov IP-blocked from this box (Dec 15: 403 on every variant) — wstk API:
+    // WCSSTUS1 IS the SPR (API-RECIPES Sep 16; value matches Table 1 exactly)
+    try {
+      const w = await eiaWstkLatest("WCSSTUS1");
+      return { date: w.period, level: w.mbbl, source: `wstk API WCSSTUS1 (table1.csv failed: ${e1.message})` };
+    } catch (e2) {
+      throw new Error(`SPR: both routes failed — table1.csv: ${e1.message} | API: ${e2.message}`);
+    }
+  }
 }
 
 // TTF/JKM: find the newest Global LNG Hub post, then pull its body and print the
@@ -194,24 +244,38 @@ function braveCompact(query, n, freshness) {
 // table1.csv has several "Crude Oil Supply" rows further down — the stocks row is the
 // first line starting exactly with "\"Crude Oil\"".
 async function fetchCommercialCrude() {
-  const buf = await (await fetch("https://ir.eia.gov/wpsr/table1.csv", {
-    headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
-  })).arrayBuffer();
-  const csv = new TextDecoder("cp1252").decode(buf);
-  const lines = csv.split(/\r?\n/);
-  const weekM = lines[0].split(",")[1].replace(/"/g, "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
-  const firstNum = (row) => {
-    const cells = row.replace(/"/g, "").split(",").map((s) => s.trim());
-    return cells.find((c) => /^\d[\d,]*\.\d+$/.test(c));
-  };
-  const crude = lines.find((l) => l.startsWith('"Crude Oil"'));
-  const spr = lines.find((l) => l.startsWith('"Strategic Petroleum Reserve (SPR)"'));
-  const c = firstNum(crude || ""), s = firstNum(spr || "");
-  if (!weekM || !c || !s) throw new Error("commercial crude: table1.csv layout changed");
-  return {
-    date: `20${weekM[3]}-${weekM[1].padStart(2, "0")}-${weekM[2].padStart(2, "0")}`,
-    value: +((+c.replace(/,/g, "")) - (+s.replace(/,/g, ""))).toFixed(3),
-  };
+  try {
+    const res = await fetch("https://ir.eia.gov/wpsr/table1.csv", {
+      headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`); // IP-block → 403; wstk API fallback below
+    const buf = await res.arrayBuffer();
+    const csv = new TextDecoder("cp1252").decode(buf);
+    const lines = csv.split(/\r?\n/);
+    const weekM = lines[0].split(",")[1].replace(/"/g, "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
+    const firstNum = (row) => {
+      const cells = row.replace(/"/g, "").split(",").map((s) => s.trim());
+      return cells.find((c) => /^\d[\d,]*\.\d+$/.test(c));
+    };
+    const crude = lines.find((l) => l.startsWith('"Crude Oil"'));
+    const spr = lines.find((l) => l.startsWith('"Strategic Petroleum Reserve (SPR)"'));
+    const c = firstNum(crude || ""), s = firstNum(spr || "");
+    if (!weekM || !c || !s) throw new Error("commercial crude: table1.csv layout changed");
+    return {
+      date: `20${weekM[3]}-${weekM[1].padStart(2, "0")}-${weekM[2].padStart(2, "0")}`,
+      value: +((+c.replace(/,/g, "")) - (+s.replace(/,/g, ""))).toFixed(3),
+      source: "table1.csv",
+    };
+  } catch (e1) {
+    // ir.eia.gov IP-blocked from this box — wstk API WCESTUS1 IS commercial-only
+    // (ex-SPR) directly, no subtraction needed (cross-checked vs table1 before the block)
+    try {
+      const w = await eiaWstkLatest("WCESTUS1");
+      return { date: w.period, value: w.mbbl, source: `wstk API WCESTUS1 (table1.csv failed: ${e1.message})` };
+    } catch (e2) {
+      throw new Error(`commercial crude: both routes failed — table1.csv: ${e1.message} | API: ${e2.message}`);
+    }
+  }
 }
 
 // GlobalSecurity daily ops update (primary news source, data cutoff ~0500 ET) —
@@ -436,11 +500,12 @@ async function runFetch() {
     say(`  → brave-search: ./search.js "<asset> <price move> reason" --freshness pd  (the wrapper takes pd/pw/pm/py — 1d/1w are silently ignored by Brave)`);
   }
 
-  say("\n## SPR (WPSR table1.csv)");
+  say("\n## SPR (WPSR — table1.csv, fallback wstk API)");
   try {
     const s = await fetchSPR();
     const last = lastDate(src, "sprWeekly");
     say(`  week ending ${s.date}: ${s.level} Mbbl` + (s.date > last ? `   **NEW (site ends ${last})**` : `   (site current)`));
+    if (s.source !== "table1.csv") say(`  route: ${s.source}`);
   } catch (e) { say(`  ERROR: ${e.message}`); }
 
   say("\n## TTF / JKM (Global LNG Hub — the plotted value is still chosen by hand)");
@@ -622,19 +687,26 @@ async function runApply() {
     return;
   }
 
-  // DATA_AS_OF → newest applied date (only if it advances)
+  // DATA_AS_OF → newest applied SETTLEMENT date (only if it advances). Convention
+  // (skill, since Dec 4, 2026): DATA_AS_OF = newest settlement date, advances only
+  // when a new settlement is applied — NOT the AAA date (gasolineYtd/dieselYtd),
+  // NOT WPSR dates (sprWeekly/commercialCrude2026). The old "newest applied date"
+  // logic bumped to the AAA date whenever the day's AAA was applied alongside the
+  // prior day's settlement (the daily case), forcing a manual correction every pass
+  // (hit Dec 15, 2026: script set Dec 15, corrected to Dec 14).
+  const SETTLEMENT_SERIES = new Set(["wtiWeekly", "brentYtd", "treasury10y"]);
   let srcFinal = src;
   const asOf = (src.match(/DATA_AS_OF = "(\d{4}-\d{2}-\d{2})"/) || [])[1];
-  const newest = applied.map((e) => e.date).sort().pop();
+  const newest = applied.filter((e) => SETTLEMENT_SERIES.has(e.series)).map((e) => e.date).sort().pop();
   // callback form: no "$" in these dates today, but a replacement string would
   // interpret any that ever appear
-  if (newest > asOf) srcFinal = src.replace(`DATA_AS_OF = "${asOf}"`, () => `DATA_AS_OF = "${newest}"`);
+  if (newest && newest > asOf) srcFinal = src.replace(`DATA_AS_OF = "${asOf}"`, () => `DATA_AS_OF = "${newest}"`);
 
   say(`# daily-update apply${DRY ? " (DRY RUN — nothing written)" : ""}`);
   for (const e of applied) say(`  + ${e.series}: ${e.date} → ${e.value}`);
   for (const s of skipped) say(`  · ${s}`);
   for (const n of notes) say(`  ! ${n}`);
-  if (newest > asOf) say(`  + DATA_AS_OF: ${asOf} → ${newest}`);
+  if (newest && newest > asOf) say(`  + DATA_AS_OF: ${asOf} → ${newest}`);
 
   if (DRY) { say("\nDry run — pass without --dry-run to write."); return; }
   const bak = CRISIS + `.bak-${Date.now()}`;

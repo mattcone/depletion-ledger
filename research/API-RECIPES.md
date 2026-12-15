@@ -160,6 +160,16 @@ curl -sG "https://api.eia.gov/v2/petroleum/stoc/wstk/data/" \
 #   /petroleum/supply/weekly/ (old /petroleum/wpsr/ 404s), and the full-report PDF
 #   (wpsrall.pdf) was DISCONTINUED effective the Sep 23, 2026 release — the URL serves a
 #   1-page "discontinued" notice; the CSVs are now the only table source.
+#   NOTE (Dec 15): ir.eia.gov IP-blocks this box — every wpsr/*.csv returns 403
+#   "Access Restricted" regardless of UA/-L/headers (14+ days as of Dec 15; the
+#   eia.gov pages themselves, www.eia.gov + api.eia.gov, are unaffected). Workaround
+#   (implemented Dec 15 in daily-update.mjs + report-check.mjs — both fall back
+#   automatically): the wstk API. WCSSTUS1 IS the SPR itself, WCESTUS1 is commercial
+#   crude ex-SPR (direct — no "Crude Oil" − SPR subtraction); values are THOUSANDS of
+#   barrels (divide by 1000) and the `value` field is a STRING — coerce with Number().
+#   Verified against Table 1 exactly (w/e Dec 4: SPR 267,072 → 267.072M; commercial
+#   crude 424,555 → 424.555M). The Sep 23 release-morning lag caveat applies to the
+#   API too — on release morning a stale period reads as "not landed", never wrong.
 
 # BLS CPI and PPI (monthly, released on DIFFERENT days — Aug 2026: PPI Sep 10, CPI Sep 11;
 # check each separately). Params are startyear/endyear + registrationkey (verified Sep 15).

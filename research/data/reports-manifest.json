@@ -5,9 +5,10 @@
     "at": "2026-12-09T13:28:31.456Z"
   },
   "wpsr": {
-    "lastWeekEnd": "2026-11-27",
-    "dir": "/home/mcone/depletion-ledger/research/data/wpsr/wpsr-2026-11-27",
-    "at": "2026-12-02T19:50:55.278Z"
+    "lastWeekEnd": "2026-12-04",
+    "dir": "/home/mcone/depletion-ledger/research/data/wpsr/wpsr-2026-12-04",
+    "via": "eia-wstk-api (backfilled Dec 15; w/e Dec 4 ingested into site Dec 9 via API + summary.txt while ir.eia.gov CSVs are IP-blocked)",
+    "at": "2026-12-15T13:47:11Z"
   },
   "omr": {
     "lastPub": "2026-06-17",
@@ -20,9 +21,9 @@
     "periods": {
       "CUUR0000SA0": "2026-11",
       "CUUR0000SA0L1E": "2026-11",
-      "WPUFD4": "2026-10"
+      "WPUFD4": "2026-11"
     },
     "dir": "/home/mcone/depletion-ledger/research/data/bls/bls-2026-11",
-    "at": "2026-12-10T13:34:06.433Z"
+    "at": "2026-12-15T14:14:09.440Z"
   }
 }

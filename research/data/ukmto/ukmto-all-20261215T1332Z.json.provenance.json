@@ -1,0 +1,8 @@
+{
+  "source_url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "fetched_utc": "2026-12-15T13:32:19.502286+00:00",
+  "sha256": "9d18d7d0959369b5359f8aaf2593e02477d907d420612f4f448b7cfef795c095",
+  "entries": 236,
+  "note": "Dec 15 daily pass fetch (~06:50 MST). +5 appends vs Dec 14 pass: #243-#247. Type-field flags #202/#233 remain adjudicated as Attack per the Dec 14 pass (body-text reclassifications, Update 001s).",
+  "file": "ukmto-all-20261215T1332Z.json"
+}

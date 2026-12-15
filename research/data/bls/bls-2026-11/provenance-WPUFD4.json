@@ -1,0 +1,21 @@
+{
+  "report": "BLS CPI/PPI",
+  "period": "2026-11",
+  "newSeries": [
+    "WPUFD4"
+  ],
+  "allSeries": [
+    "CUUR0000SA0",
+    "CUUR0000SA0L1E",
+    "WPUFD4"
+  ],
+  "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "retrievedAt": "2026-12-15T14:14:09.440Z",
+  "files": [
+    {
+      "file": "snapshot-WPUFD4.json",
+      "sha256": "aac303a3e845d4e5d9793389b81b293a163bd18b81140d7036916ec748a81e2c",
+      "bytes": 3915
+    }
+  ]
+}

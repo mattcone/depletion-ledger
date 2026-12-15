@@ -1,0 +1,30 @@
+{
+  "report": "EIA WPSR",
+  "weekEnd": "2026-12-04",
+  "releasedAt": "2026-12-09T10:30 ET (per sprWeekly note; release page /petroleum/supply/weekly/)",
+  "retrievedAt": "2026-12-15T13:47:11Z",
+  "source": "EIA open data v2 API /petroleum/stoc/wstk/data/ (api.eia.gov) \u2014 ir.eia.gov WPSR CSVs IP-blocked from this box (403 Access Restricted on every UA/-L variant, verified Dec 15)",
+  "note": "Backfill archive: w/e 2026-12-04 was ingested into the site sprWeekly/commercialCrude2026 on Dec 9 via EIA API + summary.txt (manual); the reports-manifest wpsr entry was not updated then because report-check runWpsr threw on the CSV 403. This archive + manifest backfill (Dec 15) records the same data locally. API values verified against WPSR Table 1: WCSSTUS1 267,072 kbbl = 267.072M = sprWeekly; WCESTUS1 424,555 = 424.555M = commercialCrude2026.",
+  "files": [
+    {
+      "file": "WCESTUS1.json",
+      "sha256": "c6c1f81ccdd3e7be49707405c48bf67248db08ae6767207b299987efd8129085"
+    },
+    {
+      "file": "WCRSTUS1.json",
+      "sha256": "80bd25f47d8f10da0aff915995b960f3f3a0f7b304fe60434bf7d39fa06b8f03"
+    },
+    {
+      "file": "WCSSTUS1.json",
+      "sha256": "b84b1f7b1b0230c533b0ae86b05eddfbeb3faa3c5bd5cdd1c270f27858a62604"
+    },
+    {
+      "file": "WDISTUS1.json",
+      "sha256": "caa35aba4062130d3ed7b7f84dbc57eaf6689f0fff5023b41eecabdfcbcb7a4b"
+    },
+    {
+      "file": "WGTSTUS1.json",
+      "sha256": "5a44edeb3c99ca578576ef85e9cd739131a2a0b8a2876859af84104a68054815"
+    }
+  ]
+}
