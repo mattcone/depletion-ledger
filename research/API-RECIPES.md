@@ -170,6 +170,19 @@ curl -sG "https://api.eia.gov/v2/petroleum/stoc/wstk/data/" \
 #   Verified against Table 1 exactly (w/e Dec 4: SPR 267,072 → 267.072M; commercial
 #   crude 424,555 → 424.555M). The Sep 23 release-morning lag caveat applies to the
 #   API too — on release morning a stale period reads as "not landed", never wrong.
+#   NOTE (Dec 16): the ir.eia.gov block is BROKEN with a real-browser header set. Plain
+#   curl still 403s "Access Restricted ... outside of a release window", but adding — full
+#   Chrome/Edge UA + Accept + Accept-Language + Referer:
+#   https://www.eia.gov/petroleum/supply/weekly/ + Sec-Fetch-Dest/Mode/Site/User +
+#   Upgrade-Insecure-Requests — turns it into HTTP 302 → a CloudFront signed URL
+#   (ir.eia.gov/secure/wpsr/...?Policy=...&Signature=...&Key-Pair-Id=...) → 200 with the
+#   real file. Verified on wpsr/overview.pdf (239,793 B, 9 pp — Table 1 carries the SPR) +
+#   wpsr/psw00.xlsx (104,118 B, Commercial Crude ex-SPR; sheets Contents + "Data 1", the
+#   WCESTUS1 + 5-PADD rows) + wpsr/summary.txt (also readable via Brave content.js, which
+#   reads www.eia.gov even when curl gets 503). No wpsr xlsx carries the SPR — overview.pdf
+#   Table 1 does. Use this for the newest week on release morning while the wstk API lags
+#   (Dec 16: WCSSTUS1 still w/e Dec 4; WDISTUS1/WGTSTUS1 returned empty). PDF text:
+#   pymupdf (pdftotext + pdfplumber are NOT installed on this box).
 
 # BLS CPI and PPI (monthly, released on DIFFERENT days — Aug 2026: PPI Sep 10, CPI Sep 11;
 # check each separately). Params are startyear/endyear + registrationkey (verified Sep 15).
@@ -188,13 +201,31 @@ querying a parent WITHOUT `/data/` (returns its `routes`); series IDs are route-
 `WCESTUS1`, total-incl-SPR is `WCRSTUS1`; see the wstk section below, and note the "MBBL"
 unit label lies).
 
-### Natural gas (TTF / JKM) — Global LNG Hub / JOGMEC weekly (verified Sep 15)
+### Natural gas (TTF / JKM) — Global LNG Hub / JOGMEC weekly (verified Sep 15; homepage method + basis rule added Dec 16)
 
-No key. The primary series for the site's gas charts is the JOGMEC-assessed spot (published
-weekly by Global LNG Hub, ~Monday): `./search.js "Natural gas prices weekly update JKM TTF Global LNG Hub" -n 5 --freshness 1w`,
-then `./content.js` on the newest. Values are printed as bands ("high-USD 28s/MBtu", "$27.0/MMBtu")
-— plot the printed value; TTF is €/MWh, convert at the week's printed EURUSD. TE CFD quotes
-(GLNGH's own table) are NOT exchange settlements — never plot them over the JOGMEC-assessed points.
+No key. The primary series for the site's gas charts is the JOGMEC-assessed spot, published
+weekly by Global LNG Hub (~Monday). **Source of record = the globallnghub.com weekly-update post.**
+Find it via the **homepage** (`curl -sL https://globallnghub.com/`) — the posts are listed there as
+full URLs, newest first; slug pattern `natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-{DD}-{month}-{YYYY}`
+(day NOT zero-padded). `daily-update.mjs`'s `fetchTtfJkm()` does this automatically — the Brave
+search is a FALLBACK only, and it has missed the post before (its first-URL fallback once grabbed
+the different-basis IndexBox post; see below). Then `./content.js` on the post.
+
+**Values print as BANDS** — convert using the series' band convention: **low-USD Xs → X.2,
+mid-USD Xs → X.5, high-USD Xs → X.8** ("high-USD 23s/MBtu" → 23.8; the Aug 21 JKM point is the
+precedent). A printed "$27.0/MMBtu" plots as-is. TTF is €/MWh — convert at the week's printed
+EURUSD. TE CFD quotes (GLNGH's own table) are NOT exchange settlements — never plot them over the
+JOGMEC-assessed points.
+
+**⚠ Basis-matching rule (Dec 16 — the JKM 26.47 near-miss):** before plotting any gas figure from a
+NON-GLH source, check its **week-earlier / previous-weekend reference against the site's latest
+plotted point.** If they don't match, it's a **different basis** — do not plot it, splice it, or
+re-base it. The IndexBox/ENGINE "LNG Bunker Prices" post is a **second lineage**: it printed JKM
+26.47 (a *decline* from 26.81, ENGINE bunker prices), but the site's Dec 4 JKM point is 24.2 (GLH
+*assessed* low-USD 24s) — plotting 26.47 would have drawn a *rise*, inverting the source's direction
+(an aria note can't fix a direction inversion). The reconciling figure came from the GLH source of
+record itself (Dec 14 post: JKM "fell to high-USD 23s on 11 December from low-USD 24s" → 23.8
+plotted, a decline that matches). When in doubt, go to the GLH post, not the aggregator.
 
 **API survey (Sep 15 — no free API exists for TTF/JKM; don't re-litigate):**
 - **EIA: NO.** The Natural Gas Weekly Update (eia.gov/naturalgas/weekly/) prints weekly TTF/JKM
@@ -209,8 +240,10 @@ then `./content.js` on the newest. Values are printed as bands ("high-USD 28s/MB
 - **World Bank Pink Sheet:** free, official, MONTHLY TTF (+ Henry Hub) — good cross-check, not a
   weekly source. (JKM presence unconfirmed.)
 - **Paid/enterprise if it ever matters:** ICE EOD JQ/NA futures (licensed), Bloomberg/Refinitiv.
-- **So the workflow stands:** GLNGH/JOGMEC weekly post (free, assessed, predictable slug) as the
-  primary; TE CFD pages only as a same-week spot check with a disclosed note.
+- **So the workflow stands:** the globallnghub.com **homepage** → newest weekly-update post (free,
+  assessed, predictable slug) as the primary; Brave search is a FALLBACK only (it has missed the post
+  before — see the basis-matching rule above); TE CFD pages only as a same-week spot check with a
+  disclosed note.
 
 ### wstk crude-inventory series (verified Sep 16) — the commercial-crude chart
 

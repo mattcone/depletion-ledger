@@ -181,19 +181,59 @@ async function fetchSPR() {
   }
 }
 
-// TTF/JKM: find the newest Global LNG Hub post, then pull its body and print the
-// TTF/JKM/Henry lines — the pass still CHOOSES the plotted value by hand (bands like
-// "high-USD 28s", assessed vs CFD, EUR conversions are judgment), but it no longer
-// has to fetch and skim the whole post (Oct 5).
+// TTF/JKM: find the newest Global LNG Hub weekly-update post (the source of record for
+// the site's assessed gas series), pull its body, and print the TTF/JKM/Henry lines — the
+// pass still CHOOSES the plotted value by hand (bands like "high-USD 28s", assessed vs CFD,
+// EUR conversions are judgment), but it no longer has to fetch and skim the whole post (Oct 5).
+//
+// Discovery order (Dec 16): the globallnghub.com HOMEPAGE first — it lists the weekly-update
+// posts as full URLs. The Brave search below is a FALLBACK only: it has missed the GLH post
+// before, and its first-URL fallback then grabbed a DIFFERENT-BASIS source (the IndexBox/
+// ENGINE "LNG Bunker Prices" post, whose JKM 26.47 did not reconcile with the site's assessed
+// 24.2 — plotting it would have inverted the direction). If we ever fall off globallnghub,
+// this function says so loudly (see API-RECIPES.md, gas section).
+const GLH_MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+function glhSlugDateKey(url) {
+  const m = url.match(/-(\d{1,2})-(january|february|march|april|may|june|july|august|september|october|november|december)-(\d{4})/i);
+  if (!m) return -1;
+  return Number(m[3]) * 10000 + GLH_MONTHS[m[2].toLowerCase()] * 100 + Number(m[1]);
+}
 function fetchTtfJkm() {
   let url = null;
+  let via = null;
+  // 1) Homepage first — reliable; lists the weekly-update posts as full URLs.
   try {
-    const out = execFileSync("node",
-      [join(BRAVE, "search.js"), "Natural gas prices weekly update JKM TTF Global LNG Hub", "-n", "5", "--freshness", "pw"],
-      { env: braveEnv(), encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] });
-    url = (out.match(/https?:\/\/[^\s]+globallngh[^\s]*/i) || out.match(/https?:\/\/[^\s]+/))?.[0];
-  } catch { /* fall through */ }
-  if (!url) return { url: "(search failed — run the brave query by hand)", lines: "" };
+    const home = execFileSync("curl", ["-sL", "--max-time", "30", "https://globallnghub.com/"],
+      { encoding: "utf8", timeout: 40000, stdio: ["ignore", "pipe", "ignore"] });
+    const urls = [...new Set(home.match(/https:\/\/globallnghub\.com\/natural-gas-prices-weekly-update-[a-z0-9-]+/gi) || [])];
+    let best = null, bestKey = -1;
+    for (const u of urls) {
+      const k = glhSlugDateKey(u);
+      if (k > bestKey) { bestKey = k; best = u; }
+    }
+    if (best) { url = best; via = "homepage"; }
+  } catch { /* fall through to search */ }
+  // 2) Brave-search fallback.
+  if (!url) {
+    try {
+      const out = execFileSync("node",
+        [join(BRAVE, "search.js"), "Natural gas prices weekly update JKM TTF Global LNG Hub", "-n", "5", "--freshness", "pw"],
+        { env: braveEnv(), encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] });
+      const glh = out.match(/https?:\/\/[^\s]+globallngh[^\s]*/i);
+      url = (glh || out.match(/https?:\/\/[^\s]+/))?.[0];
+      via = glh ? "search" : "search-fallback";
+    } catch { /* fall through */ }
+  }
+  if (!url) return { url: "(could not find the GLH post — run the manual recipe in sources.md by hand)", lines: "" };
+  // Off-GLH fallback: warn loudly — this may be a different-basis source.
+  if (via === "search-fallback") {
+    return { url, lines:
+      `⚠ FALLBACK SOURCE — not the globallnghub.com source of record: ${url}
+The homepage and the GLH-specific search both failed, so this is a first-URL fallback.
+It may be a DIFFERENT-BASIS source (e.g. the IndexBox/ENGINE "LNG Bunker Prices" post).
+DO NOT plot without checking its week-earlier/previous-weekend reference against the
+site's latest plotted point — if they don't match, it's a different basis.` };
+  }
   let body;
   try {
     body = execFileSync("node", [join(BRAVE, "content.js"), url],

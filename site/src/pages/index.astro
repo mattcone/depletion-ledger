@@ -683,44 +683,35 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="grid gap-10 lg:grid-cols-2">
           <div>
             <div class="mb-4">
-              <h2 class="text-xl font-bold tracking-tight">Europe’s assessed gas price is up about 140% since February</h2>
+              <h2 class="text-xl font-bold tracking-tight">Europe’s assessed gas price is up about 115% since February</h2>
               <p class="mt-2 font-mono text-[11px] text-faint">TTF, $/MMBtu. Filled dots: EIA weekly futures averages. Hollow dots: assessments and market quotes, including converted euro quotes. Sep 14 uses a contract for difference (CFD), which tracks gas prices. Contracts and delivery periods differ; comparisons are approximate.</p>
             </div>
             <div class="h-72">
-              <canvas id="gasTtfChart" role="img" aria-label="European gas benchmark TTF, 2026: the Dec 4 assessment was about $26.70 per MMBtu on a January delivery basis, down from $28.50 on Nov 27, and about 140% above the pre-closure reference of $10.99. Source: Global LNG Hub, Dec 7; PricePedia, Nov 30; JOGMEC, Nov 16. The chart mixes weekly futures averages, assessments and market quotes; contracts and delivery periods differ. Filled and hollow dots distinguish these sources."></canvas>
+              <canvas id="gasTtfChart" role="img" aria-label="European gas benchmark TTF, 2026: the Dec 11 weekly print was about $23.70 per MMBtu on a January-delivery basis, down from about $25.40 the previous weekend, and about 115% above the pre-closure reference of $10.99. Source: Global LNG Hub, Dec 14; Global LNG Hub, Dec 7; PricePedia, Nov 30. The chart mixes weekly futures averages, assessments and market quotes; contracts and delivery periods differ. Filled and hollow dots distinguish these sources."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              TTF is Europe’s gas benchmark. The Dec 7 Global LNG Hub weekly put it at
-              $26.70 per MMBtu on Dec 4 (January delivery), down from $28.50 on Nov 27
-              (December delivery). Cold forecasts and an outage at Norway’s Asgard field lifted
-              prices early in the week. More LNG imports, and a view that the tanker attacks
-              wouldn’t disrupt LNG shipping, pulled them back down. PricePedia had put Nov 27 at
-              $26.70 (€83.2 per megawatt hour)
-              (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-7-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>,
-              <a href="https://www.pricepedia.it/en/magazine/article/2026/11/30/natural-gas-prices-fall-while-brent-rises/" class="underline decoration-rule underline-offset-2 hover:text-ink">PricePedia</a>).
+              TTF is Europe’s gas benchmark. Global LNG Hub’s Dec 14 weekly put January TTF at
+              $23.70 per MMBtu on Dec 11, down from $25.40 the previous weekend. Stable transits
+              through the Strait of Hormuz eased supply concerns, and weak near-term
+              supply-demand fundamentals also weighed on prices
+              (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-14-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              EU gas storage was 61.9% full on Dec 4, down from 66.0% a week earlier and
-              70.8% on Nov 13. That’s below last year and the five-year average (AGSI+, via
-              Global LNG Hub and JOGMEC).
+              EU gas storage was 58.0% full on Dec 11, down from 61.9% the previous weekend
+              (AGSI+). An IEA gas analyst said that even average withdrawals from here would
+              leave storage 20% full at winter’s end, the lowest since 2018.
             </p>
           </div>
           <div>
             <div class="mb-4">
               <h2 class="text-xl font-bold tracking-tight">Asia’s assessed LNG price is up about 125% since February</h2>
-              <p class="mt-2 font-mono text-[11px] text-faint">JKM, $/MMBtu. Filled dots: EIA weekly futures averages (Jan–Apr). Hollow dots: assessed spot prices and market quotes (May–Nov). Contracts and delivery periods differ, so comparisons are approximate.</p>
+              <p class="mt-2 font-mono text-[11px] text-faint">JKM, $/MMBtu. Filled dots: EIA weekly futures averages (Jan–Apr). Hollow dots: assessed spot prices and market quotes (May–Dec). Contracts and delivery periods differ, so comparisons are approximate.</p>
             </div>
             <div class="h-72">
-              <canvas id="gasJkmChart" role="img" aria-label="Asian LNG benchmark JKM, 2026: the Dec 4 assessment was about $24.20 per MMBtu on a January delivery basis, down from about $27.20 on Nov 27 and about 127% above the pre-closure reference of $10.66. Source: Global LNG Hub, Dec 7; PricePedia, Nov 30; JOGMEC, Nov 16. Filled dots are weekly futures averages; hollow dots are assessments and market quotes. Contracts and delivery periods differ."></canvas>
+              <canvas id="gasJkmChart" role="img" aria-label="Asian LNG benchmark JKM, 2026: the Dec 11 assessment was about $23.80 per MMBtu on a January delivery basis, down from about $24.20 on Dec 4, and about 123% above the pre-closure reference of $10.66. Source: Global LNG Hub, Dec 14; PricePedia, Nov 30; JOGMEC, Nov 16. Filled dots are weekly futures averages; hollow dots are assessments and market quotes. Contracts and delivery periods differ."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              JKM tracks liquefied natural gas (LNG) delivered to Asia. The Dec 7 Global LNG
-              Hub weekly put it in the low $24s per MMBtu on Dec 4 (January delivery; plotted
-              at $24.20), down from the mid-$26s on Nov 27. Worries about LNG shipping lifted
-              prices briefly; mild weather, ample stocks and expected Qatari supply pulled them
-              down. PricePedia had put Nov 27 at $27.20 (€84.6 per megawatt hour)
-              (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-7-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>,
-              <a href="https://www.pricepedia.it/en/magazine/article/2026/11/30/natural-gas-prices-fall-while-brent-rises/" class="underline decoration-rule underline-offset-2 hover:text-ink">PricePedia</a>).
+              JKM tracks liquefied natural gas (LNG) delivered to Asia. The Dec 14 Global LNG Hub weekly put January JKM in the high $23s per MMBtu on Dec 11 (plotted at $23.80), down from the low $24s on Dec 4. Hormuz shipping worries lifted prices early in the week. Weak demand, warmer forecasts and recovering Middle East LNG shipments pulled them back down (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-14-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
             </p>
           </div>
         </div>
@@ -734,16 +725,14 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $84.78 on Dec 14, flat on the day and near four-month lows after last week’s slide of about 7%, and January WTI at $77.52, up $0.32. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $83.17 on Dec 15, down $1.61 and the lowest close since early August, and January WTI at $76.08, down $1.44. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 14, February Brent settled at $84.78, up a cent, and January WTI at $77.52,
-            up $0.32. Both are near four-month lows after falling about 7% last week. Oil
-            steadied as Iran’s navy claimed four more tankers hit mines in the Strait of Hormuz
-            and OPEC reported that Saudi output fell nearly 12% in November (Reuters, WSJ).
-            Brent’s Dec 11 drop, its biggest one-day fall since Nov 4, came after Israel’s
-            parliament confirmed Gadi Eisenkot as prime minister and the US House passed a
-            war-powers resolution, both on Dec 10.
+            On Dec 15, February Brent settled at $83.17, down $1.61, and January WTI at $76.08,
+            down $1.44. Both are their lowest settlements since early August. Worries about weak
+            demand and a supply surplus outweighed new attacks, including a drone strike on a
+            tanker loading fuel at Iraq’s Basra port and Houthi claims of strikes on Saudi
+            targets (Reuters).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             Brent combines selected observations and monthly averages; gray WTI combines
@@ -935,14 +924,14 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <div class="mb-6 max-w-[65ch] text-[13px]">
           <p class="text-[13px] leading-relaxed text-ink/80">
-            Commercial crude stocks exclude the Strategic Petroleum Reserve (SPR). They rose
-            by 2.4 million barrels to 424.6 million in the week ending Dec 4, a fifth
-            straight weekly build, though 1% below the five-year average (EIA). Moving oil
+            Commercial crude stocks exclude the Strategic Petroleum Reserve (SPR). They fell 2.1 million barrels to 422.5 million
+            in the week ending Dec 11, the first drop in six weeks, and are 1% below the
+            five-year average (EIA). Moving oil
             from the SPR to commercial storage leaves their combined total unchanged.
           </p>
         </div>
         <div class="relative h-72">
-          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Dec 4 they rose 2.4 million to 424.6 million, a fifth straight weekly build, though 1% below the five-year average."></canvas>
+          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Dec 11 they fell 2.1 million to 422.5 million, the first drop in six weeks, and are 1% below the five-year average."></canvas>
         </div>
 
         <p class="mt-3 font-mono text-[11px] text-faint">EIA weekly stocks, excluding the SPR, in million barrels. The Jul 24 low was 22.2M below the same week in 2025.</p>
@@ -956,9 +945,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="text-[13px] leading-relaxed text-ink/80">
             The Strategic Petroleum Reserve (SPR) is the US government's emergency crude supply,
             created after the energy shortages of the 1970s. It held 415.4 million barrels when
-            the war began; the report for the week ending Dec 4 puts it at 267.1 million, down 3.4 million,
-            a fifth straight weekly withdrawal above 2.5 million. It peaked at 727 million in 2009 and
-            is now below every month-end level after July 1982; August 1982 ended at 273.6 million (EIA monthly data).
+            the war began. In the week ending Dec 11 it held 263.1 million, down 4.0 million, its
+            sixth straight weekly withdrawal above 2.5 million. It peaked at 727 million in 2009 and
+            is now at its lowest since May 1982, when it ended the month at 261.0 million (EIA monthly data).
             SPR releases help offset supplies that cannot leave the Gulf.
           </p>
           <div>
@@ -981,8 +970,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               SPR deliveries depend on contracts and schedules
             </h3>
             <p id="sprChartAssumptions" class="mt-1.5 text-[13px] leading-relaxed text-ink/70">
-              SPR stocks fell 3.4 million barrels in the week ending Dec 4, about
-              480,000 barrels a day, after a 3.0 million drop the week before. From Sep 11
+              SPR stocks fell 4.0 million barrels in the week ending Dec 11, about 570,000
+              barrels a day, after a 3.4 million drop the week before. From Sep 11
               through Oct 30, weekly withdrawals had stayed under 1 million barrels. DOE's September offering scheduled deliveries for
               November–December. On Oct 16, <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://boereport.com/2026/10/16/us-solicits-exchange-of-up-to-17-million-barrels-of-oil-from-strategic-reserve/">DOE sought bids</a> to exchange up to
               17 million barrels. This request does not confirm the earlier awards of
@@ -995,7 +984,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <!-- SPR chart (full width) -->
         <div class="relative h-96">
-            <canvas id="sprChart" role="img" aria-describedby="sprChartAssumptions" aria-label="Strategic Petroleum Reserve, 2026 weekly: 415.4 million barrels pre-war, 267.1 million on Dec 4. Reference levels at 300, 250, 180, and 70 million barrels. Actual withdrawals depend on release decisions, contracts, and delivery schedules."></canvas>
+            <canvas id="sprChart" role="img" aria-describedby="sprChartAssumptions" aria-label="Strategic Petroleum Reserve, 2026 weekly: 415.4 million barrels pre-war, 263.1 million on Dec 11. Reference levels at 300, 250, 180, and 70 million barrels. Actual withdrawals depend on release decisions, contracts, and delivery schedules."></canvas>
             <div
               id="sprFloorTip"
               class="pointer-events-none absolute z-10 hidden max-w-[300px] border border-rule bg-[rgba(255,255,248,0.97)] px-3 py-2 text-[12px] leading-snug text-ink shadow-sm"
@@ -2016,8 +2005,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         };
         const cc26 = commercialCrude2026.map((p) => ({ x: doy2(p.date), y: p.value }));
         const cc25 = commercialCrude2025.map((p) => ({ x: doy2(p.date), y: p.value }));
-        const ccMonthTicks = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273];
-        const ccMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+        const ccMonthTicks = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        const ccMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         new Chart(document.getElementById("commercialCrudeChart")!, {
           type: "line",
           data: {
@@ -2093,9 +2082,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               { dataset: 0, index: 0, text: "2026", ...endpoint, align: "left", dx: 40, dy: -44 },
               { dataset: 0, index: cc26.length - 1, text: cc26[cc26.length - 1].y.toFixed(1), ...endpoint, dy: -16, halo: "#f2f1ec" },
               { dataset: 1, index: 0, text: "2025", ...endpoint, align: "left", dx: 40, dy: 30, color: "#8a867a" },
-              // Endpoint values: 2026 ends 412.5, 2025 ends 422.8 — the lines diverged in
-              // Oct (2026 now ~50px below 2025), so the old collision fix stays harmlessly in
-              // place: 2026's value above its line, 2025's below.
+              // Endpoint values: 2026 ends 422.5 (w/e Dec 11), 2025 ends 424.4 (w/e Dec 12) —
+              // the lines run close at the right edge, so the collision fix stays in place:
+              // 2026's value above its line, 2025's below.
               { dataset: 1, index: cc25.length - 1, text: cc25[cc25.length - 1].y.toFixed(1), ...endpoint, dy: 16, color: "#8a867a", halo: "#f2f1ec" },
               // Short form: the long YoY version clipped at 390px; the caption carries it.
               { dataset: 0, index: 29, text: "Jul 24 low: 404.5M", align: "center", dy: 18, color: "#b3261e" },
@@ -3079,7 +3068,11 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // Dec 14 WTI settle 77.52 (re-paired from the Dec 11 basis — the Dec 14 settlement is the
       // nearest trading day, Dec 15 morning pass; diesel 144.1 / gasoline 66.2); Dec 15 AAA →
       // Dec 14 WTI settle 77.52 (no same-day settlement at the Dec 15 morning pass — the Dec 15
-      // settlement lands 14:30 ET; diesel 141.6 / gasoline 65.1).
+      // settlement lands 14:30 ET; diesel 141.6 / gasoline 65.1); Dec 15 AAA → Dec 15 WTI settle
+      // 76.08 (same-day — re-paired from the Dec 14 basis once the Dec 15 settlement landed, Dec 16
+      // morning pass; diesel 143.0 / gasoline 66.6); Dec 16 AAA → Dec 15 WTI settle 76.08 (no
+      // same-day settlement at the Dec 16 morning pass — the Dec 16 settlement lands 14:30 ET;
+      // diesel 141.8 / gasoline 65.9).
       // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
       // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
       // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired
@@ -3464,7 +3457,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           ]),
           directLabels([
             // Actuals endpoint
-            { dataset: 0, index: anchorIdx, text: "282.2M · Oct 30", align: "right", dx: -12, dy: 16, font: "600 11.5px Georgia, serif" },
+            { dataset: 0, index: anchorIdx, text: `${sprWeekly[anchorIdx].level.toFixed(1)}M · ${fmt(sprWeekly[anchorIdx].date)}`, align: "right", dx: -12, dy: 16, font: "600 11.5px Georgia, serif" },
           ]),
         ],
       });
