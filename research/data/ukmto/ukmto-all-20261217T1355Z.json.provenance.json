@@ -1,0 +1,7 @@
+{
+ "source": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+ "retrieved": "2026-12-17T13:55Z (local 06:55 MST)",
+ "sha256": "a16d19fb2b66dbb68a7296355febe0e0305c765bf10f4c4cc0e8a36eb8cf76b5",
+ "records": 245,
+ "note": "Dec 17 pass: +6 entries (#249-#254) + #248 re-slot (28082035 -> #248, sitecoreId ec691e99)"
+}
