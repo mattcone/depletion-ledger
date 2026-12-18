@@ -725,13 +725,14 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $86.18 on Dec 16, up $3.01, rebounding from four-month lows, and January WTI at $78.34, up $2.26. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $89.66 on Dec 17, up $3.48, a second straight gain, and January WTI at $81.51, up $3.17. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 16, February Brent settled at $86.18, up $3.01, and January WTI at $78.34,
-            up $2.26, rebounding from four-month lows. US crude stocks fell when analysts had
-            expected a rise, and tanker attacks spread: a Saudi-linked tanker sank off Djibouti,
-            and drones hit tankers near Iraq’s Basra port (Reuters).
+            On Dec 17, February Brent settled at $89.66, up $3.48, and January WTI at $81.51,
+            up $3.17 — a second straight gain, up about 7.8% over two sessions, as maritime
+            security sources told Reuters Iran hit at least eight tankers in 24 hours, the
+            most in a single day of the war. The Saudi-linked tanker Lilac, struck off
+            Djibouti on Dec 16, remains afloat but burning (AP, UKMTO).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             Brent combines selected observations and monthly averages; gray WTI combines
@@ -3074,7 +3075,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // diesel 141.8 / gasoline 65.9); Dec 16 AAA → Dec 16 WTI settle 78.34 (same-day — re-paired
       // from the Dec 15 basis once the Dec 16 settlement landed, Dec 17 morning pass; diesel 139.5 /
       // gasoline 63.6); Dec 17 AAA → Dec 16 WTI settle 78.34 (no same-day settlement at the Dec 17
-      // morning pass — the Dec 17 settlement lands 14:30 ET; diesel 137.8 / gasoline 63.0).
+      // morning pass — the Dec 17 settlement lands 14:30 ET; diesel 137.8 / gasoline 63.0); Dec 17
+      // AAA → Dec 17 WTI settle 81.51 (same-day — re-paired from the Dec 16 basis once the Dec 17
+      // settlement landed, Dec 18 morning pass; diesel 134.7 / gasoline 59.9).
       // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
       // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
       // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired

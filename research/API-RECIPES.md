@@ -337,19 +337,21 @@ sourced observations, not computations. Full context: `diesel-modeling-research.
 per-section feeds (`economy.xml`, `middle-east.xml`) return empty. ~25 items, ~12h window. Scan
 titles for oil/shipping/Iran/Russia/Yemen/rates; read any relevant miss with `./content.js`.
 
-### r/oil + r/energy RSS (verified Sep 15; URL corrected Sep 21)
+### r/oil + r/energy RSS — REMOVED by Reddit (Dec 2026); route is DEAD, do not retry
 
-`curl -s -A "Mozilla/5.0" "https://www.reddit.com/r/oil/new.rss"` (and `r/energy/new.rss`) —
-the Atom feeds return 200 even though the HTML/JSON routes are IP-blocked from this box (403
-on every UA/header variant tested; r.jina.ai and redlib mirrors also blocked/bot-gated).
-**URL gotcha (found the hard way Sep 21): the working form has NO slash before `.rss`** —
-`/r/oil/new.rss`, not `/r/oil/new/.rss` (and the bare `/r/oil/.rss` started 403-ing on Sep 21
-after working Sep 15–20). If a feed 403s or returns 0 bytes, retry with a different UA after
-a few seconds — the blocking is intermittent. 25 entries, ~24h window. r/oil = industry/data
-(transit estimates, loadings); r/energy = broader policy/retail. Carries items the wires miss
-or lag (it surfaced the Sep 15 Yanbu port/refinery strike and the Yanbu loading suspension
-ahead of our sweeps). **LEADS ONLY** — verify every item against a primary source before
-logging or site use.
+Reddit dropped its RSS feeds. Verified Dec 18: every form fails — the previously
+working `https://www.reddit.com/r/oil/new.rss` (and `http://reddit.com/r/oil.rss`)
+now **404s**; the bare `/r/oil/.rss` form **404s/429s**; `old.reddit.com`
+redirects to a **login page** (not a feed); the HTML/JSON routes stay IP-blocked
+(403 on every UA/header variant; r.jina.ai and redlib mirrors also blocked). The
+r/oil HTML page still returns 200 — the subreddit exists, only the feed endpoints
+are gone. It had been flaky since early Dec (404/429 in the Dec 1–7 logs) before
+the removal. **What it carried that the wires miss or lag:** r/oil = industry/data
+(transit estimates, loadings); r/energy = broader policy/retail — e.g. it surfaced
+the Sep 15 Yanbu port/refinery strike + loading suspension ahead of our sweeps.
+The Google News RSS + wire stack covers most of this now. **LEADS ONLY** still
+applies to any Reddit content that surfaces elsewhere: verify every item against
+a primary source before logging or site use.
 
 ### FOMC calendar (verified Sep 15)
 

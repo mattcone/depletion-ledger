@@ -1,536 +1,197 @@
-# Crisis state — Dec 17 (morning pass ~06:49 MST; staging `3c804c7a` + prod `a817413c` — both bundle `CAknB9_-.js`, in sync; carries the Dec 16 settles + UKMTO #249–#254 + the #248 re-slot + the external review's fixes; prod deployed ~07:18 MST on the user's green light)
+# Crisis state — Dec 18 (morning pass ~06:17 MST; staging `350c2c90`, prod `a817413c` — OUT OF SYNC, this pass was staging-only pending a green light; carries the Dec 17 settles + the Lilac-sinking retraction + the eight-tanker day + the Perm confirmation)
 
-Sources and decisions: [Dec 16 daily log](logs/2026-12-16.md) · [Dec 15 daily log](logs/2026-12-15.md) · [Dec 14 daily log](logs/2026-12-14.md) · [Dec 13 daily log](logs/2026-12-13.md) · [Dec 12 daily log](logs/2026-12-12.md) · [Dec 11 daily log](logs/2026-12-11.md) · [Dec 10 daily log](logs/2026-12-10.md) · [Dec 6 daily log](logs/2026-12-06.md) · [Dec 5 daily log](logs/2026-12-05.md) · [Dec 4 daily log](logs/2026-12-04.md) · [Dec 3 daily log](logs/2026-12-03.md) · [Dec 2 daily log](logs/2026-12-02.md) · [Dec 1 daily log](logs/2026-12-01.md) · [Nov 30 daily log](logs/2026-11-30.md) · [Nov 29 daily log](logs/2026-11-29.md) · [judgment history](judgment-history.md)
+Sources and decisions: [Dec 18 daily log](logs/2026-12-18.md) · [Dec 17 daily log](logs/2026-12-17.md) · [Dec 16 daily log](logs/2026-12-16.md) · [Dec 15 daily log](logs/2026-12-15.md) · [Dec 14 daily log](logs/2026-12-14.md) · [Dec 13 daily log](logs/2026-12-13.md) · [Dec 12 daily log](logs/2026-12-12.md) · [Dec 11 daily log](logs/2026-12-11.md) · [Dec 10 daily log](logs/2026-12-10.md) · [Dec 9 daily log](logs/2026-12-09.md) · [Nov 30 log](logs/2026-11-30.md) · [Nov 29 log](logs/2026-11-29.md) · [Nov 27 log](logs/2026-11-27.md) · [Nov 26 log](logs/2026-11-26.md) · [Nov 25 log](logs/2026-11-25.md) · [Nov 24 log](logs/2026-11-24.md) · [Nov 23 log](logs/2026-11-23.md) · [Nov 22 log](logs/2026-11-22.md) · [Nov 21 log](logs/2026-11-21.md) · [Nov 20 log](logs/2026-11-20.md) · [Nov 19 log](logs/2026-11-19.md) · [Nov 18 log](logs/2026-11-18.md) · [Nov 17 log](logs/2026-11-17.md) · [Nov 16 log](logs/2026-11-16.md) · [Nov 15 log](logs/2026-11-15.md) · [Nov 14 log](logs/2026-11-14.md) · [Nov 13 log](logs/2026-11-13.md) · [Nov 12 log](logs/2026-11-12.md) · [Nov 11 log](logs/2026-11-11.md) · [Nov 10 log](logs/2026-11-10.md) · [Nov 9 log](logs/2026-11-09.md) · [Nov 8 log](logs/2026-11-08.md) · [Nov 7 log](logs/2026-11-07.md) · [Nov 6 log](logs/2026-11-06.md) · [Nov 5 log](logs/2026-11-05.md) · [Nov 4 log](logs/2026-11-04.md) · [Nov 3 log](logs/2026-11-03.md) · [Nov 2 log](logs/2026-11-02.md) · [Nov 1 log](logs/2026-11-01.md) · [Oct 31 log](logs/2026-10-31.md) · [Oct 30 log](logs/2026-10-30.md) · [Oct 29 log](logs/2026-10-29.md) · [Oct 28 log](logs/2026-10-28.md) · [Oct 27 log](logs/2026-10-27.md) · [Oct 26 log](logs/2026-10-26.md) · [Oct 25 log](logs/2026-10-25.md) · [Oct 24 log](logs/2026-10-24.md) · [Oct 23 log](logs/2026-10-23.md) · [Oct 22 log](logs/2026-10-22.md) · [Oct 21 log](logs/2026-10-21.md) · [Oct 20 log](logs/2026-10-20.md) · [Oct 19 log](logs/2026-10-19.md) · [Oct 18 log](logs/2026-10-18.md) · [Oct 17 log](logs/2026-10-17.md) · [Oct 16 log](logs/2026-10-16.md) · [Oct 15 log](logs/2026-10-15.md) · [Oct 14 log](logs/2026-10-14.md) · [Oct 13 log](logs/2026-10-13.md) · [Oct 12 log](logs/2026-10-12.md) · [Oct 11 log](logs/2026-10-11.md) · [Oct 10 log](logs/2026-10-10.md) · [Oct 9 log](logs/2026-10-09.md) · [Oct 8 log](logs/2026-10-08.md) · [Oct 7 log](logs/2026-10-07.md) · [Oct 6 log](logs/2026-10-06.md) · [Oct 5 log](logs/2026-10-05.md) · [Oct 4 log](logs/2026-10-04.md) · [Oct 3 log](logs/2026-10-03.md) · [Oct 2 log](logs/2026-10-02.md) · [Oct 1 log](logs/2026-10-01.md) · [Sep 30 log](logs/2026-09-30.md) · [Sep 29 log](logs/2026-09-29.md) · [Sep 28 log](logs/2026-09-28.md) · [Sep 27 log](logs/2026-09-27.md) · [Sep 26 log](logs/2026-09-26.md) · [Sep 25 log](logs/2026-09-25.md) · [Sep 24 log](logs/2026-09-24.md) · [Sep 23 log](logs/2026-09-23.md) · [Sep 22 log](logs/2026-09-22.md) · [Sep 21 log](logs/2026-09-21.md) · [Sep 20 log](logs/2026-09-20.md) · [Sep 19 log](logs/2026-09-19.md) · [Sep 18 log](logs/2026-09-18.md) · [Sep 17 log](logs/2026-09-17.md) · [Sep 16 log](logs/2026-09-16.md) · [Sep 15 log](logs/2026-09-15.md) · [Sep 14 log](logs/2026-09-14.md) · [Sep 13 log](logs/2026-09-13.md) · [Sep 12 log](logs/2026-09-12.md) · [Sep 11 log](logs/2026-09-11.md) · [Sep 10 log](logs/2026-09-10.md) · [Sep 9 log](logs/2026-09-09.md) · [Sep 8 log](logs/2026-09-08.md) · [Sep 7 log](logs/2026-09-07.md) · [Sep 6 log](logs/2026-09-06.md) · [Sep 5 log](logs/2026-09-05.md) · [Sep 4 log](logs/2026-09-04.md) · [Sep 3 log](logs/2026-09-03.md) · [Sep 2 log](logs/2026-09-02.md) · [Sep 1 log](logs/2026-09-01.md)
 
 ## Current read
 
-**Judgment:** 10 / 50 / 40 — corridor holds / standoff / corridor lapses. **HOLD;
-any reweight remains a user decision. **Dec 17 (morning):** **Dec 16 settlements applied: Brent February 86.18 (+$3.01, +3.6%) / WTI January 78.34 (+$2.26, +3.0%)** — a rebound from the four-month lows; Reuters: "Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks" (the surprise 2.1M-bbl EIA commercial-crude draw w/e Dec 11 + the widening attacks). **The MT Lilac SANK — the first tanker sinking this site has recorded in the war** (Saudi-linked Bakri-Group tanker, Dominica-flagged, struck 33NM NE off Djibouti Dec 16 per UKMTO #250; 19 of 26 aboard rescued by the sailing vessel Emma, **4 crew missing per UKMTO / 7 per Djibouti's presidency**; unclaimed — analysts note the ship's profile matches past Houthi targets, Lloyd's List/Reuters/AP). **+6 UKMTO entries (#249–#254): the Dec 14–20 week now holds 12 ATTACKS — the most intense week in the coverage window** (UKMTO #249 reported projectile debris on ships at the Fujairah anchorage; Marisks reported drones damaged the Marshall Islands-flagged Ocean Loyalty and the Liberia-flagged Plata Singapore off Fujairah, injuring one crew member (its "three tankers" figure covers Fujairah and Basra together); two tankers struck while loading near Basra, one ablaze, crew evacuated, + a third ~100NM away carrying Iraqi crude (#251, #253 — Iraq condemned the attacks on SOMO-contracted tankers); **two tankers struck INSIDE the strait Dec 17** (#252 outbound, #254 starboard-side projectile — crew safe, no environmental impact). **#248 re-slot reconciled** — the API dropped the 28082035 slot and re-issued the Ras Al Khafji attack under sequential #248; the attack now counts ONCE, under #248 (re-enters the weekly attack count); sidecar canonical → 248. **#246 UPDATE 002 resolved** — crew regained control, considerable bridge damage. **Tanker-loss input 1 → 2** (the first confirmed sinking; Run #72: HORIZON 15.0/50.0/35.0, STATE 0.1/99.9/0.0 — FLAT; the tanker channel shifts lapse-leaning but transits 23.2/76.2/0.6 + volume 3.8/94.0/2.2 pin the state on standoff). **Pourdastan (head of the Iranian army's strategic studies center, Dec 16): Iran may carry out pre-emptive strikes on US warships enforcing the blockade "in the near future"** (Arab News; his "no ship passes without Iran's authorization" claim is corroborated by Mehr News/TASS but was cut from the site for length) — still declaratory; no attack on a US warship; the regime-event bar is NOT met. **Ryazan REPEAT STRIKE confirmed overnight Dec 16–17** (AVT-1 + AVT-4 damaged, fire on site, restoration "weeks" per the General Staff; h.ua/Censor/UA.NEWS; Russian officials claimed 408 drones downed but did not confirm refinery damage) — Ryazan already counted (Nov 5) → **the 22-site count holds**; window end → Dec 17. **IEA OMR (Dec 11): >50% of Russian crude distillation capacity offline at end-Nov** — throughput 3.3M b/d (from >5M a year earlier), refineries hit on average every 1.7 days, 136 strikes this year (the russiaSnapshot capacity delta upgraded to this). **AAA Dec 17: gas 3.3662 (−1.3¢) / diesel 5.1468 (−4.0¢) — ELEVENTH straight daily decline** ($1.38 below the Sep 22 record). **10-yr: the Dec 15 bar BACKFILLED as a real session — 4.839 (lowest close since Nov 5); Dec 16 close 4.895 — SIXTH straight close below 5%, the streak's FIRST RISE (+5.6bp)** as oil rebounded. **Saudi loadings back to a three-week high** (VLCCs at Ras Tanura + Yanbu loadings under way — HNGN/Bloomberg); the bypass outlets keep working despite the attack surge. **Houthis: a projectile hit the Jazan power plant Dec 16** (brief power cut, no injuries — coalition); **two ballistic missiles toward the Eastern Province intercepted early Dec 17** (Defense Post, AP). **Pipeline candidate EXPIRED unpriced** (the Dec 16 deadline passed; no flow disruption ever reported). Staging **`94c7eb13`** (bundle `CXKLEFY_.js`, geometry + verify-live PASS); **prod unchanged `20a6098d`** (bundle `DStJSjo8.js`) — no green light this pass. Open decisions: the Rezaei/Pourdastan candidate (due NOW — recommend EXPIRE); the volume basis; the −500 chained world-stocks; the Oct PPI revision. **Dec 16 (morning):** **Dec 15 settlements applied: Brent February 83.17 (−$1.61, −1.9%) / WTI January 76.08 (−$1.44, −1.9%)** — both the lowest settlements since early August; demand/surplus worries outweighed a drone strike on a tanker while loading near Iraq's Basra oil port (Iraqi Oil Ministry confirmed, minor damage, no injuries) and a six-target Houthi claim set on Saudi Arabia (Al Faisaliah Tower, a Riyadh power station + refinery claim, Jeddah port, Sadara petrochemical, a military base — all unverified). **UKMTO +1 (#248, Warning 248-26): a tanker was struck by an unattributed projectile on the port quarter 96NM east of Ras Al Khafji, Saudi Arabia (engine-room fire, Dec 16 05:55 UTC; no wire follow-up at pass time; inside the Gulf, west of the strait); #246 reclassified to illegal boarding (Update 001: four unauthorized persons).** Iran's blockade-breaking directive (Rezaei) went untested — no attack on a US warship; the Ras Al Khafji strike is a merchant tanker, unattributed, and does not meet the regime-event bar. Houthis escalated claims (six strikes) but remained claims-only with no East–West pipeline flow disruption. Russia: an overnight strike hit an unnamed Perm-region industrial site (one killed; Astra claims a gunpowder plant; no wire confirms a refinery — Wikipedia's Ryazan/Tatarstan "refinery" claim is lead-only) — 22-site count stands, window Oct 24 → Dec 11; **new: Russia's cabinet banned non-producer LPG exports through Apr 30, 2027** (russiaBanCascade). Run #71 (diagnostic): HORIZON **15.1/50.0/35.0**, STATE 0.2/99.8/0.0 — flat vs #70 (Brent move inside the band), basis 35 days stale (Nov 11); candidate shadow identical (no new same-definition Kpler print → no refresh effect). **AAA Dec 16: gasoline 3.3793, diesel 5.1868 — tenth straight daily decline.** 10-yr: no Dec 15 session (the ^TNX bar is null, not a flat carryover); stays at Dec 14's 4.859. TTF: the GLH Dec 14 weekly (the source of record) put front-month at $23.7/MMBtu (Dec 11, January delivery, down from $25.4) — **plotted**; heading ~115% above the pre-closure reference. The earlier $23.10 (IndexBox/ENGINE) is a different basis (the post states no prior value; implied prior $25.09, not the site's Dec 4 $26.7) — held as a note-only lead, not plotted (corrected after the external review; the earlier draft misread that post's week-earlier reference as matching the site's basis). JKM: the IndexBox $26.47 is on GLH's *other* lineage (its own 26.81→26.47 series contradicts the site's Dec 4 24.2 basis; plotting it would show a false rise) — held as a lead; **fixed with the same-basis GLH figure: the GLH Dec 14 weekly (the assessed series' source of record) put January JKM at high-USD 23s on Dec 11, from low-24s on Dec 4 → 23.8 plotted** (band convention, the Aug 21 precedent), a reconciling decline. WPSR w/e Dec 11 **pending** (due 08:30 MST; one-shot re-check 06:16 confirmed w/e Dec 4 current — re-run after release); the API's −1.432M crude lead (w/e Dec 11) awaits the EIA print. Elasticity marginal per +$5 from the Dec 9 settle $89.70: −0.29/−0.57/−0.86 mb/d. Draw band 0.30M b/d → SPR ~263.5M as of Dec 16; 250M floor ≈ Jan 30, 2027 (~45 days). Calibration 9 resolved / 2 open, Brier 0.2724 (unchanged, no new lines). **Trigger candidates (user decisions): the Houthi East–West pipeline candidate is due NOW ~06:00 MST (recommend EXPIRE — claims-only, no operational evidence); the Rezaei blockade candidate is due ~07:00 MST Dec 17 (recommend EXPIRE as a reweight candidate — declaratory, unclear ROE).** Open decisions carried: the model's volume basis (5.66 transit-basis vs the commentary's 10.5M flow basis); the −500 chained world-stocks value; the Oct PPI revision (site still preliminary 6.5%). **Staging `d8d3ebf7`** (bundle `6X0FIXtp.js`, geometry + verify-live PASS, spot-checks pass); **prod deployed on the user's green light — `67da24db` / `DKjFV8eH.js`** (corrected build: TTF 23.7 + watch-list edits; verify-live prod PASS; staging remains `d8d3ebf7`, out of sync). **Dec 15 (morning):** **Dec 14 settlements applied: Brent February 84.78 (+$0.01, flat) / WTI January 77.52 (+0.4%)** — near four-month lows after last week's ~7% slide, steadying on Iran's navy claiming four tankers caught fire (mines; CENTCOM denies — the five-tanker figure was the IRGC's Dec 13 claim) and OPEC's December report showing Saudi output cut nearly 12% in November (to 9.30M b/d from 10.56M; Reuters, WSJ). **UKMTO +5 (#243–#247): India's embassy confirmed a Dec 13 attack on the dhow Emirates 5 off Khasab (2 crew missing, 3 injured; Riviera) — whether UKMTO #243 is that attack is unresolved (UKMTO does not name vessels); a Dec 14 tanker was struck by a projectile (no significant damage, continued); Nakilat says its LNG carrier Al Kharsaah was hit by an unidentified object on Dec 14 ("Monday," no fire mentioned) — Riviera counts it the fourth Nakilat-linked carrier hit since July, and the engine-room fire in #245 (Dec 15) may be a different ship (Al Kharsaah↔#245 match uncertain); a Gulf of Aden bulk carrier was approached by a small craft; and an outbound bulk carrier was struck 17NM NE of Khasab with crew status unconfirmed — tanker-loss input held at 1.** **NEW — Iran's blockade front: Rezaei (SNSC secretary) says forces were ordered to begin "breaking" the US naval blockade — "only the first step" (quote + Gulf News article verified real via Brave, Dec 15, after the review's search gap; Reuters first reported it Dec 14, Defense Post Dec 15) — with a directive to strike US Navy ships within an unspecified distance; no attack on a US ship reported — surfaced as a trigger candidate: ratify or expire in 48h (recommendation: expire — declaratory, the El Gaia precedent); watchlist item added.** MBS called on G20 leaders (Miami, Dec 14) to secure freedom of navigation through Hormuz. Houthis: Saudi Arabia intercepted a missile + three drones toward Riyadh early Dec 15 (AP); Netanyahu is mobilising supporters against the new Eisenkot government (AJ). Russia: no new refinery (22-site count stands; window Oct 24 → Dec 11). Run #70 (diagnostic): HORIZON **15.1/50.0/34.9**, STATE 0.2/99.8/0.0 — identical to #69, basis 34 days stale (Nov 11). **AAA Dec 15 (site fetch live, 4th day): gasoline 3.3967, diesel 5.2166 — the ninth straight daily drop;** crack re-paired off the Dec 11 basis (Dec 13/14/15 → Dec 14 settle 77.52). 10-yr Dec 14 close 4.859 — fourth straight close below 5%, lowest since Nov 25 (the Dec 15 bar is a flat carryover, not a session). TTF/JKM: the GLH Dec 14 post landed paywalled — no figures; gas series stays Dec 4. WPSR 403 — 14th straight day (the w/e Dec 11 report is due Wed Dec 16). Elasticity marginal per +$5 from the Dec 8 settle $89.70: −0.29/−0.57/−0.86 mb/d. Draw band 0.30M b/d → SPR ~263.8M as of Dec 15; 250M floor ≈ Jan 30, 2027 (~46 days). Polymarket weekly cross-check (overdue — last Oct 6): "ceasefire continues through Dec 31" = 46%; the separate "begins by Dec 31 (2-week pause)" = 96.8% — two families, logged; no judgment move on a cross-check. Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **Staging `58c27411`** (bundle `DMhyAC_K.js`; lint + geometry + verify-live PASS). **PROD UNTOUCHED — `5e380631` / `Cgu2Q7l9.js`; no green light.** Open decisions: the model's volume basis (user's call), the pipeline trigger candidate (due ~06:00 MST Dec 16), the −500 chained world-stocks value (user's call), and the new blockade candidate (due ~07:00 MST Dec 17). **Dec 14 (morning):** **Two tanker attacks confirmed in the strait (UKMTO #241 — outbound, starboard side struck by an unknown projectile, fire, 11NM NE of Limah, Oman; #242 — inbound, time-late report) as Iran's mine claims escalated: the IRGC claimed five tankers hit mines over the weekend and the navy claimed four more ablaze Monday (one with its identification systems off); CENTCOM denies — the recognized lanes were cleared earlier this year and remain clear — and JMIC has not confirmed the strikes.** A Dubai-registered dhow (Emirate-5, 11 Indian crew, livestock run Somalia→Sharjah) was attacked off Oman the same morning — two crew missing, three injured (Indian media, unconfirmed); tanker-loss input held at 1. **The Houthis claimed five operations in Saudi Arabia Dec 12 — the East–West pipeline's pumping station (fire), Jeddah port, Riyadh's financial district, a gas plant, a military site (no Saudi confirmation) — surfaced as a trigger candidate: ratify or expire in 48h (recommendation: expire absent operational evidence).** Kuwait repelled a drone attack early Monday (SCMP attributes it to Iran, targeting a base used by the US). Live: Brent rebounded ~1.2% to ~$85.7–85.9 (the mine + Houthi claims, with oversupply capping) — today's settlements land 12:30 MST, after the pass; DATA_AS_OF stays Dec 11. Run #69 (diagnostic): HORIZON **15.1/50.0/34.9**, STATE 0.2/99.8/0.0 — identical, basis 33 days stale (Nov 11). **Bousso (Reuters commentary, Dec 14): Kpler flows through Hormuz slowed from 11.8M b/d in November to 10.5M so far in December; Gulf-of-Oman STS peaked ~6M b/d early December, down ~2M since; Aramco cut its January Arab Light OSP to $8 below Oman/Dubai — lowest since at least 2003; the Dubai cash premium is below $1 (LSEG).** AAA Dec 14 (site fetch live): gasoline 3.4171, diesel 5.2403 — the eighth straight daily drop; crack 142.9/66.3 (paired to the Dec 11 settle). Russia overnight: no new refinery (the Voronezh rubber plant + the Tambov Druzhba pumping station are not counted; the 22-site count stands, window Oct 24 → Dec 11). **Moscow confirmed the holiday ceasefires (WaPo, Dec 11); Peskov is preparing a position on a separate Dec 24–26 truce; Zelenskyy invited Trump to Kyiv.** The BZ=F Dec 11 bar reverted to 84.77 on the feed — closed as an artifact (the wires' value stands). WPSR 403 — 13th straight day (the w/e Dec 11 report is due Wed Dec 16); the Global LNG Hub Dec 14 post had not landed at pass time. **Staging `a6499065`** (bundle `Cgu2Q7l9.js`; tooltip-hygiene lint + geometry PASS on shipped bytes; verify-live staging PASS; includes the post-pass tooltip-hygiene fix — no chart tooltip renders `note` anymore, hover labels are price + short source tip, enforced by `scripts/lint-chart-labels.mjs` in the deploy gate; code-reviewed, lint scope widened to all of src/; plus a watch-list cleanup — 4 news-recap items removed, 8 remain — and the Russia capacity headline updated 55%→~50%). **PROD deployed later same day on user green light — `5e380631`; staging and prod in sync.** Open decisions: the model's volume basis (5.66 transit-basis vs ~9M clearance vs Bousso's 10.5M flow basis), the pipeline trigger candidate (decision due ~Dec 16), the −500 chained world-stocks value. **Dec 13 (morning):** **No new futures session (last = Dec 11, plotted); the BZ=F Dec 11 bar revised on the feed (C 84.77 → 83.04, low 82.02) — anomalous, kept at the wire-sourced 84.77, re-check next pass.** Run #68 (diagnostic): HORIZON **15.1/50.0/34.9**, STATE 0.2/99.8/0.0 — identical to #67, basis 32 days stale (Nov 11). Draw band 0.30M b/d (Brent < $90) → SPR ~**264.4M** as of Dec 13; 250M floor ≈ Jan 30, 2027. **AAA Dec 13 (site fetch live again):** diesel **5.2756** — the **seventh straight daily drop** (−2.7¢); gasoline **3.4228** (−1.1¢); crack re-paired to the Dec 11 WTI settle: diesel **144.4** / gasoline **66.6**. **UKMTO #240 identified: M/T Captain Leon** (Marshall Islands flag, 19 Indian crew; struck twice per India's Shipping Minister) — tanker-loss input held at 1. **IRGC claimed three more tankers struck naval mines since Saturday night** (Al Jazeera, Dec 13 — no UKMTO entry, unverified; CENTCOM has denied prior batches). **Russia overnight Dec 11–12:** the wave hit **Ust-Luga** (counted — a 180 kb/d condensate-processing unit damaged, regional naphtha/gasoil/jet exports likely disrupted) and Veliky Novgorod (Acron chemical plant); **no new refinery** — the 22-site count stands (window Oct 24 → Dec 11). **Russia is importing gasoline — about 10% of its market by Novak's October estimate**, mostly Indian-made fuel shipped through Morocco, Turkey and Egypt (S&P Global, via Kommersant); Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). **Eisenkot handover (Dec 11):** Netanyahu called for an immediate strike on Iran; **Eisenkot left unconvinced** (Channel 12, via Times of Israel) — a posture shift, not a trigger. The **US–Saudi civil nuclear deal** is reported to be held until Riyadh joins the Abraham Accords, diplomatic notes “as early as Monday” (WSJ, via Anadolu; a Saudi source denies the report). **Houthis:** Yemen's army says Houthi drones hit the Aden coast-guard HQ Dec 12 (4 killed); Dec 13 a Houthi drone downed near Riyadh (the Hodeidah attacker is unknown — off the site). **Sinopec research: China's oil demand peaked in 2025, to fall a record ~8% in 2026** (gasoline −9.8%, diesel −11.9%, jet +1.3%; EIA: 2025 imports a record 11.6 mb/d) — demand-side context, no model input. **Saudi loadings resumed at Sidi Kerir** (Egypt, ~10 days after the last cargo — Bloomberg). WPSR 403 — 12th straight day (w/e Dec 11 report due Wed Dec 16). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **Staging `cba8ea6c`** (bundle `CarY2PM1.js`; PASS_DATE Dec 13, DATA_AS_OF Dec 11; geometry PASS on shipped bytes; verify-live staging PASS; live dist grep spot-checks pass). **Review (review-2026-12-13.md)** fixed the attribution errors above (the Eisenkot source, the Russian import details, the Hodeidah attribution, the Saudi-deal overstatement) and trimmed the watch list; the Saudi-deal item was re-added as its own watch item with the hedge and the denial — re-staged after the fixes: staging `2773fdac` (bundle `3ixJzNh5.js`; geometry gate + verify-live staging PASS, stale strings absent). **Dec 12 (morning):** **Dec 11 settlements plotted — the biggest one-day drop since Nov 4 (−8.7%):** Brent **$84.77** (February contract, −$5.41, −6.0%, the lowest settlement since early August — Aug 7, $83.55, per the BZ=F bar history), WTI **$77.20** (January, −$4.71, −5.75%, lowest settlement since early August — Aug 5, $75.22, per the CL=F bar history), 10-year **4.883** (third straight close below 5% — Dec 9: 4.937, Dec 10: 4.929, Dec 11: 4.883). Catalysts: the **Eisenkot Knesset confirmation + the Massie resolution** (both Dec 10) — the de-escalation the market was pricing is underway. **The Dec 11 log's "lowest since Aug 27" phrasing traced to an unattributed live read, not a wire** (the review found no wire with that phrasing; the wires say "since August"): the Yahoo BZ=F bar history's most recent closes below 84.77 are Aug 3–7 (Aug 7: 83.55) — Aug 27 closed 89.70. The site's data notes keep the precise dates sourced; the page copy says **"since early August"** (new standing rule: verify "lowest since" claims against the full bar history AND the sources' actual phrasing). **AAA recovered** (first successful site fetch since Dec 1 — ten straight 403 days ended): Dec 12 gas **3.4339** (−0.0292), diesel **5.3025** (sixth straight daily drop). **Crack re-paired to the Dec 11 WTI settle 77.20:** diesel **145.5** / gasoline **67.0**. **UKMTO +2 (both Dec 11, delayed reports):** #239 (Gulf of Aden, skiff shooting) and #240 (Strait of Hormuz, a tanker hit port-side 15NM NE Khasab, crew safe, no environmental impact) — tanker losses still 1. **Russia:** the **Ust-Luga (Novatek) refinery** struck the night of Dec 10–11 (Ukrainian General Staff; fire reported — a governor confirmation in the pass-time source list was not found by the review) — the 22nd site, window Oct 24 → Dec 11; the watch-list "Omsk Dec 10" item had no log backing and failed three independent checks (Wikipedia timeline, news, Policy Wire roundup) → removed as unverified. **Russia–Ukraine holiday ceasefire announced Dec 11** (Trump–Putin call; windows Dec 31–Jan 2 + Jan 6–8 for Orthodox Christmas — Zelenskyy backs the plan but says the dates are still being discussed; 3,404-person POW exchange (1,702 each) "finalized," not yet carried out, planned for Belarus; Kyiv Independent, AP/Reuters/BBC/AJ) — the planned Dec 31 start is the durability test for this de-escalation. **WPSR 403 for the 11th straight day** — SPR stale at 267.072M (w/e Dec 4); **draw band 0.30M b/d** (Brent < $90) → SPR ~**264.7M** as of Dec 12; 250M floor ≈ **Jan 30, 2027 (~49 days)**; 180M ≈ Sep 20, 2027; 70M ≈ Sep 20, 2028. 67th model run: horizon **15.1/50.0/34.9** (STATE 0.1/99.8/0.0) — **the first horizon move since the structural inputs froze on Nov 11: Brent crossed below the $90 band edge** (transits 11, tankers 1, volume 5.66M b/d to Nov 11 — 31 days stale). Elasticity MARGINAL per +$5 from last week's $91.63: −0.28/−0.56/−0.84 mb/d. Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **Staging `63803675`** (bundle `BAIhN9mm.js` — the Dec 11 bars, the Dec 12 AAA, the "since early August" page copy (precise bar-history dates kept in the data notes, sourced), the stats strip (Brent $84.77, −6.0%), the watch list [tanker item → #236–#240, Kpler 31-days-old note, Eisenkot + White House invitation, 10-yr three-below-5% streak, +ceasefire item, Omsk → Ust-Luga swap]; geometry PASS on shipped bytes; verify-live staging PASS; live dist grep all spot-checks pass, stale strings absent). **External review (review-2026-12-12.md):** verified the load-bearing numbers against fresh sources (Brent/WTI/10-yr/AAA/UKMTO #239–#240/Ust-Luga/swap/Eisenkot) and fixed the copy — "biggest one-day drop since the war began" → "since Nov 4" (the site's own series: Nov 4 −8.7%, Nov 2 −7.6%); the unsourced Massie claim ("first time the resolution passed a chamber; the Senate passed an identical version in 2025") removed — the 213–208 vote stands; the page copy's "since Aug 7" → "since early August" (data notes keep the sourced dates); ceasefire + POW wording corrected (dates still being discussed per Zelenskyy; swap planned for Belarus — the pass-time "Abu Dhabi" had no source); the 10-yr "oil shock's inflation outlook" claim and the unconfirmed "Dec 10 call" attribution removed (Axios 403, AP refused); a **permanent ukmto-fetch.mjs bug fixed** (its ARRAY_HEADER rewrote the array header every run and had dropped `"illegal boarding"` from the type union — #236 had silently degraded from a typed "attack" to an untyped string; the regression test template now covers the type); watch list trimmed 3,630 → 3,306 chars; internal jargon out of user-facing copy; the price paragraph's source list restored to the outlets actually consulted (Reuters, DTN, CNBC, Cornerstone, EnergyNow). **Re-staged after the fixes** (staging `63803675` predated them): new staging version `3c9509f6` (bundle `AvE4XrTV.js`; geometry gate + verify-live staging PASS, live HTML spot-checks pass, live JS bundle byte-identical to local). ****Prod `4322bdf3` deployed ~08:09 MST on the user's explicit green light** ("Deploy to prod") — the identical build to staging `3c9509f6` (staging and prod in sync), supersedes `1fc28b2a` (Dec 11); verify-live prod PASS, live HTML spot-checks pass, prod JS bundle byte-identical to local.** **Next: WPSR w/e Dec 11 (Wed Dec 16, 10:30 ET) + EIA weekly (Dec 15), Eisenkot's first acts of government + the White House meeting, the ceasefire's survival (Dec 31 start), the Kpler strait-transit print (basis now 31 days stale — the clean reweight point), UKMTO #240 follow-up.** **Dec 11 (morning):** **IEA OMR December edition ingested** (Russia Nov crude **−760 kb/d**; Gulf exports **17.8 mb/d, −28% vs pre-war**; 4Q26 demand −2.7 mb/d); **world stocks 2026-11 = −500 (chained from published values)** appended to the observed cumulative series — a new `status` convention added (chained points get `"derived"` + hollow markers/tooltips) and the derived-status renderer implemented (Panel B + og card) and tested without touching real data; the −500 value itself left open for the user's call. Live crude crashed intraday on the **Eisenkot Knesset confirmation + the Massie resolution** (the settlement landed overnight, plotted Dec 12). WPSR w/e Dec 11 re-dated to **Dec 16** (a Dec 10 watch-item error caught and fixed pre-handoff). **Three green-lit prod deploys:** `493088dc` (09:59 MST), `604b9e65` (11:41 — the derived-status renderer, display-neutral while all observed points are `"reported"`), `1fc28b2a` (11:47 — the user-requested removal of the Fed "Odds of an increase" cell; the calibration record itself untouched; rates grid 3-col → 2-col). Staging final `18d87cc1` = prod `1fc28b2a` (bundle `Cs51zwzG.js`), in sync. **Skill reorg:** SKILL.md split into a 566-line checklist + references/{sources,charts,deploy}.md (world-stocks status convention, outcomes-file naming, AAA phone-read fallback, BZ=F live-feed cross-check, OPEN DECISION log convention). **Dec 10 (morning):** **Big macro day:** the **Fed's second hike of 2026 (Dec 9, 12-to-0, +25bp to 4.00–4.25%, effective Dec 10)** — statement: "Inflation remains elevated…"; SEP 2027 median **4.6%** (up from 4.1% ≈ two more hikes); **November CPI (Dec 10, 8:30 ET): headline −0.1% MoM (first monthly decline since June), 3.7% YoY (flat with Sep), core +0.2% MoM / 2.9% YoY; energy −4.6% MoM, gasoline −8.6% MoM** — October 2025 was never published (shutdown) → October 2026 YoY is NOT computable; `cpiYtd` skips October (caption "CPI Jan – Nov (no October)"). **WPSR w/e Dec 4 (released Dec 9): SPR 267.072M (−3.386M, ~0.484M b/d) — a FIFTH STRAIGHT weekly withdrawal, the lowest level since 1982** (below every month-end after Aug 1982); commercial crude 424.555M (fifth straight build); distillate 112.663M; utilization **97.7%** (fifth straight week above 95%). **Brent Dec 9: $89.70** (second settlement under $90 since Nov 23), WTI Dec 9: **$82.01**, 10-year Dec 9: **4.937** (back below 5% — first close under since Nov 30). **AAA Dec 10 (user's phone — site 403, day 9):** gas 3.4631 (first increase since Dec 3), diesel 5.3750 (fourth straight daily drop). **Draw band back to 0.30M b/d** (Brent 89.70 < $90 — the Dec 8 close at 90.75 had put it at 0.45M; the tension with the reported 0.484M b/d WPSR pace noted). The Krasnodar strikes (Dec 9) hit oil depots, not refineries — the 21-site count held. 65th run: horizon 15.1/50.0/35.0 unchanged; Brier 0.2724. **Staging `af2a3f02` → prod `ee12c303`** (green light ~07:50 MST). **Dec 7 (morning):** **No new price bars** — Monday, pre-settlement; the Dec 4 settlements remain latest and plotted (WTI **83.15** / Brent **91.63** / 10-yr **5.022** — a fourth straight close above 5%; live at pass time WTI ~83.32 / Brent ~92.17 / 10-yr ~5.00 — all <3% off, no catalyst check). **AAA Dec 7 (user's phone read — the site fetch is 403 for the 6th straight day):** gas **$3.4789** (−0.0007), diesel **$5.4609** (−0.0330 vs Dec 6) — both down; Dec 5 remains unobserved (the streak counter reads 0 at the latest reading until the gap heals). **Crack re-paired to the Dec 4 WTI settle 83.15 (no same-day settlement):** diesel 146.2 / gasoline 63.0 (Dec 6: 147.6 / 63.0). **New that day:** the **Pentagon confirmed the Dec 4 F-16 downing (off the Omani coast) was “incorrect targeting” by another US aircraft — and will no longer use the term “friendly fire”** (Pentagon spokesman Parnell; AP, NBC, CNBC, Air & Space Forces Magazine, Dec 6) — the watch item's “under investigation” framing is now confirmed; **Gadi Eisenkot told President Herzog on Dec 6, less than three hours before his mandate expired, that he has formed a government — the Knesset vote is expected this week** (JPost, Times of Israel, Axios; his party says he is open to a new Israeli–US attack on Iran — Al Jazeera); **CENTCOM disabled the Angola-flagged LPG tanker M/T Fogas in the Gulf of Oman Dec 6 after it tried to breach the naval blockade** (TankerTrackers: Iran-linked) — the second vessel disabled under the blockade after the M/V Pacific Archer (Nov 26); no loss, tanker-loss input HELD AT 1. **UKMTO +1: #235 advisory (Dec 6)**; coverageEnd Dec 7; the adjudicated flags (#189, #192–#202, #233) retained per the prior adjudications. **Mandatory attack diff: no new refinery/terminal strikes Dec 6–7** (Dec 6 = Berdiansk drone depot + Redkino missile-fuel plant — not refineries; the Perm Lukoil item is a re-report of the already-listed Nov 22–23 strike; the russiaStruckRefineries window stays Oct 24–Dec 4, 21 sites). 62nd model run: horizon **15.0/50.0/35.0** (STATE 0.1/99.9/0.0) — **FLAT, no input moved vs run 61** (Brent 91.63, still in the $90–100 band; transits 11 and volume 5.66M b/d to Nov 11 — 26 days stale; tankers 1 — the Dec 5–6 UKMTO incidents are hits/advisories, not confirmed losses). **Draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (~35 days; SPR 270.458M w/e Nov 27 → ~266.0M as of Dec 7); 180M ≈ Jun 16, 2027; 70M ≈ Feb 15, 2028. Candidate shadow: 15.1/50.0/35.0, STATE 0.2/99.8/0.0 (identical to runs 53–61). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines (the Ratcliffe Dec 31 forecast remains open). **TTF/JKM:** no new weekly (the Nov 30 print, basis Nov 27 — TTF $26.7 / JKM $27.2 — remains latest; the Dec 4-basis weekly not yet out). **GlobalSecurity oprep** 8 days stale (last Nov 29, their “Day 275”; today would be Day 281). **Staging `c48c9c86`** (bundle `B71ZI8a3.js` — the Dec 7 AAA retail, the three watch-item rewrites [F-16 confirmation, M/T Fogas, Eisenkot], the crack pairing comment, UKMTO #235; geometry PASS on shipped bytes; verify-live staging PASS; spot-checks pass, stale strings absent). **External review (review-2026-12-07.md):** the F-16 item accepted as rewritten (CENTCOM's X post confirms the “preliminary assessment” wording); the Eisenkot “open to attack” claim RESTORED — it comes from Al Jazeera's Dec 7 article (party statement, verbatim: “Eisenkot told Netanyahu that he would support a joint Israeli-American military operation in Iran” — the review had checked the Dec 6 article; the Nov 30 Ynet line the review found is the party's earlier position), and the Knesset deadline sharpened to “by Sunday”; the UKMTO #235 payload re-fetched and archived (ukmto-all-20261207T1359Z.json — the morning fetch had been cleaned from /tmp before archiving); the FOMC statement date fixed to Wed Dec 9 in the log + SUMMARY. **Re-staged `461900cb`, then prod `7d65796a` deployed on the user's green light** (same `B71ZI8a3.js` bytes; geometry PASS on shipped bytes; verify-live PASS; prod spot-checks pass on www.depletion.org, stale strings absent). **Next: FOMC Dec 8–9 (statement Wed Dec 9, 2:00 ET), WPSR w/e Dec 4 (Dec 9, 10:30 ET — the next SPR bar), CPI Dec 10, the Knesset vote on the Eisenkot government, the Pentagon F-16 investigation's full findings, the Kpler strait-transit/volume print (~week to Dec 11 — the clean reweight point), the TTF/JKM weekly (basis Dec 4), the AAA + r/oil RSS retries (r/oil 429 today), the Dec 31 Ratcliffe “last drops” forecast, the OPEC+ communique, EIA v2 API recovery (OECD re-pull).** **Dec 6 (morning):** **No new price bars** — weekend; the Dec 4 settlements remain latest and plotted (WTI **83.15** / Brent **91.63** / 10-yr **5.022** — a fourth straight close above 5%). **AAA Dec 6 (user's phone read — the site fetch is 403 for the 5th straight day, now blocking even the Wayback crawler; no public JSON API exists):** gas **$3.4796**, diesel **$5.4939** — diesel down from Dec 4's 5.5425 (Dec 5 unobserved — the streak counter reads 0 at the latest reading until the gap heals, and the panel says “down from the previous reading” rather than claim a streak); crack re-paired same-day to the Dec 4 WTI settle 83.15: diesel 147.6 / gasoline 63.0. **New that day:** the **Dec 4 US F-16 shootdown (off the Omani coast) is under investigation as a possible friendly-fire incident** — US officials told CBS, NBC and CNN (Dec 5); Iran's military command (Khatam al-Anbiya, via Fars/NBC) said another US jet shot it down; the pilot was rescued (an unmanned boat reached him first, a USAF search-and-rescue team completed it — i24, IBTimes) — an escalation WITHIN the standoff regime, no trigger clause for a single-aircraft loss; **UKMTO +1: #234 attack (Dec 6, 13NM east of Khor Fakkan)** — five tankers attacked off the UAE coast in three days (#230–#234, Dec 4–6), three of them at anchor, crew injured on two ("attacked", not "hit" — UKMTO doesn't state #233's cause; external review); the IRGC's "five tankers caught fire" claim is unverified (TBS: UKMTO reported three vessels struck, unclear if the same incidents; no ship named) (tanker-loss input HELD AT 1); **Ratcliffe (CIA director, Reagan National Defense Forum, Dec 5): "At the end of December, there will be no more. The last drops of Iranian oil that were outside the blockade will be gone, meaning they have no income from oil for the first time in 47 years" (verbatim per NBC)** — a dated year-end forecast, now in a "Dec 31" watch group; **Aramco cut its January 2027 OCPs to Asia for a third straight month** (Arab Light −$1/bbl to an $8 basket discount — Bloomberg/Reuters, Dec 5) — a price-level event, log/SUMMARY only; the sweep's IMO "150+" (Al Jazeera, Dec 4 — as of Dec 2) is superseded by the IMO's own 151 confirmed / 26 seafarer deaths "as at 3 December" (already on the site). **Mandatory attack diff: no new refinery/terminal strikes** (Wikipedia timeline clean; the ABC "1,000 drones at St. Petersburg" item is the Oct 18 terminal strike re-published; **Taneco already counted** — the 21st site in the Oct 24–Dec 3 window, Dec 3 fire; russiaSnapshot current). 61st model run: horizon **15.0/50.0/35.0** (STATE 0.1/99.9/0.0) — **FLAT, no input moved vs run 60** (Brent 91.63, still in the $90–100 band; transits 11 and volume 5.66M b/d to Nov 11 — 25 days stale; tankers 1 — the Dec 4–6 hits are not confirmed losses). **Draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (~36 days; SPR 270.458M w/e Nov 27 → ~266.4M as of Dec 6); 180M ≈ Jun 16, 2027; 70M ≈ Feb 15, 2028. Candidate shadow: 15.1/50.0/35.0, STATE 0.2/99.8/0.0 (identical to runs 53–60). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **UKMTO reclassification review:** #233's body confirms the Dec 5 adjudication (reclassified as Attack, three crew evacuated); **#202's type-change flag formally CLOSED** (the body says "re-classified as an Attack"); the date-drift #189–#200 values retained per the Dec 4 permanent adjudication. **Eisenkot:** the mandate to form a government expires **at midnight tonight, Dec 6, unless President Herzog extends it, by up to 14 days** (Al Jazeera, Axios, Ynet — reports conflict on whether he'll ask) — watch whether a government forms or goes to a vote. **Staging `479259d5`** (bundle `DoVGFx6V.js` — the F-16 friendly-fire framing, the #234/Khor Fakkan tanker item, the Ratcliffe "Dec 31" group, the Aramco watch-item removal, the quote-escaping fix; geometry PASS on shipped bytes; verify-live PASS; spot-checks pass, stale strings absent). **External review (review-2026-12-06.md) — four fixes + cuts, all re-verified against primary sources:** the F-16 item (Iran's actual claim restored — "another US jet shot it down" per Khatam al-Anbiya via Fars/NBC; the rescue completed by a USAF SAR team after the unmanned boat reached the pilot first — i24/IBTimes; my "officials told CBS" attribution widened to CBS/NBC/CNN — the investigation is per NBC's two officials and CNN's three, CBS is the Dec 5 SAM-likely report); the tanker item ("attacked", not "hit" — #233's cause unstated in UKMTO; verified against the Dec 6 payload: all five locations UAE, three at anchor, injuries on #230 + #233); Eisenkot (midnight Dec 6, Herzog may extend up to 14 days — Al Jazeera + Ynet; per the review's note, refresh or drop on the Dec 7 pass); Ratcliffe — the review demoted the quote to a paraphrase on the ground it couldn't be confirmed, but **NBC confirms it verbatim** (one of the review's own cited outlets), so the quote is RESTORED with the full sentence. Watch list 2,811 → 2,569 chars (review) → 2,703 (after the attribution + quote restoration). **Re-staged `227ea156`** (same bundle `DoVGFx6V.js` — both edits are in the static HTML; geometry PASS on shipped bytes; verify-live PASS; live spot-checks pass, stale strings absent). **Prod `ef5b7bad`** deployed ~07:15 MST on the user's explicit green light — the same `DoVGFx6V.js` bytes as the verified staging (geometry gate ran on these bytes; verify-live prod PASS — all 21 charts OK/CAT, endpoint dots, no console errors; prod spot-checks pass on www.depletion.org, stale strings absent). **Next: WPSR w/e Dec 4 (Dec 9, 10:30 ET), FOMC Dec 8–9, CPI Dec 10, the Kpler strait-transit print (~Dec 13 — the clean reweight point), Aramco February 2027 OCP schedule, Eisenkot mandate expiry (did a government form?), AAA + r/oil RSS retries, corroboration of the IRGC mine/"five tankers on fire" claims, OPEC+ communique, EIA v2 API recovery (OECD re-pull).** **Dec 5 (morning):** **Dec 4 settlements plotted:** WTI **$83.15** (−$1.21, −1.43%; Newsquawk/Reuters/CNBC; the week was little changed on the site's own series — +7 cents vs the Nov 27 settle; Reuters rounds it to +0.2%); Brent **$91.63** (−$1.31, −1.41%, **−4% on the week**) — weak November US jobs (−6,000 vs ~+90k expected) and a build in US crude stocks (EIA) outweighed the Middle East escalation; “the market continues to take the tension in stride” (Again Capital, via Reuters). **10-year (Dec 4): 5.022 — a fourth straight close above 5%.** **AAA Dec 5: UNREACHABLE** (403 + CAPTCHA) — deferred; Dec 4 diesel **$5.5425** (the 38th straight daily decline) / gas $3.4956 remain the latest. **Crack (Dec 4, re-paired same-day):** diesel 149.6 / gasoline 63.7 (to the Dec 4 WTI settle 83.15). **New that day:** the **US F-16 downed off the Omani coast (Dec 4)** (Reuters, AP; pilot rescued by a US Navy drone boat in good condition; a US official told CBS a surface-to-air missile likely hit it, Trump cited a possible mechanical problem, Iran gave conflicting accounts, CENTCOM is investigating — NOT the first US fighter lost: the Sep 15 DoD IG report counted four F-15Es destroyed in March–April) — an escalation WITHIN the standoff regime, no trigger clause fired; **UKMTO +3, all dated Dec 5** (#231 attack, #232 attack, #233 — the API’s “suspicious activity” field overruled by the report body, which says reclassified, three crew evacuated to hospital — body wins, carried as attack) plus **#230 (Dec 4) reclassified to attack** (a projectile caused the fire, crew injuries) — four tankers attacked Dec 4–5 off Fujairah and Dibba (#230–#233), two at anchor, crew injured on two; the IRGC claimed Dec 4 that three more hit mines — unverified, no ship named (tanker-loss input HELD AT 1); **OPEC+ still split over 2027 quotas** — Iraq wants its quota raised to 5.9M b/d from 4.431M and rejects the capacity assessment behind the new baselines (Reuters, Dec 4); **Houthis: a ballistic missile hit a Farasan port pier Dec 5** (coalition, via Arab News — limited damage, no casualties); **Eisenkot** (ex-military chief) rejected Netanyahu’s unity offer and races to bring a government to a vote by a Sunday deadline (AFP, Guardian, France 24, Dec 4–5). 60th model run: horizon **15.0/50.0/35.0** (STATE 0.1/99.9/0.0) — FLAT (Brent 92.94 → 91.63, still in the $90–100 band; transits 11 and volume 5.66M b/d to Nov 11 — 24 days stale; tankers 1). **Draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 270.458M w/e Nov 27 → ~266.9M as of Dec 5). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **Staging `c20c9b4d`** (bundle `CNT-eDCK.js` — the Dec 4 settlements + Brent stat card, UKMTO Dec 5 rows + #230 reclassification, watch list, crack re-pairing; geometry PASS on shipped bytes; verify-live PASS; spot-checks pass, stale strings absent) — the first staging `643ac104` carried a stale $92.94 Brent stat card, caught by the spot-check and fixed. **External review (review-2026-12-05.md) — seven verified fixes + cuts:** the F-16 “first confirmed US fighter lost” dropped (the Sep 15 DoD IG report counted four F-15Es destroyed in March–April) and each cause claim attributed; the tanker item now says four tankers attacked Dec 4–5 (#230–#233, two at anchor, crew injured on two) with the reclassification reason corrected (projectile, not injuries); the mine claim re-dated to the IRGC’s Dec 4 statement; Eisenkot re-rewritten (rejected the unity offer, mandate runs out Sunday); “EIA, Dec 3” → Dec 2 in both Dec 4 notes (the WPSR w/e Nov 27 was released Dec 2); WTI weekly “+0.2%” → “little changed” (site series +7 cents; Reuters rounds); the OPEC+ item now says “still split over 2027 quotas” (the Dec 3 meeting date is secondary-only; “disagreements widened” was unsourced); watch list cut 3,046 → 2,312 chars (8 items — one to two sentences each; the rule now is: drop an old item when adding a new one). **Re-deployed staging `948d5f8d`** (bundle `DUZD_kXP.js`; geometry PASS on shipped bytes; verify-live PASS; spot-checks pass, stale strings absent). **Prod `2b0e01ef`** (the same `DUZD_kXP.js` bytes as the verified staging; geometry gate ran on these bytes; verify-live prod PASS — all 21 charts OK/CAT, endpoint dots, no console errors; prod bundle byte-identical to staging; prod spot-checks pass on www.depletion.org, stale strings absent) — green-lit ~07:2x MST. **Next: the AAA Dec 5 retry, WPSR w/e Dec 4 (Dec 9), FOMC Dec 8–9, CPI Dec 10, the Kpler strait-transit print (the clean reweight point), corroboration of the Dec 4–5 mine claims, the OPEC+ communique, the UKMTO #202 type-change flag (pending review).** **Dec 3 (morning):** **No new price bars** — Dec 3 settles after this pass (WTI 14:30 ET / Brent 19:30 London; live WTI $84.87, Brent wire ~$94.71, −0.7%; the Yahoo BZ=F live bar $90.64 is the 6th documented feed artifact, ~$4 below the wire — not plotted); the Dec 2 settlements remain latest and plotted (WTI 86.99 / Brent 95.33 / 10-yr 5.076). **AAA Dec 3:** gasoline **$3.5028** (the second straight daily rise after the long decline); diesel **$5.5693 — the 37th straight daily decline**. **Crack (Dec 3):** diesel 146.9 / gasoline 60.1 (paired to the Dec 2 WTI settle $86.99 — re-pairs same-day once the Dec 3 settlement lands). **Dec 3 mine claim:** the IRGC said a tanker **exploded and caught fire** after hitting a mine while trying to slip out by the southern route Iran calls unauthorized, covertly under US air cover (Reuters, Dec 3 — the “four in 24 hours” wording in the pass-time version was CBS's Dec 2 live item overlapping the Dec 1–2 claims, corrected after review) — unverified, no ship named; CENTCOM has called earlier claims false; tanker-loss input HELD AT 1. **IMO (Dec 3): 151 confirmed incidents against commercial ships since February, 26 seafarer deaths** (the IMO's own page, “as at 3 December 2026” — the pass-time 147 was CENTCOM's redirected-vessels count, corrected after review; CBS had the IMO at 141 on Nov 26) — applied to the tanker watch item. **UKMTO:** +0; coverageEnd Dec 3; the 8 adjudicated flags unchanged (the API's placeholder dates are identical across the Nov 30 / Dec 1 / Dec 2 / Dec 3 fetches). **Russia: Taneco (Nizhnekamsk, Tatarstan — Tatneft, up to 16.2 Mt/yr, one of Russia's five largest refineries) — strike claimed overnight Dec 2–3** — the General Staff says it hit the AVT-9 crude unit and an RVS-2000 tank; the mayor reported industrial-zone damage, no casualties (Kyiv Independent, Dec 3); **no fire reported as of this pass → NOT counted in the struck-refinery tally** (the strike-plus-fire criterion) — added to the “Not counted” flag; the window stays Oct 24–Nov 29 (Russian MoD: 918 UAVs downed overnight). **Kpler's 9.02M b/d (the Clyde Russell column — the final week of November, down from 23.29M in mid-October) was considered and REJECTED as a reweight point:** it is a weekly average of a different scope than the model's 5.66M b/d seven-days-to-Nov-11 input (ex-Iranian-cargoes); the clean reweight point remains the next Kpler strait-transit/volume print (basis through Nov 11, now 22 days stale). 58th model run: horizon **15.0/50.0/35.0** (STATE 0.0/100.0/0.0) — FLAT (Brent 94.79 → 95.33, still in the $90–100 band; transits 11 to Nov 11, one tanker loss, volume 5.66M b/d to Nov 11); candidate shadow 15.1/50.0/35.0 (0.150772/0.499626/0.349602 — identical to runs 53/56/57); **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 270.458M w/e Nov 27 → ~267.8M as of Dec 3). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **Staging `1384d0aa`**, then **`eec89d78` after the external review's fixes** (bundle `D1IWKuRA.js` unchanged — the fixes are in the static HTML: the single-tanker Dec 3 claim (Reuters), IMO 151/26 sourced to the IMO's own page, Taneco re-attributed to the General Staff's claim, the tanker item's cuts; geometry PASS on the shipped bytes; verify-live staging PASS; live spot-checks pass, “147 attacks” absent — the full review response is in the daily log). **Prod `b2eaa780`** (same `D1IWKuRA.js` bytes as the verified staging build; geometry PASS on the shipped bytes; verify-live prod PASS; prod spot-checks pass, “147 attacks” absent) — green-lit ~07:22 MST. **Next: the Dec 3 settlements + 10-yr close (afternoon pass), WPSR w/e Dec 4 (Dec 9), FOMC Dec 8–9, CPI Dec 10, the Kpler strait-transit print (the clean reweight point), corroboration of the Dec 3 mine claims, a Taneco fire report (if one lands: array entry + window extension to Dec 3), EIA v2 API recovery (OECD re-pull).** **Dec 2 (afternoon):** **WPSR w/e Nov 27 (released 10:30 ET) ingested:** SPR **270.458M** (−3.007M — a **fourth straight weekly withdrawal above 2.5M**, ~430k b/d, 145.0M below the pre-war 415.4M — the "lowest since Jul 1982" record holds); commercial crude **422.194M** (+3.312M — fourth straight build, 2% below the five-year average); distillates **106.809M** (+1.193M, 6.5% below last year per EIA table1 — 106.809 vs 114.286, −6.500; East Coast 25.573M, 11.1% below); **refinery utilization 97.8%** (fourth straight week above 95%; +0.2pt w/w per EIA's own difference column, +3.7pt YoY; Jan–Nov avg 93.8% vs 90.5% 2025, 2026 above in 46 of 48 comparable weeks). **WTI (Dec 2, January): settled $86.99** (+$0.58, +0.7% — InvestingLive wire; Yahoo CL=F 87.04 matches). **10-year (Dec 2): 5.076 — second straight close above 5%** (+2.2bp). **Brent (Dec 2, February): settled $95.33** (+$0.54, +0.6% — Newsquawk crude wrap, corroborated by EFE at +0.57%; 95.33 − 0.54 = 94.79 = Dec 1 ✓; the Yahoo BZ=F close 92.55 is a roll artifact — its high 96.55 matches the wire's intraday $94.62–96.55). **External review (afternoon supplemental) — all fixes verified and accepted:** distillates 6.3%→6.5% (my "6.3%" divided by the wrong row of table1 — the pre-review 6.5% had been right); utilization "+0.3pt" → "up from 97.5%" (EIA's column says +0.2 — rounded levels differ by 0.3); tanker count "16 VLCCs" → **at least 18 crude tankers** (Reuters corrected "at least 18 crude oil tankers, not 18 VLCCs"; Al Jazeera independent — 18 < 19 in Oct, so "fastest pace of the war" dropped for "close to their wartime high"); WTI Dec 2 note — "IRGC claimed a sixth" → "Iran's navy claimed another" (my note re-introduced the morning's wire-fidelity fix), "transport minister" → "shipping minister" (Sonowal = Ports, Shipping and Waterways), MT Glasgow's name attributed to India, not UKMTO; cuts (Gulf 1,872→1,425 chars, tanker 1,699→1,337) read coherently; DORRA + tug stay log-only. **Vessel incidents (new since the morning):** **MT LEADER** (Liberian-flagged crude tanker, 10 Indian seafarers) struck by a drone Dec 1 while exiting the strait — all 10 safe, per India's transport minister Sonowal (Reuters, Dec 2; no UKMTO warning); **MT GLASGOW** (Liberian-flagged LNG tanker, 2 Indian seafarers) struck by an unidentified projectile Dec 2 near Khasab while leaving the strait — UKMTO **#229**, whole crew safe; **DORRA** (Saudi-flagged supertanker) struck on the port side (believed UAV) while transiting outbound, plus a separate tugboat hit — SeaTrade: "Four vessels hit in Hormuz as Houthis threaten Saudi ports." Crew-safe strikes — the tanker-loss input stays at 1; at least 16 Indian seafarers killed since February, the most of any nationality. **Gulf exports (Reuters, Dec 2 — preliminary Nov 1–25 tracking):** Vortexa puts Gulf loadings (crude, condensate, products ex-LPG, ex-Iran) at **18.4M b/d — more than 83% of the pre-war average**, ~1M b/d below October's 19.4M (crude + condensate 14.4M b/d, 88% of pre-war; fuels a third below); Kpler's Middle East crude + condensate figure was **16.12M b/d**, ~3% below October; at least 18 crude tankers were hit in November, against 19 in October (WINEP, via Reuters, Dec 2 — corrected count). **OECD on-land stocks stay through Jul 2026** — the EIA v2 international API is 503 (re-tested ~14:30 on the user's prompt: discovery routes 200, data endpoints 403 without a key but 503 with it, across petroleum/international/electricity — the access is correct, the query-execution layer is down) and the re-pull is pending. **Staging `abf4c77b`** (bundle `CcJxlCTh.js` — WPSR ingest: sprWeekly +270.458, commercialCrude2026 +422.194, usRefineryUtil2026 +97.8, 2025 references +92.3/94.1; stats strip (SPR 270.5M / −3.0M / 145.0M below pre-war; distillate 106.8M / +1.2M / East Coast 11.1% below); WTI Dec 2 bar 86.99; 10-yr Dec 2 bar 5.076; 7 WPSR copy blocks (commercial crude, SPR ×3 incl. aria + assumptions, refinery ×2 incl. aria "46 of 48"); tanker watch item (MT Leader / MT Glasgow + November Kpler/Vortexa figures); EIA watch item rolled to Dec 9; cascade EIA row to Nov 27; crack re-paired same-day (Dec 2 AAA → 86.99: diesel 148.0 / gasoline 59.8); geometry PASS local + staging verify-live; live bundle byte-identical; spot-checks pass, stale strings absent), then **staging `8391e477`** (bundle `DXwXv2VP.js` — the external review's verified fixes + the Brent Dec 2 settlement: 6.5% in three places, "up from 97.5%", 18 crude tankers + "close to their wartime high" lead, WTI note fixes (navy/"another", shipping minister, India-named Glasgow), cuts, Brent point 95.33 + stats strip; geometry PASS on shipped bytes; verify-live staging PASS; live bundle byte-identical, 155,391 bytes; spot-checks pass, stale strings absent). **Recheck (two reviewer fixes, both verified accepted):** the Brent paragraph + chart aria-label were stale (still describing Nov 30 / January Brent while the strip and chart showed Dec 2) — now lead with February Brent $95.33 on Dec 2, the January→February switch explained, January WTI $86.99 added, expired Oct 30 comparison dropped; the Houthi threat re-dated ("Reuters, Dec 2" → "Reuters, Nov 29; Seatrade, Dec 2" — no Reuters threat story is dated Dec 2). **Staging `e0da9590` then prod `d537a625`** (bundle `Jt-RoY8c.js`, 155,426 bytes; geometry PASS on shipped bytes; verify-live staging PASS after one transient propagation 404, verify-live prod PASS — all 21 charts OK/CAT, endpoint dots, no console errors; prod bundle byte-identical; spot-checks pass on www.depletion.org, stale strings absent). **Next: WPSR w/e Dec 4 (Dec 9), FOMC Dec 8–9, CPI Dec 10, the Kpler strait-transit print (the clean reweight point — basis through Nov 11), corroboration of the Dec 1–2 mine claims, EIA v2 API recovery (OECD re-pull).** **Dec 2:** **Brent (Dec 1, February contract — the series rolled): settled $94.79** (+$4.35, +4.81% vs the February contract's Nov 30 settlement of $90.44 — Newsquawk/CNBC wire; Yahoo BZ=F 94.79 matches). The plotted level sits $0.87 below Nov 30's $95.66 — that gap is the **contract roll, not a price move**; the February contract itself rose nearly 5% on the day, from a session trough of $90.45 to a high of $95.34 (Newsquawk). Up on the IRGC mine claims (three on Dec 1, later raised to five for the day; a sixth claimed early Dec 2 — unverified, no ship named; Reuters), the coalition's intercept reports, Houthi attacks on Saudi energy infrastructure, and a 40% drop in empty-tanker capacity (Bloomberg). **WTI (Dec 1, January contract): settled $86.41** (+$4.01, +4.87%; session $82.29–$87.09; Yahoo CL=F matches) — same drivers plus strong US demand data (JOLTS, factory orders). WTI keeps tracking January (final trading day Dec 21); after the Brent roll, **no same-month basis is quoted** — the last same-month (January) spread was Nov 30: $13.26. **10-year (Dec 1): 5.054 — back above 5% for the first time since Nov 19 (5.052), after six straight closes below 5%**, up about 13bp on JOLTS job openings + factory data (Babypips). **IRGC mine-claim escalation (Reuters wire, Dec 2):** the IRGC raised its Dec 1 count to **five** tankers (two more from Tuesday night, announced Wednesday); the Navy said another tanker caught fire early Wednesday after striking a mine in the eastern strait, having entered a “prohibited area” with its identification and navigation systems switched off — still no ships named, unverified; CENTCOM has called earlier claims false (tanker-loss input HELD AT 1). **UKMTO #229 (Dec 2):** an LNG tanker struck by an unknown projectile during an outbound transit — crew safe, damage unknown (the first verified maritime incident since #228, Nov 27). **WSJ investigation (Dec 2):** **180+ cargoes of petroleum products worth about $1B** (fuel, LPG, petrochemicals, asphalt — not crude) have passed the US naval blockade since it began; all three trackers (Kpler/Vortexa/Windward) agree the crude trade is effectively shut; at least three Iranian LPG cargoes totaling 770,000 barrels reached Houthi-controlled Ras Issa (Yemen) in September–November (Windward); STS transfers in the Gulf; destinations include UAE, China, Pakistan, India. **Russia (RAND, Dec 1; Bloomberg, Dec 2):** record gasoline shortfall — production 506k b/d vs seasonal demand of 895k b/d, a **389k b/d gap, 43% below demand and beyond what imports can make up for**; November gasoline output fell 24% month-over-month on a daily basis, to 2.5M tonnes (Bloomberg exclusive, two industry sources); the diesel surplus is only ~11%, versus the usual ~2x. No new named refinery strike (the Nov 30 “Omsk hit” claim circulating on video platforms is YouTube-only, no wire — the Nov 11 Omsk strike is already in the 20-site window). **Pakistan (AP, Nov 29):** the military announced troops are being sent to Saudi Arabia to reinforce its defenses against the Houthis — the first deployment under the new trilateral defense pact. **US DFC (Al-Monitor, Nov 29, DFC statement):** the **$40B war-risk insurance program has issued no policies** since the March launch; London underwriters are still selling war-risk cover (7–9% of hull value). The sweep's “$64m Hormuz insurance” headline is a Nov 18 AJ report (a senior Navy official's claim about a single transit's insurance cost) — stale, not new. **AAA Dec 2:** diesel $5.5961 — the **36th straight daily decline**; gas $3.4961. **Crack pairing (Dec 2):** diesel 148.6 / gasoline 60.4 (paired to the Dec 1 WTI settle $86.41; Dec 1 re-paired same-day to 149.4/60.1). SPR unchanged at 273.465M (w/e Nov 20) — the WPSR w/e Nov 27 lands today 10:30 a.m. ET (after this pass; picked up next pass). 57th model run: horizon **15.0/50.0/35.0** — FLAT (Brent 95.66 → 94.79, still in the $90–100 band; transits 11 to Nov 11, one tanker loss, volume 5.66M b/d to Nov 11 — 21 days stale); candidate shadow 15.1/50.0/35.0 (unrounded 0.150772/0.499626/0.349602 — identical to runs 53/56); **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~268.1M as of Dec 2). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines (judgment unchanged). **Staging `e2eeeca6`** (bundle `C2Tg4nxD.js` — re-staged ~07:05 with the external review's six verified source fixes + one wire-faithfulness fix in the tanker item; geometry PASS local + live, verify-live staging PASS, spot-checks pass: 94.79/86.41/5.054/3.4961/5.5961/“contract roll”/“thirty-six”/“389k”/“not yet being felt”/“Tankertrackers”/“ISM”/“RBC-Ukraine, Dec 1”/“Dec 1 afternoon” present; the review's cuts confirmed; #228 stays dated Nov 27 — adjudicated again, the API's Nov 30 field is a registration timestamp; regression tests pass; crack endpoint “$148.6 on Dec 2” / “$60.4 on Dec 2” in the built HTML). **Prod `7346fecb`** (user green-lit ~07:08; same bundle — the geometry gate ran on these bytes; verify-live prod PASS, spot-checks pass on www.depletion.org). **Dec 1:** **Brent contract roll: January Brent settled at $95.66 on Nov 30 (+$0.22, +0.2%) — its final settlement as front month (first expiry Nov 30); the series rolls to the February contract, which settled at $90.44 (−$0.40) the same day** (Reuters wire; Yahoo BZ=F Nov 30 bar 95.66 matches; the Dec 1 live bar ~$90.4 tracks February — the ~5.5% live-bar "drop" is the roll, not a price move). Brent lost more than 18% in November (CNBC), its first monthly decline since June (Reuters). **WTI: January settled at $82.40 (−$0.68, −0.8%) — lost nearly 21% in November, its largest monthly decline since March 2020 (CNBC); WTI keeps tracking January through December (last trading day Dec 21 per CME rules).** **10-year: Nov 30 close 4.923 — a sixth straight close below 5%.** **AAA Dec 1:** diesel $5.6155 — the **35th straight daily decline**; gas $3.4889. **IRGC (Reuters, Dec 1):** the Navy's political deputy said its operational plan to counter the US naval blockade is "ready and will be implemented shortly," with targets that could include US military or civilian interests; the IRGC claimed **three tankers** were hit by mines while trying to leave the strait — the third on fire after a mine north of Oman's Musandam on a route Iran calls unauthorized — no ship names, no UKMTO warning, no confirmed losses (the tanker-loss input stays at 1). **OPEC+ (Dec 1):** reports that Iraq is weighing suspending or exiting OPEC over the capacity review were denied by Iraq's Oil Ministry ("do not reflect the actual nature or outcome"); Saudi Energy Minister Abdulaziz bin Salman: OPEC is "not breaking up" (Arab News, AAS). **Israel/US (AP, Dec 1):** Netanyahu backed off a strike on Iran this week after failing to win US support; US officials pressed Israel to wait for a new government (Trump told Axios he wants to know “who the government is” before a strike); Netanyahu's office called the AP report fake news. **Russia (Zelensky, Nov 30):** Ukrainian strikes affected 20 of Russia's largest refineries in January–November, costing tens of billions of dollars in revenue; he puts domestic gasoline shortages above 11% and diesel above 18% (Anadolu, UNITED24 — unverified); no new named refinery strike — the 20-site tally (Oct 24–Nov 29) is unchanged. **TTF/JKM:** the PricePedia weekly published Nov 30 (basis Nov 27) matches the plotted points (TTF $26.7 / JKM $27.2) — no new point; the gas panels, headings and stats strip were updated to the Nov 27 assessments (storage ~67% per PricePedia). **UKMTO:** +1 (#228, attack) — the Dec 1 re-fetch (the review flagged the missing raw payload) showed #228 is a **time-late report dated Nov 27** (Warning 228-26 prints incident date 27 Nov, 2018 UTC — tanker, unknown projectile, 6NM N of Khasab, no casualties; the API's Nov 30 date is a registration timestamp) — row corrected to Nov 27 (it bins into the Nov 23–29 weekly bar, not Nov 30–Dec 6); payload archived (ukmto-all-20261201T1411Z.json); coverageEnd Dec 1. **Crack pairing (Dec 1):** diesel 153.5 / gasoline 64.1 (paired to the Nov 30 WTI settle $82.40, same day). SPR unchanged at 273.465M (w/e Nov 20); next WPSR (w/e Nov 27) is Dec 2, 10:30 a.m. ET. 56th model run: horizon **15.0/50.0/35.0** — FLAT (only input moved: Brent 95.44 → 95.66, still in the $90–100 band; transits 11 to Nov 11, one tanker loss, volume 5.66M b/d to Nov 11 — 20 days stale); candidate shadow 15.1/50.0/35.0 (unrounded horizon 0.150772/0.499626/0.349602 — identical to run 53); **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~268.5M as of Dec 1). Calibration: 9 resolved, 2 open, Brier 0.2724 — no new lines. **External review (Dec 1):** four factual corrections (FOMC Dec 16–17 → Dec 8–9 per the Fed calendar; WTI last trading day Dec 28 → Dec 21; Brent "19.0% (Reuters)" → "more than 18%" (CNBC); WTI "20.9%" → "nearly 21%" (CNBC)) plus the AP Israel item rewritten to AP's framing with the missing Netanyahu-office denial — all re-verified this session — and watch-item/gas-paragraph cuts; the review's missing-payload note exposed the #228 date error above. **Staging `8984ec51`** (bundle `BJwPsHUm.js`, geometry PASS local + live, verify-live staging PASS, spot-checks pass), then **re-staged `2bdfe936`** (bundle `BtSZ4o9E.js`) with the review's fixes + the #228 correction (geometry PASS local + live, verify-live staging PASS; spot-checks: "more than 18%"/"nearly 21%"/"Dec 8–9"/"Dec 21" tooltip/"fake news"/"backed off" all present; "19.0%"/"20.9%"/"Dec 28"/"Dec 16–17" absent). **Prod `675fcb61`** deployed ~07:18 MST on explicit user go-ahead — the same `BtSZ4o9E.js` bundle (geometry PASS local + live, verify-live prod PASS, spot-checks pass). **Nov 30:** **OPEC+ outcome (Nov 29): the 2027 production decision is deferred to the Jun 6, 2027 ministerial, “or earlier, if market conditions may permit” — the statement (opec.org) cites only “current market conditions and uncertainty,” no wars (the war framing is AFP's); it lists no 2027 quotas (a break with practice) and endorses the maximum-sustainable-capacity assessment as the reference for baselines; delegates say current targets hold through Q1 (Reuters, Bloomberg); the Iraq–Kazakhstan capacity dispute remains unresolved (Reuters, AFP, CNBC).** **UKMTO delayed reports (posted Nov 30) confirm two more Nov 28 projectile incidents: a tanker and a tug each struck on the port side by an unidentified projectile, no casualties or environmental damage (UKMTO #226–#227)** — ingested, coverageEnd Nov 30. **CENTCOM struck an Iranian sea drone attempting to lay sea mines in the strait (Nov 29) and says the primary transit routes remain clear of mines.** **IRGC claims a third tanker hit a naval mine off Ghanam Island, early Nov 30 — abandoned with a severe fire; unnamed and unverified (Tasnim, via CNBC); no confirmed new tanker loss.** **JMIC (said Nov 30, via CNBC): 109 transits in the 72 hours to Nov 30, vs about 138/day in 2025 (CNBC's figure).** **Houthis say they sent a “peace” proposal to Oman to mediate with Saudi Arabia (Al Jazeera, Nov 30); the coalition downed three cruise missiles and one drone aimed at western Saudi Nov 29–30 (CJFC).** **Russia:** no new strike on a named refinery confirmed in the 24 hours to the morning of Nov 30 (bne); new shortage stat — Egyptian gasoline (Port Said) now reaching St. Petersburg filling stations (Fontanka, Nov 29; The Insider: ~400,000 t of Egyptian gasoline declared since early August). The last settlements stand — **Brent $95.44 / WTI $83.08 (Nov 27)**; the BZ=F Nov 30 live bar printed ~89.2 vs the ~$94.9–95.8 wire — the **5th documented feed artifact** (wire plots when a settlement lands). **AAA Nov 30:** diesel $5.6323 — the **34th straight daily decline**; gas $3.5065. 10-year: 4.936 (Nov 27) remains the last close (no completed session as of this pass). SPR unchanged at 273.465M (w/e Nov 20). **TTF/JKM (PricePedia, pub. Nov 30, basis Nov 27):** €83.2 / €84.6 → $26.7 / $27.2 (converted at the ECB Nov 27 reference rate 1.0957). 55th model run: horizon **15.0/50.0/35.0** — unchanged (every input identical); candidate shadow 15.1/50.0/35.0; **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~269.0M as of Nov 30). **Prod `65116455`** (bundle `BbWjRITO.js`, geometry PASS local + live, verify-live PASS, spot-checks pass; staged as `992b35b0` first) — carries the pass plus the external review's four fixes (OPEC+ attribution corrected against the statement itself; crack audit comment 153.8 → 154.5; Houthi item with the coalition's UN-backed-plan remark; tanker item reworded “another tanker” + cuts; my log's Nov 29 tails 5.6390/3.5178 → 5.6571/3.5174). **Nov 29:** **OPEC+ met today (Nov 29) — the first joint quota decision after the UAE's exit — and an agreement in principle to keep Q1 2027 production quotas flat was reported before the meeting (Bloomberg, two delegates); the formal statement had not been out as of ~16:05 Vienna time.** **An EU Copernicus satellite image (Nov 28) showed an unidentified ship on fire off Oman — reportedly struck by a projectile, the crew abandoning it (Reuters, Nov 29); the IRGC separately claimed a tanker hit a sea mine — both unverified and unnamed, so no confirmed new tanker loss (CENTCOM has called prior mine claims false).** **Hatami: "the strait stays closed" (GlobalSecurity Day 275).** **Russia overnight Nov 28–29: the Nurlino oil pumping station near Ufa (Bashkortostan) was struck (Militarnyi — a pipeline facility, the not-counted flag), Tolyattikauchuk (Tolyatti) was hit again (fire), and a refinery in the Nizhnekamsk industrial district (plant not identified) caught fire per Ukrainian outlets (Militarnyi/UNITED24)** — the strike window now runs Oct 24–Nov 29 (20 sites). Markets were closed Nov 28 (Saturday); the last settlement stands — **Brent $95.44 / WTI $83.08 (Nov 27)**; the Yahoo BZ=F Nov 27 bar printed 90.84 vs the $95.44 wire — the **4th documented feed artifact** (wire plotted). **AAA Nov 29:** diesel $5.6571 — the **33rd straight daily decline** ($0.8705 below the Sep 22 record); gas $3.5174. 10-year: 4.936 (Nov 27), a **fifth straight close below 5%** (no new close — weekend). No new inflation data (next CPI Dec 10, PPI Dec 15); SPR unchanged at 273.465M (w/e Nov 20). UKMTO: the Nov 28 Yemen hijack's interim slot **28082035 re-slotted to #225** (same sitecoreId — the second re-slot after the Oct #179 case; counted once); coverageEnd Nov 29. 54th model run: horizon **15.0/50.0/35.0** — unchanged (every input identical to run 53); candidate shadow 15.1/50.0/35.0; **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~269.4M as of Nov 29). **Prod `48ea327a`** deployed ~07:18 MST on explicit user go-ahead (bundle `sU8H7RrR.js`, geometry PASS local + live, verify-live PASS, spot-checks pass) — carries the pass plus the external review's five fixes (Nizhnekamsk fire moved to the not-counted flag — plant unconfirmed; Nurlino re-attributed to Ukraine's Defense Ministry; the off-Oman fire now carries Al Jazeera's dispute over projectile vs mine; Tolyattikauchuk "no casualties"; OPEC+ item reworded with the Bloomberg/Reuters agreement-in-principle). **Nov 28:** **Brent settled at $95.44 (Nov 27, Jan contract, −$1.13, −1.2%)** — traded near $97 intraday before settling lower, but posted its first weekly gain in November, up over 3% (Reuters; NDTV Profit). **WTI settled at $83.08 (Nov 27, Jan contract, −$0.60)** — the first settlement since Nov 25 (no Nov 26, US Thanksgiving). **A US military aircraft disabled the blockade-runner M/V Pacific Archer (Nov 26):** CENTCOM said it launched precision munitions that struck the stern of the Palau-flagged ship after it left Bandar Abbas and attempted to run the blockade despite multiple warnings; the civilian crew is safe (CENTCOM, AP, Japan Times). **Kuwait summoned Iran's ambassador on Nov 27 with a formal protest note** over the Nov 26 strike; Italy named the two dead — Antonio Saccoccio, 65, and Emanuele Lo Russo, 36, both of Rheinmetall Italia — and Araghchi offered Italy's cooperation by phone (Arab News, Al Jazeera, The National). **The IRGC claimed Nov 27 that it fired warning shots at a US F-16 near Hengam Island** (Iranian claim; no US response) and that a tanker struck a naval mine and exploded in the strait, plus two more mine hits (unverified; CENTCOM has called such claims false). **Kpler (via The National, Nov 27): total Hormuz clearance averaged 9.25M b/d over the seven days to Nov 24 — about 54% of the pre-war 17.14M b/d** (a different measure from the model's 5.66M b/d strait-transit figure — clearance includes Gulf of Oman STS; not the clean reweight point). **Russia overnight Nov 27–28: Novoshakhtinsk (Rostov) struck again — the second strike this week (governor Slyusar, 50+ drones downed; a likely storage-tank fire, per ASTRA)** — and the **Samara linear production and dispatch station near Prosvet, Transneft's Urals export-blend hub (also struck Nov 14), was hit with a large fire** (a pipeline facility — the not-counted flag, not the refinery tally). **Mecca Defense Pact trilateral (Pakistan, Saudi Arabia, Turkey) met in Islamabad Nov 27** — pledged support for Saudi Arabia against the Houthi attacks; no decision on deploying troops to Yemen (AP, Al Arabiya). The Saudi Energy Ministry says a **Jazan damage assessment is under way** (Nov 27). 53rd model run: horizon **15.0/50.0/35.0** — unchanged (Brent in the $90–100 band; no other input moved); candidate shadow 15.1/50.0/35.0; **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~269.9M as of Nov 28). **AAA Nov 28:** diesel $5.6664 — the **32nd straight daily decline** ($0.8612 below the Sep 22 record); gas $3.5305. **10-year:** 4.936 (Nov 27), a **fifth straight close below 5%**. No new inflation data (next CPI Dec 10, PPI Dec 15). UKMTO: +2 (#224 advisory Nov 26; 28082035 hijack Nov 28 — a cargo ship seized ~64 nm southwest of Balhaf, Yemen; the interim slot's third reuse, expect re-slot to #225); coverageEnd Nov 28. **Staging `0c2c076e`** (bundle `B7eEgkka.js`, geometry PASS local + live, verify-live PASS, spot-checks pass incl. the review's fixes and this session's corrections); **prod `e1c70c68` deployed ~07:38 MST on explicit user go-ahead — the same `B7eEgkka.js` bundle, verify-live prod PASS**. **Nov 27:** **Brent settled at $96.57 (Nov 26, Jan contract, +$1.96, +2.1%) — the highest settlement since Nov 6, a third straight gain (ICE via Reuters)**, with both benchmarks headed for their first weekly gain in four weeks. **WTI did NOT settle on Nov 26 (US Thanksgiving — CME futures ended early)**; the last settlement is Nov 25's $83.68 and WTI stood at $85.08 on Nov 27 (CNBC). **A projectile struck Aramco's Jazan refinery — a confirmed hit, Nov 26: a Nepali worker killed, several injured, some operations temporarily shut (Saudi Energy Ministry, which did not name an attacker)**; the coalition blamed the Houthis and said it destroyed the launcher in Hodeidah plus 50 targets across Sanaa, Hodeidah and Saada. **Kuwait (Nov 26): two Italian technicians (Rheinmetall Italia) were killed when Iranian drones hit an air-defense surveillance station in Kuwait, Kuwait and Italy say (Kuwait's first statement cited falling debris — sources differ); a Kuwaiti army officer and a Pakistani were injured — the war's first European civilian deaths; Kuwait blames Iran, Iran denies it and offers a joint probe (Al Jazeera/CBS/CBC)**. **Russia:** Slavyansk ECO (Krasnodar Krai) struck overnight Nov 25–26 — “serious damage” to a crude unit, storage tanks punctured (operator); it was already shut after a September strike (Kyiv Post); monitors reported a Kuibyshev (Samara) re-strike (not yet wire-confirmed — the site entry stays “Nov 24–25”); the Nov 26 overnight blitz also reportedly hit Transneft–Ural's Subkhankulovo pipeline hub (Bashkortostan) — added to the not-counted flag. **Russia's jet-fuel export ban was extended by government decree through Mar 31, 2027 — effective Dec 1 (TASS/Xinhua/UNN, Nov 27; per Novak's Nov 25 proposal)**; the government will consider in December whether to extend the gasoline ban beyond Jan 31. **OPEC+ (Reuters, three sources, Nov 27; also cited by CNBC): an agreement in principle to keep production targets unchanged through at least Q1 2027 at the Nov 29 meeting, with Iraq and Kazakhstan disputing capacity estimates.** **Tankers:** the IRGC claimed Nov 26 that two tankers (one with over 2M barrels) struck mines north of Khasab — unverified (Reuters); Iran's navy claimed Nov 27 that special forces “recovered” the two tankers US forces had seized — unverified, Iranian media only; 26 tugboats added to Iran's non-compliance list Nov 24 (Bloomberg). **Vortexa (via Bloomberg, Nov 26):** the 7-day average of daily transits (crude + products + LNG) stayed above 26 through Nov 19, up from below 25 for most of October; VLCC/Suezmax crossings slightly down, smaller tankers up; traffic may be underestimated (dark ships). The IMO counts 141 attacks on commercial ships since February, at least 15 in November (CBS). 52nd model run: horizon **15.0/50.0/35.0** — unchanged (Brent in the $90–100 band; no other input moved); candidate shadow 15.1/50.0/35.0; **draw band 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~270.3M as of Nov 27). **AAA Nov 27:** diesel $5.7048 — the **31st straight daily decline** ($0.8228 below the Sep 22 record); gas $3.5476. **10-year:** no close Nov 26 (US Treasury market closed); last close Nov 25's 4.848, a fourth straight close below 5%. No new inflation data (next CPI Dec 10, PPI Dec 15). UKMTO: +0; coverageEnd Nov 27. **Staging `bceb213b`** (bundle `C1Ff1jEj.js`, geometry PASS local + live, verify-live PASS, spot-checks pass; carries the review's six fixes — Kuwait cause of death, Jazan attribution, Ras Tanura smoke date, OPEC+ Reuters sourcing, rial wording, watch-list trims); **prod `3876b053` deployed ~07:18 MST on explicit user
-go-ahead** (same build as staging `bceb213b`; verify-live prod PASS, spot-
-checks pass). **Nov 26:** **Brent +3.5% at $94.61 (Nov 25 settlement, Jan contract, +$3.21)** — a two-session rally of ~6% off Nov 23's $89.37, on the Houthi claim of an attack on the Ras Tanura refinery (Saudi's largest, ~550 kb/d) and on Riyadh's financial district, plus the run-up to Sunday's OPEC+ meeting (CNBC, Bloomberg). **Satellite imagery confirmed a huge plume of black smoke over the Ras Tanura peninsula (CNN/NASA/Planet Labs, Nov 26)**; the coalition said it destroyed four drones over the facility and did not say the refinery was hit (The National) — the damage assessment is still out. **OPEC+ (Bloomberg, Nov 26):** delegates say the group is weighing holding current quotas at the Nov 29 meeting; Iraq pressing for a higher capacity estimate. 51st model run: horizon **15.0/50.0/35.0** — unchanged (Brent in the $90–100 band; the transits input is now the week ending Nov 21 — same value, 11, fresher data); candidate shadow unchanged at 15.1/50.0/35.0; **draw band stays 0.45M b/d** — 250M floor ~Jan 11, 2027 (SPR 273.5M w/e Nov 20 → ~270.8M as of Nov 26 at band pace). **Russia:** Novoshakhtinsk (Rostov) struck again overnight Nov 24–25 — a six-hour, 50+ drone/missile strike, operations suspended (governor Slyusar); **Rystad: refinery runs at a more-than-20-year low** (Bloomberg, Nov 25). **UKMTO:** +2 (both dated Nov 25: #222 suspicious activity — a projectile exploded near a tanker ~50 nm west of Dubai, no damage, posted Nov 25; #223 an outbound tanker struck 18 nm east of Khasab, crew safe, a time-late report posted Nov 26 — the raw UKMTO file); coverageEnd Nov 26. The **three Nov 22 eastbound tankers were named: Sinokor VLCCs** Bahrain Prosperity (Liberia), Cameroon Prosperity, Romania Prosperity (Maritime Executive); the **missing Jordanian sailor from the Nov 17 ADNOC-linked tanker was found dead off Ras Al Khaimah on Nov 25** — the only missing person now is the Tara Gas crew member. **IRGC claimed an LNG carrier and two oil tankers struck mines (Nov 25, no vessel named — unverified; CENTCOM denies).** **Kuwait (Nov 26):** four injured, including two Italians, by falling shrapnel from an intercepted Iranian drone. **Israel (Nov 26):** military spokesman — ready to strike "at any moment, including on our own, without the Americans"; Netanyahu convening the security cabinet (Kan). **Iran:** claimed to have shot down a US MQ-9 and "Lucas" drones over the strait (Nov 25, unconfirmed); rial at a record low above 2.9M per dollar. **Kpler (via CBS, Nov 26): 147 transits in the week to Nov 23, down from 217 the week to Nov 1; tanker crossings at 11 a day (week ending Nov 21) vs ~50 pre-war; many crossings "dark"** — the volume print through Nov 16 (the pre-committed reweight point) is still not out. **AAA Nov 26:** diesel $5.7246 — the **30th straight daily decline** ($0.8030 below the Sep 22 record); gas $3.5554. 10-year: 4.848 (Nov 25), a **fourth straight close below 5%**. No new inflation data (next CPI Dec 10, PPI Dec 15). **Prod `c9bf8fe8` deployed ~07:35 MST** (bundle `jEZSe0GK.js`, same build as verified staging `5b63fa76` — the Nov 26 pass plus the review's three error fixes, two wording fixes, the Bessent caveat and the watch-list trims; my two "unverified" items — the Kushner remark and the rial record — checked out against Dawn/Express Tribune/Al Jazeera and the Israel National News flash and stay). Review response logged (logs/2026-11-26.md). **Nov 25:** **Brent back above $90 —
-Nov 24 settled $91.40 (Jan contract, +$2.03)**, a V-shaped session (intraday
-~$88, its lowest since Aug 27) that recovered on reports of attacks on
-shipping around the strait (CNBC, Nov 24) — after Nov 23's $89.37 was the
-first sub-$90 settlement since Aug 28 (89.31). The 50th model run: horizon
-**15.0/50.0/35.0** (Brent ≥ $90 reverts it to 15.0; the settlement was the
-only input change — transits/volume still through Nov 11, 14 days stale); the
-candidate shadow is unchanged at 15.1/50.0/35.0, and the next Kpler print
-(week to Nov 16) remains the clean reweight point. **Brent ≥ $90 reverts the
-draw band to 0.45M b/d** — the 250M floor returns to ~Jan 11, 2027 (from
-~Feb 9 at 0.30M). **Russia overnight Nov 24–25: two more Samara-region
-refineries hit — Syzran (Rosneft, ~8.5–8.9 Mt/yr) and Kuibyshev (the plant in the city of Samara, ~7
-Mt/yr; distinct from the Novokuibyshevsk plant)** (unit damage per the SBU and General Staff via Interfax-Ukraine/UNN — not the Defense Ministry, corrected by the Nov 25 review; fires confirmed; no halt confirmation yet); the
-strike window runs Oct 24 → Nov 25 (19 sites). The General Staff also
-confirmed three MiG-31s and two Su-34s hit at Savasleyka airfield (Nizhny
-Novgorod region). **Houthis:** a projectile struck the PIF Tower in Riyadh
-Nov 24 — the second strike on the building in under a week, 11 injured (Saudi
-Civil Defence); Nov 25 they claimed an attack on the Ras Tanura refinery
-(~550 kb/d, Saudi's largest, "caused fires") — the coalition said it intercepted four drones over Ras Tanura and did not say the refinery was hit (The National); the
-coalition struck the Hodeidah port after ordering its evacuation (Al
-Jazeera). **Iran:** Tehran told Washington through Qatari mediators (Nov 25)
-it would **reopen Hormuz within 48 hours** once its demands — lifting the
-blockade, ending the war "on all fronts" — are met (Reuters); Ghalibaf ruled
-out talks until Iran's seven conditions. NBC: US officials are debating
-targeting senior Iranian leaders; Hatami's "unimaginable" retaliation quote is unverified (the Nov 25 review found only his Nov 18 "even more devastating" warning, AFP) and is cut from the site. The IRGC Navy claimed two oil
-tankers struck naval mines (Nov 25) — **unverified, no vessel named**;
-CENTCOM has previously called such claims false, ISW sees no re-mining. **Kpler
-(via Iran International, Nov 24):** non-Iranian Gulf exports averaged just
-under 14M b/d in Sep–Oct (pre-war level), preliminary November ~12M b/d;
-Saudi + UAE above pre-war, Kuwait + Qatar below; OPEC+ ministers meet Nov 29 to set 2027 quotas (CNBC; the "expected to hold" framing is unconfirmed — previews call the outcome open). **Russia export bans**
-(Novak, Nov 25, Bloomberg wire): the Energy Ministry has proposed extending
-the jet-fuel export ban (expires Nov 30); the gasoline-ban extension beyond
-Jan 31 will be considered in December — a proposal, not a decree. Kyiv Post
-(Nov 25): 16 refineries struck since Nov 1, some halted and some at reduced rates (not 16 halted); 110+ refinery
-attacks since Jan 1. **UKMTO:** +2 (#220, #221, both Nov 22 attacks);
-coverageEnd Nov 25. **AAA Nov 25:** diesel $5.7645 — the **29th straight
-daily decline** ($0.7631 below the Sep 22 record); gas $3.5866. 10-year:
-4.904 (Nov 24), a third straight close below 5%. **WPSR w/e Nov 20 applied
-~08:50 MST** (the EIA host unblocked after the morning 403s; official CSV,
-API prelim NOT used): **SPR 273.465M (−2.896M, third straight weekly
-withdrawal above 2.5M, reported pace 0.414M b/d — ~8% under the model's
-$90–100 band pace of 0.45M)**; commercial crude 418.906M (third straight
-build, shrinking); distillates 105.616M (−5.9% YoY, East Coast −13.2%);
-**utilization 97.5%** (third straight week above 95%, +5.2 pt YoY). No new
-inflation data: BLS latest is 2026 M10 (CPI released Nov 10, PPI Nov 13; both on
-the site); next CPI Dec 10, PPI Dec 15. **Prod `4dc3dc03` deployed ~09:37
-MST** (bundle `CzcJTPT8.js`, same bytes as verified staging `8cb13194`;
-also carries two follow-up copy edits rewording the 1982 month-end claim). **Review of
-the pass (review-2026-11-25.md) fixed five errors in the
-tree** (the price paragraph still described Nov 23; refinery damage
-misattributed to the Defense Ministry instead of the SBU/General Staff;
-"16 refineries halted" was 16 struck; the Nov 25 mine claim sat in the Nov 24
-Brent note; "Aug 28/29" → Aug 28) and four of its own Nov 24 findings were
-withdrawn — the restorations stand. The review's open items were closed the
-same morning: the missing UKMTO Nov 25 payload archived with provenance
-(ukmto-all-20261125T1456Z.json); Syzran and Kuibyshev had **not restarted as
-of mid-November** (NV, corroborated by Ukraine Today/IntelliNews), so both
-entries carry that status and the strikes add little new offline capacity; the
-draw-band reversion to 0.45M b/d confirmed against draw_rate.py's documented
-step function. **Staging `1fa78fe0`, prod `c93e18b0` deployed ~08:05 MST on
-the user's go-ahead** (bundle `JNK9NL3k.js`), both re-verified live. **Nov 24:** **Brent settled at $89.37 (Jan contract) — the first sub-$90 settlement since the Aug 28 close (89.31); Reuters: “lowest close since Aug 31” — and January WTI settled at $80.17 for the first time** (December's final settlement was Nov 20); both fell ~$3.2 on the restart of Libya's Sharara pipeline and recovering Middle East flows (Reuters). The 49th model run: horizon **15.1/50.0/35.0** (the settlement was the only input change — transits/volume still through Nov 11, 13 days stale); the candidate shadow reproduces 0.150772/0.499626/0.349602 exactly, and the next Kpler print (week to Nov 16) remains the clean reweight point. **Brent < $90 switches the draw band to 0.30M b/d** — at that rate the 250M floor lands ~Feb 9, 2027 (vs ~Jan 11 at 0.45M). Treasury's “Operation Economic Outcast” wave 2 (Nov 23): 22 entities + 8 people in Iran's shadow-banking network; Bessent: the economy is “underwater” and its leaders “panicking” (Gulf News; “drowning” corrected by the Nov 24 review). Baqaei: the strait could reopen “within two days” if the US lifts the blockade, ends the war and unfreezes assets (Al Jazeera, AFP). Iranian state TV (IRIB, Nov 23) denied a tanker convoy is readying to break the blockade (The National, Nov 24; Windward's 16-tankers-at-Kharg figure stays cut — the anchor date is unresolved); a Nov 23 Iranian letter to the UN accusing Bahrain and Kuwait of facilitating US aggression and demanding reparations — signatory Gholamhossein Darzi, whom AFP/Yahoo/JPost name as Iran's UN ambassador and chargé d'affaires, also carried by WANA and Mehr (the Nov 24 review's “ABNA-only / Iravani” doubt didn't survive re-check; restored to the site — review response). The US is investigating Iran's possible role in cyberattacks on up to 50 commercial ships, two bound for Texas; a Trump administration official said there's no evidence of Iranian involvement (WSJ, Nov 23). **Iraq ordered a federal takeover of oilfields in areas under Kurdish security control** and handed all regional border crossings to the federal authority (Reuters, Al Jazeera, Nov 24). The Houthis claim an 11th Wing Loong II shot down over the Lahj coast (Saba, Nov 24; unconfirmed); the UK sanctioned the Houthi group and four senior officials, including interior minister Abdulkarim al-Houthi (Al Jazeera, AFP, Nov 24). UKMTO +2 (both time-late Nov 22 reports): #218 a bulk carrier hit by a projectile at Dibba, fire, no casualties; #219 three eastbound strait vessels struck by projectiles, all crew safe. UKMTO's weekly overview counts **263 transits in the week to Nov 18, down from 308 the week before, ~65% below pre-war** (UKMTO via Iran International, Nov 21; also Marine Insight, National Security Journal — the Nov 24 review's “both weeks can't be 65%” doubt is resolved: each week is measured against pre-war levels separately; restored to the site — review response). The 10-year closed at 4.918% on Nov 23, a second straight close below 5%. AAA Nov 24: the **28th straight daily diesel decline** ($5.7982, $0.7294 below the Sep 22 record). WPSR + EIA petroleum w/e Nov 20 land tomorrow (10:30 ET). **Prod deployed** `0ad387ae` (staging `d086e199`), both re-verified live — gate PASS, served strings confirmed. **Nov 23:** No new model input —
-the latest settlement is still Nov 20 (Brent $92.57 / WTI $83.98; the Nov
-23 session was open at pass time), no new Kpler edition, no confirmed loss
-— the 48th run leaves the rows at 15.0/50.0/35.0 horizon. The escalation
-pile grew overnight: **Trump told Fox (Nov 22) he is “inclined to resume
-strikes after the new year”** (the US delay was “for at least another
-week,” Ynet); foreign ministry spokesman Baqaei said Iran will “use all available means to
-counter U.S. aggression” over the blockade (CBS, Nov 23; the “within hours”
-IRGC line and its attribution to Gharibabadi/AFP weren't found — the Nov 23
-review); **Bahrain invoked Article 51**, saying the
-Nov 21 strike hit “purely civilian” targets; the “final solution” enrichment quote (attributed to Gharibabadi/Reuters) is
-unconfirmed — no Reuters report found (Nov 23 review); Araghchi told Iran Daily
-the enriched-uranium stockpile won't leave the country; Araghchi: talks on reopening the strait continue but the US is
-“determined to escalate.” **Russia overnight (Nov 22–23): two more
-refineries hit — Novoshakhtinsk (Rostov) is shut down** (Gov. Slyusar, via TASS, Nov 23) **and Permnefteorgsintez (Perm) was hit, killing one** (Gov.
-Makhonin, via Moscow Times); fuel shortages have spread to at least eight regions (Moscow Times,
-Nov 18, via Kyiv Post — the named sales limits are Leningrad, Nizhny
-Novgorod, Arkhangelsk, Novosibirsk, Penza, Karelia and Buryatia; the pass's
-Lipetsk–Belgorod list is unsourced). Kaleykino is Transneft's pumping
-station near Almetyevsk, **Tatarstan** (not Krasnodar Krai); Tatarstan
-reported no casualties — the “Tatarstan depot, five injured (Gov. Musin)”
-entry wasn't found and is dropped. The **tanker toll is climbing: JMIC counts seven tankers hit
-in the strait since Nov 16 (three off Oman on Nov 20–21)** and **Windward says at least 31 laden,
-sanctioned tankers passed through the strait** (Nov 13–20); Trump (Fox,
-Nov 22): “they'll all be at the bottom of the sea like the rest of the
-navy”; UKMTO: 114 vessels transited with US assistance over Nov 19–21 (via
-EA WorldView, GlobalSecurity). **Houthis claimed a strike on Aramco’s Rabigh
-refinery** (Nov 22, unconfirmed); Houthi media say a Saudi strike killed 10 at a Hodeidah telecoms building (toll since revised to 17 workers killed, 11 wounded — Houthi telecoms dept via Xinhua, Nov 24; the pass's “now 4 killed / 18 injured” was the initial figure — Nov 24 review)
-(Nov 23; Riyadh no comment). The Nov 23 pass's “early Nov 23” missile-and-drone
-intercept duplicated the Nov 22 event and is cut (Nov 23 review).
-**UKMTO:** +1 advisory (#217, Nov 22 — tanker(s) and military forces,
-Gulf of Oman near Chabahar; unconfirmed reports of a US attack on an
-Iranian tanker); no new incidents; count stands at 31 in October, ~19 in
-November through Nov 18. **Gas — two new editions (missed Nov 17–22):**
-JOGMEC (updated Nov 16) put the week Nov 9–13 at TTF $29.5 (Nov 13) and
-JKM in the low-$30s, EU storage 70.8%; the Nov 23 PricePedia weekly put
-**Nov 20 at TTF €88.5 and JKM €88.2 — $28.5 / $28.4 at the 1.0990 ECB
-rate** (down €2.5 / €8.6 week over week, weak demand and recovering
-supply). Plotted. (The Nov 20 source is PricePedia's own bylined weekly,
-not the JOGMEC-sourced "Global LNG Hub" series — relabeled after the Nov
-23 review flagged the mismatch; the original "Global LNG Hub (PricePedia)"
-label came from my conflation of the two.) **BZ=F live-feed artifact (third occurrence):
-the live bar printed $88.00 (−4.9%) while the wire showed Brent
-$91.1–92.3** — not plotted; WTI live $81.64 (tonight’s settlement is the
-next printed bar). **AAA Nov 23: the 27th straight daily decline** (diesel
-$5.8182, $0.7094 below the Sep 22 record). Polymarket (thin): “Hormuz
-traffic normal” by Nov 30 0.25%, by Dec 31 2.95%, the far rungs all
-slipped (Dec 31 ’27 38.5%).
+**Standoff holds (judgment 10/50/40 — HOLD), with escalation inside the regime:
+the Lilac has NOT sunk (UKMTO retracted its own sinking report), Iran hit a
+record eight tankers in one day, and the blockade threat stayed declaratory —
+no US warship was attacked.** Brent settled 4% higher at **89.66** (two-session
+gain 7.8%); the 10-yr held its streak at 4.971 (seventh close below 5%, its
+highest). Run #73: HORIZON 15.1/50.0/35.0, STATE 0.2/99.8/0.0 — flat vs #72.
+The Rezaei/Pourdastan blockade candidate **expired unpriced** at ~07:00 MST
+Dec 17; the pre-committed bar for a new candidate remains a confirmed attack on
+a US warship.
+
+- **Judgment 10/50/40, HOLD** — the filter has been flat across the last three
+  runs (#71 15.0/50.0/35.0 STATE 0.1/99.9/0.0; #72 the same at tankers 2; #73
+  15.1/50.0/35.0 STATE 0.2/99.8/0.0). No pre-committed trigger is met, so the
+  judgment stays; a reweight remains a user decision. The standing reweight
+  condition is met — the next Kpler strait-transit/volume print is the clean
+  reweight point.
+- **Prices (Dec 17 settles, plotted):** February **Brent 89.66** (+$3.48,
+  +4.04%) and January **WTI 81.51** (+$3.17, +4.05%) — a second straight gain,
+  **up about 7.8% over two sessions** (83.17 → 89.66); **Brent is about 18%
+  above the pre-war $76 (Feb 27)**. Catalyst checked and found BEFORE logging
+  (the >3% bar): Reuters — "Oil prices settle up 4% as Middle East tanker
+  attacks fan supply concerns" (the eight-tanker day). The Newsquawk "G7"
+  WTI print (80.91) is a different contract; the January front-month settle is
+  81.51. **Live Dec 18 (NOT plotted — settled-only rule):** Brent bar 87.29 /
+  WTI bar 80.32 at fetch time; settlements land 12:30 MST.
+- **10-yr: Dec 17 close 4.971** (O 4.951 / H 4.983 / L 4.939 — verified a real
+  session) — **seventh straight close below 5%, up about 7.6bp from Dec 16's
+  4.895, the streak's second straight rise and its highest close**, as Brent
+  settled 4% higher. The Dec 18 bar is partial — not logged.
+- **THE LILAC HAS NOT SUNK — UKMTO's UPDATE 001 (Dec 17 20:06 UTC) reverses
+  the sinking report**: "UKMTO has been informed the Tanker has not sunk. The
+  vessel remains on fire and 4 crew members reported as missing." AP (Dec 18)
+  carries the revision ("still afloat but on fire"): the fire broke out near
+  Zeila, Somalia, outside Djibouti's territorial waters; Djibouti says 7
+  missing, 19 of 26 aboard rescued by the sailing vessel Emma; India says 2 of
+  the 12 Indian nationals are feared missing, its navy is searching; the
+  Economy Minister said the tanker had unloaded its cargo at Djibouti and was
+  sailing in ballast toward Fujairah. **No attribution** — maritime intelligence
+  firm Vanguard Tech (AFP/Gulf News, Dec 17) assesses the Houthis "likely"
+  behind it; the Houthis have not claimed it. **The Dec 17 pass's "first
+  confirmed tanker sinking" premise is retracted — no tanker has sunk on this
+  site's records. Model tanker-loss input: 2 → 1** (RITI precedent: a burning
+  vessel stays at 1 until a sinking is confirmed; if the Lilac sinks or is
+  declared a constructive total loss, the input returns to 2). The Dec 17
+  settlement catalyst text on the site has been corrected accordingly.
+- **Iran hit AT LEAST EIGHT OIL TANKERS in the 24 hours to Dec 17 — the most in
+  a single day since the war began** (Reuters, via maritime security sources;
+  ynetnews / NewsNation / Al Jazeera) — six of the eight were carrying crude,
+  and **Iran did not claim most of the attacks**; the sources say Iran has
+  increasingly targeted vessels doing ship-to-ship transfers on the Omani side.
+  IRGC navy (Dec 17): two more tankers exploded after striking mines during STS
+  transfers east of the strait — a "new phase" of traffic control, with a
+  warning that violators could be pursued after leaving the strait (Defense
+  Post); Iran's regular navy claimed a separate mine strike — **all unverified,
+  no ships named, CENTCOM has said no ship has hit a mine in the recognized
+  lanes**. CENTCOM: the blockade has **diverted 300+ ships and disabled at
+  least 15 in two phases** (The Maritime Executive, Dec 17). Iran told the IMO
+  the blockade is unlawful ("an act of aggression"); the IMO counts **171
+  confirmed incidents and 27 seafarer deaths** since the war began.
+- **UKMTO #249 reclassified suspicious activity → attack** (UPDATE 001, Dec 17
+  16:54 UTC) — same Fujairah debris incident; **the date stands at 2026-12-16**
+  (the re-issued API date is the registration time of the update). The
+  Dec 14–20 weekly attack count moves 12 → 13 (the chart derives it). Both
+  #249/#250 are in RECONCILED_DATES so the next fetch won't re-flag them.
+- **Blockade front: declaratory, unresolved.** No attack on a US warship since
+  Rezaei's Dec 14 directive or Pourdastan's Dec 16 pre-emptive-strike threat;
+  the regime-event bar is not met. The Rezaei/Pourdastan trigger candidate
+  **EXPIRED UNPRICED** (~07:00 MST Dec 17, no user decision) — the directive
+  stays logged as declaratory escalation; the watchlist tracking item stays.
+  The Houthi pipeline candidate expired Dec 16 (logged).
+- **Houthis: claimed a strike on the JEDDAH PORT + told port workers to
+  evacuate** (Saree via Telegram, Engine Online, Dec 18; "damage … to specific
+  sites"). **Saudi Arabia has not confirmed.** The week's claim set also
+  includes the Riyadh power station/refinery, Jubail petrochemical, and a
+  Riyadh tower (claims, no new fact).
+- **Russia: Perm CONFIRMED — a repeat strike, count holds at 22.** Ukraine's
+  General Staff (Dec 17) confirmed the Dec 14 strike on
+  **Lukoil-Permnefteorgsintez** (technical facility + primary atmospheric
+  distillation unit; ~13M t/yr; >1,500 km from the front) — Perm was already
+  counted (Nov 22–23), so the entry's date becomes "Nov 22–23; Dec 14" and
+  **no new site is added (22)**. The Dec 16 "gunpowder plant" strike is
+  confirmed as a munitions facility (Iskander propellant), not a refinery (Kyiv
+  Independent, Ukrinform, NV) — a separate event, so it does not enter the count.
+  **Moscow Times / Reuters (Dec 18): ~10 of Russia's 35 major refineries have
+  stopped production; crude processing averaged ~3.3M b/d in the first half of
+  December (~half of nominal capacity)**; the IEA says output fell ~9% October
+  → November; Russia is forced to import refined products. The Dec 17 Ryazan
+  repeat strike stands as logged (Ukrainian-sourced, unconfirmed). Ust-Luga
+  governor confirmation is still outstanding.
+- **Eisenkot–Trump: scheduled for Dec 22 at Mar-a-Lago** (Iran International);
+  Trump said he expects to decide the way forward in the Iran war at the meeting
+  ("I would say yes" when asked, Antiwar, Dec 15).
+- **Shipping:** Windward — **12 crossings in the 24h to Dec 17 (5 in / 7 out,
+  5 dark)** via Engine Online; "tankers will likely keep leaving dark while
+  ships near the Strait are still being hit." The model's transit input stays
+  on the Kpler basis (5.66M to Nov 11, 37 days stale) — the volume-basis
+  decision is open.
+- **WPSR:** w/e Dec 11 already ingested (SPR 263.108M — sixth straight draw;
+  commercial crude 422.481M); **next release Wed Dec 23**. Draw band 0.30M b/d
+  (Brent < $90) → ~261.0M as of Dec 18; reference runways 250M GEF floor ~37
+  days (~Jan 24, 2027).
+- **Crack (Dec 17, re-paired):** the Dec 17 WTI settle 81.51 re-pairs the Dec
+  17 AAA SAME-DAY — **diesel 134.7 / gasoline 59.9**. AAA had no new day at
+  fetch time (latest Dec 17: gas 3.3662 / diesel 5.1468; diesel on its eleventh
+  straight decline).
+- **Gas (TTF/JKM):** no new GLH post — the Dec 14 post (TTF 23.7 / JKM 23.8,
+  basis Dec 11, plotted Dec 16) is still the weekly of record; next ~Dec 21.
+- **Deploy:** staging `350c2c90` (bundle **CvwCFwO7.js**) — verified; **prod
+  untouched at `a817413c` (bundle CAknB9_-.js)**. They are out of sync, as
+  expected for a staging-only pass; no green light.
 
 ## Markets, shipping, and stocks
 
-- **Prices (Nov 25 settles, plotted at the Nov 26 pass):** Brent **$94.61**
-  (January contract, +$3.21, +3.5% vs the Nov 24 $91.40) and WTI **$83.68**
-  (January contract, +$1.63, +2.0%) — a two-session rally of ~6% off Nov 23's
-  $89.37 (CNBC, Yahoo Finance). Drivers: the Houthi claim of an attack on the
-  Ras Tanura refinery (Saudi's largest, ~550 kb/d) and on Riyadh's financial
-  district (Nov 25), plus the run-up to Sunday's OPEC+ meeting (Bloomberg:
-  delegates weighing holding current quotas); satellite imagery later
-  confirmed a huge plume of black smoke over Ras Tanura (CNN/NASA/Planet
-  Labs, Nov 26) while the coalition said it destroyed four drones over the
-  facility and did not say the refinery was hit (The National). Brent is
-  down 16.6% from the Oct 30 settlement of $113.43. **Yahoo vs wire: the
-  BZ=F bar closed at 94.61 = the wire; the CL=F bar closed at 83.68 = the
-  wire — no feed artifact.** Brent–WTI spread $10.93. 10-yr: **Nov 25 close
-  4.848** (O 4.844 / H 4.856 / L 4.801) — **a fourth straight close below
-  5%**, −5.6bp on the day. JPMorgan expects Brent in the high $70s in H1 2027
-  on an estimated supply surplus (CNBC, Nov 23). (Superseded bullet: the
-  Nov 24 pass had logged the Nov 23 settles — Brent $89.37 / WTI $80.17, the
-  first sub-$90 Brent settlement since Aug 28 — plus the contract-switch
-  details; those points remain in the plotted series.)
-- **CPI (released Nov 10, BLS USDL-26-1685):** October consumer prices **+0.4% MoM
-  (SA)** — above the +0.3% consensus — and core **+0.3%**, the third straight
-  month at that pace. **No headline or core 12-month rate was published** (the
-  2025 shutdown left no October 2025 index), so September's 3.7% remains the
-  latest official headline rate; gasoline's 12-month change was +37.4%. Futures
-  fell; traders began pricing a possible December Fed increase (CNBC).
-  **October PPI (released Nov 13, verified from the BLS API):** headline
-  **+6.5% YoY — the largest since November 2022** (CNBC: "highest in nearly four
-  years") after **+0.3% MoM (SA)**; September was revised +1.3% → +1.4%. Core
-  (ex food, energy, trade) **+0.5% MoM (second straight month), +4.9% YoY**
-  (Babypips/finwire). BLS-reported 12-mo (WPUFD4, unadj): Oct 6.5, Sep 6.3
-  (unchanged), Aug revised 5.6 → 5.5. With the CPI's October annual rate
-  unpublished, 6.5% is the latest official annual print — and the strongest
-  case yet for a December Fed hike (CNBC: "keeping pressure on the Fed").
-  November CPI, Dec 10.
-- **AAA Nov 26 (applied):** gasoline **$3.5554** (−0.3¢), diesel
-  **$5.7246** (−0.4¢) — the **30th straight daily decline since Oct 28**, and
-  **$0.8030 below** AAA's Sep 22 record of $6.5276 (−12.3% from the record).
-  The Nov 26 AAA pairs against the Nov 25 settlement $83.68 (no same-day
-  settlement at the morning pass): **≈ $156.8 diesel / $65.6 gasoline**
-  (Nov 25, after the same-day re-pair: ≈158.4 / 67.0; Nov 24: ≈161.5 / 69.8).
-- **Hormuz:** UKMTO's **Nov 13 weekly overview** is now the operative figure:
-  **139 outbound / 169 inbound transits** for the week to Nov 11 (≈65% below
-  pre-war levels), 8 incidents in the Strait / Arabian Gulf / Gulf of Oman (two
-  of unknown outcome, none sunk), 163 conflict-related incidents since Feb 28
-  (Al Jazeera, Gulf News). **New entry this pass: #212 (attack, dated Nov 18 —
-  a time-late report of a tanker struck by an unknown projectile in its engine
-  room ~6 NM north of Khasab; all crew safe, damage unknown, vessel not
-  named)** — India's shipping minister named the ship MT Navig8 Messi, the
-  same name security firm Vanguard attaches to the Nov 17 #211 attack
-  (ADNOC did not name the ship; Riviera), so the naming is contradictory and
-  unconfirmed; #211 (the likely ADNOC L&S ship; fire
-  extinguished, one crew missing) and the Tara Gas (#208, still unaccounted
-  for) stand; no confirmed loss; **135 entries, coverage to Nov 22** (no new entries at the Nov 22 pass — #214–#216 remain the newest)
-  (Nov 20: #213, a "suspicious activity" in the Gulf of Aden — yellow pin,
-  no description, not an attack; Nov 21: **three new attacks #214–#216** — #214 struck on the port bow 8nm N of Khasab on Nov 20, fire onboard; #215 hit on the stern 11nm N and #216 in the engine room 17nm E on Nov 21; all outbound, no casualties reported, no confirmed losses — corrected from the archived payload by the Nov 21 review). **UKMTO's
-  running count (ABC/AP, Nov 21): 31 attacks in October, ~19 in November
-  through Nov 18 — more than in any earlier month of the war**; the IMO counts 34 confirmed attacks in and around the strait across October–November and 138 attacks on vessels across the Middle East since the war began; Iran is targeting the Omani/U.S.-facilitated rerouting,
-  including disruption of STS transfers. **Iran claims a mine hit one of the
-  Nov 21 tankers (state media; unverified, not tied to a UKMTO report —
-  UKMTO describes projectile strikes).** **CENTCOM
-  extended the blockade to ship-to-ship transfers (Nov 18 advisory)** —
-  vessels receiving Iranian cargo at sea may be stopped, boarded, diverted or
-  captured even without entering an Iranian port (it targets the LPG/jet-fuel
-  exports Iran has sustained since July). **The rule is being tested: on Nov 19 a tanker
-  took on Iranian crude via STS in the Gulf — if it clears the blockade, the
-  first seaborne Iranian crude export since mid-July (TankerTrackers to
-  Reuters).** **Hormuz war-risk insurance is now
-  $64M per transit** (acting Navy Secretary Cao, Senate hearing Nov 17; ~$54,000
-  pre-war). Prior entries stand: #209 (Nov 13 time-late, attack,
-  crew safe) and #210 (Nov 17, "attempted boarding", Gulf of Aden — skiff
-  repelled; not a strait incident, not counted in the weekly attack bars). The week's tankers are now identified in trade press: **Al Dhannah**
-  (IMO 9783734, ADNOC-linked) = #205 per Live-AIS; **ON Phoenix** (IMO 9893228,
-  fire, crew uninjured), no UKMTO number confirmed (Maritime Executive); and
-  **#208 = Tara Gas** (Panama-flagged LPG; crew abandoned, one missing — see
-  Current read). **Kpler (Nov 17):
-  5 tracked transits Saturday, zero Sunday, vs 31 the prior weekend** — a
-  weekend pattern plus a tracking gap, not a state observation; Windward: 7 on
-  Nov 16 (one in dark mode). The IRGC's Nov 15 supertanker
-  claim (≥2M bbl, "sank") is unverified — see Current read. JMIC's Nov 12
-  advisory counts 181
-  incidents since Mar 1 and about 211 vessels waiting at anchorages east of
-  Hormuz; IMO (Nov 17) puts the count at 136 incidents Mar 1–Nov 11, 35 in
-  October (different body/window — not reconciled). **OFAC's wind-down
-  general licenses (GG — wind-down with Karnakis and Karnakis; HH — wind-down, limited safety/environmental and cargo-offloading transactions for persons and vessels blocked Oct 21) LAPSED Nov 20 at 12:01 a.m. EST with no extension
-  found as of Nov 21** — the diesel deal's separate License 135 runs through
-  Apr 7, 2027.
-  The Iranian mine-strike claims (≥6 vessels since Nov 13, plus the Nov 21
-  mine claim) remain unverified, state media only — see Current read. Kpler's latest full-month
-  figure put October crude flows at 11.1M b/d (~2% below September); Kpler (Nov
-  11) puts total Gulf exports incl. bypass routes at 16.7M b/d since early October
-  vs ~17M pre-war; Kpler data reported by Reuters (Nov 9) put October crude
-  exports through Hormuz at 10.3M b/d excluding Iran vs 13.5M pre-war (URL not
-  yet located at review — kept with attribution). Kpler's "State of the
-  Strait" newsletter (week ending Nov 16, pub. Nov 18): Gulf of Oman–China
-  VLCC ~WS 308 on Nov 13 (−64% from the Oct 8 record of WS 841); October
-  observed inventories +52M bbl with oil on water +86M; **OFAC General License
-  HH (Iran wind-down) expires Nov 20**; Reuters put North Asia spot LNG at
-  $31.30/MMBtu in the week to Nov 13 (a spot level, not an assessment — not
-  plotted).
-- **Oil flows (OPEC monthly, Nov 11; IEA OMR, Nov 13):** OPEC+ October output
-  **41.23M b/d**, about **97%** of the pre-crisis February level (42.72M), based
-  on outside estimates; **Saudi Arabia told OPEC its output rose 26% to 10.563M
-  b/d** (from 8.372M in September), but OPEC's outside estimates put it at
-  **9.194M** (Bloomberg via Rigzone). The IEA's own OMR count is lower — OPEC+
-  **37.72M b/d** of crude in October (35.71M in September) — and says **Gulf
-  exports excluding Oman reached 18.4M b/d, 26% below pre-war** and +1.6 m-o-m.
-  The OMR sees Q4 supply at **105M b/d, 1.7M above demand** — a return to surplus
-  as Gulf exports recover (BNN, Reuters, Baird, Arab News). At the G7 (Nov 10)
-  Rubio said strait oil/fuel flows had reached 80–85% of pre-conflict levels on
-  some nights, the gap being Iranian oil (AP). Iraq's lane near Oman is not yet
-  implemented; **on Nov 17 Iraq restarted the long-idle (~12 years) Kirkuk–Ceyhan
-  pipeline to Turkey at 120 kb/d, with plans to reach 500 kb/d** (Reuters, oil
-  minister) — a pre-war bypass route back online. On Nov 20, Japan agreed
-  to buy up to 8M barrels of Saudi crude for its national reserve (market
-  conditions permitting) and gave Saudi Arabia temporary use of 16M more
-  barrels of storage in Japan, on top of the 8M it already uses (joint
-  statement, via SPA / Japan Times / NHK).
-- **Iran / US:** neither side is moving toward a deal, but the channels moved
-  and the strikes continued. **Nov 21:** the IRGC claims a **58th US MQ-9
-  Reaper shot down** over the strait with a new air-defence system (Middle
-  East Eye — unverified); **CENTCOM warned that keeping the buildup past December could erode readiness** and US and Israeli officials are urging strikes before the new year (FT; a US military official disputed the account); CBS
-  (Nov 20) reports the U.S. and Israel are **"considering a new assault on
-  Iran"**; Mossad chief Gofman is in DC for target briefings on the 4–7-day
-  plan (missile stocks, nuclear breakout facilities, C2 nodes). **Nov
-  18–20:** the NYT (Nov 18) reports Netanyahu is pressing Trump to join a
-  four- to seven-day air campaign; Western officials told Bloomberg (Nov 19)
-  the risk of large-scale US strikes is rising; on Nov 20 an IRGC aerospace
-  adviser said Iran faces no limits on missile numbers, positions or
-  facilities (via Al Jazeera). **Nov 19 updates:** the **Shenzhen trilateral
-  (first Trump–Xi–Putin meeting)** produced UN-reform and nuclear-risk
-  language plus a pledge to increase production and supply of refined
-  petroleum products and "maintaining stable energy flows" (declaration text
-  via TRT World, Daily Sabah) — the declaration itself makes no mention of
-  Iran; at the summit, Trump said, "We're not going to let Iran have a
-  nuclear weapon" (ANI); Trump departed. **CENTCOM's Nov 18 advisory extended the
-  blockade to ship-to-ship transfers** (vessels taking Iranian cargo at sea
-  may be stopped/captured without entering an Iranian port — the LPG/jet-fuel
-  channel Iran has kept open since July). **USS George Washington has left the
-  region** (5th→7th Fleet transition; two US carriers remain in the CENTCOM
-  area). CENTCOM (Nov 19): "No American forces were injured during any of
-  Iran's attempted attacks this week." **Iran's navy claims three tankers hit
-  by naval mines east of the strait on Wednesday (Nov 18)** (reported Nov 19,
-  state media, unverified — echoing the Nov 14 tanker claim; ISW sees no
-  re-mining). A separate Nov 19 claim — two supertankers (4M+ barrels) struck
-  mines on an "unauthorized" route — is in the tanker item. **Acting SecNav
-  Cao: war-risk insurance for one Hormuz transit now costs $64M** (was ~$54,000
-  pre-war). **Riffa, Bahrain (verified timeline):** On Nov 13,
-  CENTCOM said the IRGC launched two one-way attack drones toward Bahrain and
-  both were shot down by US forces, with "no injuries or damage" (CENTCOM,
-  via MEE/RFE/RL; AP) — the first confirmed launch at a Gulf host state since
-  early September (ISW-CTP). On Nov 15, the IRGC claimed six drones targeted a
-  US radar at the Riffa helicopter base; Bahrain said it intercepted the attack
-  and issued its first nationwide alert since September. **On Nov 17 CENTCOM called a
-  new IRGC radar claim false** — the drones "were intercepted without any damage
-  to US equipment or injury to American personnel" (Gulf News, CBS News); the IRGC separately claimed a Nov 16 MQM-170 drone capture —
-  no US confirmation. **On Nov 17 the US struck back: fighter jets hit an IRGC
-  missile launch site on Qeshm Island “in self-defense” after the day's drone
-  attack on Bahrain** — the log calls it the first *publicized* US strike on Iranian
-  territory since July (unverified); ABC/WSJ report unannounced *limited*
-  strikes on Qeshm in recent weeks (JPost, Fox, CBS). Iran's deputy Qeshm
-  governor: no damage to civilian areas (IRNA). **Iran's overnight answer
-  (Nov 17–18): drones targeted US Patriot systems and drone/missile launch
-  platforms at Kuwait's Ali Al Salem Air Base — the first Iranian attack on
-  Kuwait in over two months** (Kuwait says it engaged the "drone threats"; no
-  damage or casualties reported; the foreign ministry condemned the "flagrant"
-  sovereignty violation — BBC, AP); a fourth attack on Bahrain in six days;
-  Iran's army chief warned of a "stronger, more crushing" response "without
-  geographic limitations"; Qatar called the attacks on its neighbors a
-  "dangerous escalation" (BBC, Nov 18). **CNN (Nov 16, citing seven US
-  officials): US intelligence indicates Iran is developing plans to detonate a
-  dirty bomb or a chemical weapon in Washington, DC**, targeting senior
-  administration officials; officials dispute the capability (CNN, BBC, Al
-  Jazeera, JPost) — unverified; Trump said Iran would "pay a major price."
-  **Iran's FM Araghchi met Oman's Sultan Haitham in Muscat (Nov 17)** (Tehran
-  Times, Xinhua). **Acting SecNav Cao (Senate
-  testimony):** the war is putting "strain" on the Navy; weapons stockpiles are
-  dwindling; resources shifted from Asia-Pacific. **A THIRD US carrier group (USS Theodore
-  Roosevelt, CVW-11) is now in the region** — the largest naval escalation of
-  the week. **The Trump–Xi–Putin trilateral is confirmed for Nov 19 in
-  Shenzhen** (Kremlin and White House; APEC sidelines, nuclear-arms focus;
-  officials say the Iran war will also be discussed). IEA: Iranian October
-  production fell to **1.86M b/d** — below the country's own refinery needs.
-  **Mossad director Gofman:** met Ratcliffe and held talks with Witkoff in
-  Miami (no breakthrough); he was due to brief Israel's security cabinet on
-  his return (Times of Israel). Axios's "expected to consider approving action" is
-  unconfirmed (review Nov 16). Netanyahu pressing for a resumed war, Trump refusing ("I could end it
-  immediately"; the Saudis want the status quo — Iran is "disintegrating" —
-  Axios). Bessent: the campaign is "working," "We are squeezing the regime"
-  (ABC); a ~$1B Iranian-crypto seizure is planned. Qalibaf: US officials asked
-  Putin to facilitate direct talks (AP; White House did not address it).
-  **Trump moved VP Vance to domestic issues** (AP, Nov 13). Rezaei's "no single
-  atom leaves" (Nov 11) and Ghalibaf's "ball in the American court" stand. The
-  Qatari two-week window (JPost/i24) and the Israel Hayom interim-deal report
-  ($8B in Qatari-held funds) remain unconfirmed.
-- **Saudi / Yemen:** **a Houthi missile damaged the PIF Tower in Riyadh
-  before dawn Nov 19** — windows blown out on several floors of the
-  80-storey headquarters of Saudi Arabia's sovereign-wealth fund (Reuters
-  sources, AFP witnesses, NYT); the coalition says "material damage" from
-  falling debris and did not say whether the missile was intercepted. **Nov
-  21: the coalition intercepted three Houthi ballistic missiles aimed at Riyadh — the second attack on the capital in days — after striking Hodeidah and Sanaa on Nov 20; the Houthis have warned airlines to avoid Saudi
-  airspace** (JPost/Reuters). It also reported intercepting four ballistic
-  missiles and a cruise missile aimed at southern Saudi Arabia and destroying
-  launch platforms in Saada and Dhamar, and on Nov 18 a cruise missile aimed
-  at Riyadh plus two drones. Reuters:
-  Saudi Arabia expects its campaign against the Houthis to last **up to six
-  more months, possibly into 2027**; Houthi rockets have killed at least 20 in
-  the Kingdom. **Yemen's parliament approved a 55-article law designating the
-  Houthis a terrorist organization.** Windward: 12 sanctioned tankers delivered
-  an estimated 3.26M barrels of fuel to Houthi-controlled Ras Issa. Prior:
-  **government-aligned forces withdrew from Dhubab and the
-  Bab el-Mandeb area (announced Nov 15) and the Houthis moved in** (Al Jazeera) — while the Saudi front
-  continues: Nov 13 — claimed **two drones at Pumping Station
-  No. 3 east of Riyadh** (East–West pipeline; a second strike in 24 hours) plus
-  **one drone at King Khalid International Airport** (Houthi spokesman Sarea, Al
-  Masirah); no Saudi confirmation. Nov 17 — claimed **drone strikes on East–West
-  pipeline pumping stations 8 & 9** (Al Masirah; Reuters: "launched drones
-towards" the line); unconfirmed, no Saudi-side damage report — the Yanbu route
-  (the export path around Hormuz) still has no confirmed hit. Their **Lahij offensive advanced ~12 km**
-  before Saudi forces retook the ground on Nov 13, with Saudi close air support in
-  Lahij and southern Taiz (Critical Threats, Khaleej Times). The coalition says at
-  least 26 killed in the Kingdom since Sep 23 (Saudi authorities, via Al
-  Jazeera, Nov 15 — re-verified post-review); Nov 14–15 it intercepted two
-  Houthi ballistic missiles aimed at Riyadh (Nov 15) and three drones over the
-  eastern region (Reuters, Gulf News). JMIC assesses the southern Red Sea / Bab el-Mandeb threat as **substantial**
-  (via Kpler's "State of the Strait" newsletter, Nov 18). The GCC's Kuwait
-  unified command (assigned Nov 10) has no operational date.
-- **Iraqi Kurdistan:** the suspected drone attack on the **Khor Mor gas field**
-  (late Nov 8 / Nov 9) suspended production (~2,800 MW of generation offline);
-  **no claim of responsibility as of Nov 11**.
-- **Russia:** **Reuters exclusive (Nov 18): Ukrainian drone attacks have cut
-  Russian refineries' combined crude processing by 45% since late October** —
-  to ~400,000 metric tons/day (≈3M b/d) from >700,000 at the end of October;
-  **15 of 35 major refineries are disrupted or halted** (up from 9 a week
-  earlier); the affected plants' combined nominal capacity ≈500,000 t/day ≈
-  **54% of total primary refining capacity** (est. 930,000 t/day); the
-  November average is still >500,000 t/day (5–10% below Sep/Oct). Named
-  plants: Ryazan, Yaroslavl, Kirishi, Volga region. Reuters also reported the
-  week's strikes included the biggest overnight drone attack on Russia since
-  the war began. **the overnight Nov 17–18 strikes are confirmed at Ilsky and
-  Afipsky, both in Krasnodar Krai — both already in the site list** (Ilsky a
-  repeat of the Sep 26 strike, three killed; Afipsky struck Nov 6): regional
-  officials reported fires at two unnamed facilities after drone debris fell;
-  local residents identified the refineries (ASTRA, Moscow Times, Nov 18). The
-  site tally stands at **15 sites** (window Oct 24–Nov 18) — the first pass
-  added them as new entries ("17 sites"), corrected to 15 at review. The
-  reported Nov 17 drone attack on
-  **Bashneft-Ufaneftekhim (Ufa)** (UA Unmanned Systems Forces; Bloomberg,
-  Rigzone) remains unconfirmed — Bashkortostan authorities say all plants
-  operating normally, no significant damage, no fire reported — the tally
-  excludes it and Ufa remains a watch-list item. Salavat (Bashkortostan, ~10
-  Mt/yr) was struck overnight Nov 16–17, a repeat of the Oct 8 strike; no
-  critical damage reported (Moscow Times). **Zelensky (Nov 15
-  address): "more than 55% of Russia's oil refining capacity" neutralized** — up from the Oct
-  4 figure of 51% (Defense Ministry) and the Sep 9 Forbes ~54%; Ukraine's claim,
-  not independently verifiable — it now sets the LOW end of the spread (45–80%
-  remaining). A **second record drone wave: 1,441 UAVs downed Nov 16–17** (the
-  prior record was 1,336 on Nov 15–16); the Russian MoD claimed **184 drones
-  intercepted Nov 17–18** over Belgorod, Rostov, Krasnodar, Crimea and the Sea
-  of Azov (UA.NEWS). The **Crimean Bridge's road span COLLAPSED** after strikes
-  on two consecutive nights (Nov 16–17) — the road link is severed, the rail
-  arch is damaged (Ukrainian General Staff, via BBC, Guardian); Peskov: it will
-  be restored "even better than before." Prior entries stand: TAIF-NK at Nizhnekamsk (Nov 15, the plant's only
-  ELOU-AVT-7 unit hit); Volgograd (Nov 13 General-Staff claim; four killed);
-  Omsk (Nov 11, third strike). **Damage tally (Rand, via Moscow Times, Nov
-  17): Norsi, Yanos and Novokuibyshevsk completely halted; Ryazan ~−90%, Omsk
-  ~−50%, Volgograd ~−50%; Moscow has urged refineries to shift to lower-grade
-  gasoline** (Reuters via Moscow Times). Standing: **Reuters reported Nov 12 that fuel
-  shortages have returned in at least six regions** (via National Security
-  Journal); long queues at Volgograd petrol stations (Archyde); **wholesale
-  gasoline sales fell 31%** (Bohnert via Moscow Times, Nov 16); CERAC's October
-  report says **diesel loading volumes at Russian ports tripled in October** while
-  the producer ban (exceptions for global supply) runs through Jan 31, 2027.
-  **Diesel:** the FT (Nov 11–12) reports Russian diesel exports roughly doubled in
-  October — **135,000 → 271,000 b/d (Kpler)** — after an early-October US–Russia
-  diesel deal and a pause in Ukrainian refinery strikes; **none of the four
-  US-bound tankers has delivered**, the Agioi Fanendes is waiting off the East
-  Coast for a buyer. The IEA plans a further 71M-barrel release of emergency
-  stocks by end-February 2027, about 15M of it diesel (OMR, Nov 13, via Business
-  Upturn).
-- **Gas (TTF/JKM):** **two new editions landed this pass (missed Nov 17–22).**
-  JOGMEC updated Nov 16 (week Nov 9–13, Dec delivery): TTF **$29.5** (Nov 13;
-  up from $28.0 on Nov 6 — colder weather, reduced Norwegian supplies —
-  unplanned maintenance at Troll and Asgard — and the first Dunkelflaute of
-  the winter); JKM **low-$30s** (Nov 13; down from low-$31s on Nov 6 — the
-  price touched the high-$27s on Nov 10 as US–Iran tensions receded, then
-  rebounded on South/Southeast Asian spot buying); EU storage **70.8%** on
-  Nov 13 (AGSI+, down 14.6% YoY, 20.3% below the 5-yr average). JOGMEC's
-  JKM text is internally inconsistent on Nov 13 (lead: "fell to low-USD
-  30s on 13 November"; later: "pushed JKM up to the high-USD 30s/MBtu" the
-  same day) — the plotted 30.2 follows the lead sentence. PricePedia
-  published its Nov 23 weekly (Nov 20 values, in €/MWh): TTF **€88.5**
-  (−€2.5 w/w), JKM **€88.2** (−€8.6 w/w, steepest of the three), Henry Hub
-  €10.6 (+€0.6) — “weak demand and recovering supply.” Converted at the **ECB
-  reference rate 1.0990 (Nov 20)** (as printed by O&G ME): **TTF $28.5,
-  JKM $28.4**. Both editions plotted as assessed points; headings updated
-  (TTF +160%, JKM +165% vs pre-closure). The earlier CFD quotes (TTF
-  $27.27 / JKM $27.52, Nov 21) and the Reuters/Kpler North Asia spot level
-  ($31.30, week to Nov 13) remain un-plotted quotes, as before.
-- **WPSR w/e Nov 20 (released Nov 25, 10:30 a.m. ET; ingested ~08:43 MST,
-  applied ~08:50 MST — the morning 403s cleared):** SPR **273.465M
-  (−2.896M w/w)** — third straight weekly withdrawal above 2.5M (after
-  −2.649 and −3.174); reported pace **0.414M b/d**, ~8% under the model's
-  $90–100 band pace of 0.45M b/d; now below the Aug 1982 month-end (273.593M)
-  as well. Commercial crude ex-SPR **418.906M (+1.110M)** — third straight
-  build, shrinking (+4.7, +3.4, +1.1). Gasoline **217.682M (+1.733M)**.
-  Distillates **105.616M (+0.715M)**, −5.9% YoY (112.227M a year ago); East
-  Coast PADD1 **24.218M (−0.202M)**, −13.2% YoY (27.901M). 4-wk average
-  distillate supply 3.888M b/d → ≈27 days of use. **Refinery utilization
-  97.5% w/e Nov 20 (+1.9 pt, third straight week above 95%, +5.2 pt YoY vs
-  92.3%)** — from WPSR table2 (the WPULEUS3 API lags a week on release
-  morning); third-highest of 2026, behind 98.0 (Aug 28) and 97.8 (Sep 4); crude runs rose
-  428 kb/d to 17,346 kb/d. Net imports (incl. SPR) 2,981 kb/d (+1,893 w/w)
-  — the w/e Nov 13 plunge to 1,088 was a one-off. Draw-rate re-baseline
-  (0.45M band): 250M ~47 days (~Jan 11 2027), 180M ~203 days, 70M ~447
-  days; at the reported 0.414M pace: 250M ~52 days (~Jan 16 2027). Site
-  updated (stats strip, SPR + commercial + refinery copy, watch item,
-  cascade → Dec 2): staging `8cb13194` (bundle `CzcJTPT8.js`), re-verified
-  live; prod `4dc3dc03` deployed ~09:37 MST on the user's go-ahead
-  (carries this pass + two follow-up copy edits rewording the 1982
-  month-end claim — "after July 1982" / "since Jul 1982" — same
-  substance). **Inflation:
-  no new data — BLS latest is 2026 M10 (CPI released Nov 10, PPI Nov 13; both on
-  the site); next CPI Thu Dec 10, next PPI Tue Dec 15 (BLS schedules).**
-- **WPSR w/e Nov 13 (released Nov 18, 10:30 a.m. ET; ingested ~08:52 MST):**
-  SPR **276.361M (−3.174M w/w)** — second straight weekly withdrawal above 2.5M
-  and the largest since the week ending Aug 21 (−3.700M; Aug 28's −3.122M was smaller — corrected at review); below every month-end level
-  since Sep 1982 (EIA monthly — the last month-end below it was Aug 1982 at 273.593M, so "since Aug 1982" was imprecise; Sep 1982 was 277.884M; Reuters' "since Oct 1982" described the 279.5M Nov 6 level). Commercial crude ex-SPR **417.797M (+3.380M)** — second
-  straight weekly build. Gasoline **215.949M (+5.193M)**. Distillates
-  **104.901M (+1.571M)**, −5.6% YoY (111.080M a year ago); East Coast PADD1
-  **24.419M (+0.635M)**, −7.8% YoY, −26.7% 2-yr. Total incl. SPR
-  **1,501.299M (+6.030M)**. Net imports (incl. SPR) 1,088 kb/d (−2,155 w/w).
-  **Refinery utilization 95.7% w/e Nov 13 (95.2% w/e Nov 6)** — the seven-week
-  sub-95% streak (Sep 18–Oct 30) ended the week ending Nov 6; the Nov 6 print
-  was missed in the Nov 12 pass while the EIA API lagged (data-quality note in
-  the log). Site updated (stats strip, SPR + commercial paragraphs, refinery
-  section, WPSR watch item, cascade → Nov 25): staging `0d4a5e44`, prod
-  pending.
-- **WPSR w/e Nov 6 (released Nov 12; superseded by the above):** SPR 279.535M
-  (−2.649M); commercial crude 414.417M (+4.657M); distillates 103.330M
-  (+4.071M), 6.8% below last year; East Coast 23.784M (12.2% below).
-- **STEO November edition (released Nov 10, ingested Nov 10):** October world
-  balance is a **1.7 mb/d net build — the first build month since February**; the
-  September draw was cut 2.94 → 0.97 mb/d; 2027 is a build every month; the
-  cumulative draw is fully made back by **April 2027**. EIA Brent: 2026 $97 (was
-  $96), 2027 $86 (was $84). Scheduled spread check (Nov 12 settlement $95.82 vs
-  the workbook's H2 2026 Brent $102.59): **≈ −$6.8** — negative side, the
-  market-above-EIA gauge NOT met, no reweight. (Next check at the Dec edition
-  against the Nov 20 settlement.)
-- **IEA OMR November edition (released Nov 13, ingested Nov 13):** October
-  observed inventories **built +52 mb (+1.7 mb/d)** — the first increase since
-  June; oil on water +86 mb (highest since January); on-land stocks remain at
-  their lowest since at least 2016 (OECD total −47 mb). **Cumulative draw: 462 mb
-  since the start of the war (Feb 28)** — the same end-February anchor the Oct
-  edition used; the Nov-edition point (−462) is plotted in world-stocks.json.
-  Refinery runs **81.3 mb/d** (seasonal low, −1.3 m-o-m); December forecast 84.7;
-  2026 refining forecast **−2.2 mb/d**. 2026 demand −2.7 mb/d to 102.3; October
-  supply 105.4. The 71M-barrel release is not printed on the public OMR page —
-  confirm in the full report.
+- **Prices (Dec 17 settles, plotted at the Dec 18 pass):** February **Brent
+  89.66** (+$3.48, +4.04%; February contract — the front-month from Mar 16
+  onward) and January **WTI 81.51** (+$3.17, +4.05%). Two-session gain 7.8%;
+  about 18% above the pre-war $76. Catalyst: Reuters — tanker attacks fan
+  supply concerns (the eight-tanker day). **Live Dec 18 (NOT plotted):** Brent
+  87.29 / WTI 80.32 at fetch time; today's settles 12:30 MST. The crack
+  re-pairs to today's WTI settle.
+- **10-yr: Dec 17 close 4.971** — seventh straight close below 5% (streak high,
+  +7.6bp vs Dec 16). The Dec 18 bar is partial — not logged.
+- **AAA: no new day** (latest Dec 17: gas 3.3662 / diesel 5.1468; diesel eleventh
+  straight decline, $1.38 below the Sep 22 record). Crack Dec 17 (re-paired):
+  diesel **134.7** / gasoline **59.9**.
+- **Gas (TTF/JKM):** no new post — the Dec 14 GLH weekly (TTF 23.7 / JKM 23.8,
+  basis Dec 11, plotted Dec 16) is still the weekly of record; next ~Dec 21.
+- **WPSR:** w/e Dec 11 — SPR **263.108M** (sixth straight draw), commercial
+  crude **422.481M** (1.9M below the 2025 level); next release Wed Dec 23.
+  Draw band 0.30M b/d (Brent < $90) → ~261.0M as of Dec 18.
+- **Shipping:** Windward Dec 17 — 12 crossings (5 in / 7 out, 5 dark); the
+  model's Kpler basis is through Nov 11 (37 days stale). CENTCOM: 300+ ships
+  diverted, 15+ disabled in two phases. IMO: 171 incidents, 27 deaths.
+- **Russia:** ~10 of 35 major refineries stopped; first-half-December processing
+  ~3.3M b/d (~half of nominal capacity); IEA output −9% Oct → Nov; Perm
+  confirmed (repeat, count 22).
+- **Judgment/model:** judgment **10/50/40, HOLD** (Run #73: HORIZON
+  15.1/50.0/35.0, STATE 0.2/99.8/0.0 — flat; tanker-loss input back to 1 after
+  the Lilac retraction). Calibration 9 resolved / 2 open, Brier 0.2724.
 
 ## Next dates
 
-- **Today's settlements (Thu Dec 17, 12:30 MST)** — WTI Jan + Brent Feb; the
-  two Dec 17 in-strait strikes (#252/#254) belong to them. Live at pass time:
-  Brent ~86.88, WTI ~80.31 (HNGN: $79.90 in Asian trading). The pass-time
-  context figures — a $88.03 session high (3News) and The National's "~5.5% over
-  two sessions" — were not corroborated by the external review and are flagged
-  unverified; the review cut the 5.5% figure as irreconcilable with the settles. A
-  re-run captures them (the crack re-pairs to today's WTI settle).
+- **Today's settlements (Fri Dec 18, 12:30 MST)** — WTI Jan + Brent Feb; live at
+  pass time Brent 87.29 / WTI 80.32 (settled-only rule — a re-run captures
+  them; the crack re-pairs to today's WTI settle).
+- **The Lilac: sinks or stays afloat?** Crew found or not (4–7 missing);
+  attribution (Vanguard Tech says Houthis "likely" — confirmation?); whether
+  it is declared a constructive total loss (→ tanker-loss input 2).
 - **WPSR w/e Dec 18, released Wed Dec 23, 10:30 ET** — the next SPR bar (last:
-  263.108M w/e Dec 11, sixth straight draw; commercial crude 422.481M, 1.9M
-  below the 2025 level). Draw band 0.30M b/d (Brent < $90) → ~261.3M as of
-  Dec 17; if the report lands, re-baseline the draw rate. US stocks +
-  utilization come with it (last: 97.7% w/e Dec 4 — deliberately held).
-- **Russia–Ukraine truce** — the **Dec 24–26 truce is CONFIRMED**; the
-  Dec 31–Jan 2 + Jan 6–8 holiday windows per Trump stand (Moscow confirmed,
-  WaPo, Dec 11) — the durability test for the de-escalation driving the
-  Dec 11 oil drop.
-- **Eisenkot government's first acts** — the **Mar-a-Lago meeting with Trump
-  is expected later this month** (Dec 16 watch item); the joint-operation
-  mandate question is live. **US–Saudi civil nuclear deal:** the Dec 14 due
-  date (notes exchanged → entry into force) **passed without them**; watch for
-  a signing or a new date.
-- **Kpler strait-transit/volume print** — the clean reweight point; the
-  model's basis is through Nov 11 (36 days stale as of Dec 17). Bousso's
-  Dec 14 column cites a fresh Kpler FLOW print (11.8M Nov avg → 10.5M Dec so
-  far, ~13.5M pre-war baseline) — a different measure from the model's
-  transits-basis 5.66M; see the open basis decision.
-- **TTF/JKM weekly** — the Global LNG Hub weekly of record is the **Dec 14
-  post** (TTF 23.7 / JKM 23.8, basis Dec 11, plotted Dec 16); no new print
-  since; next post ~Dec 21.
-- Watch (see the site's "Any day" / dated groups for the full list): the
-  **Lilac missing crew (4–7) — found or not**; attribution (Houthis?); whether
-  the Fujairah/Basra/strait attacks spread further (the STS hubs + Iraqi
-  loading terminals are the new geography); Iraq's investigation; the IRGC
-  "four tankers hit / new phase" claims — confirmation or denials (CENTCOM);
-  **any attack on a US warship** (the regime-event bar — Pourdastan's
-  pre-emptive-strike threat); the Dec 31 Ratcliffe "last drops of Iranian oil"
-  forecast (Dec 31 group); Ust-Luga governor confirmation (standing since
-  Dec 12); the Emirates 5 missing crew (2, off Khasab); Aramco's February 2027
-  OCP schedule; EIA v2 API recovery (OECD re-pull); the r/oil RSS (429).
-- **Model:** judgment 10/50/40 (HOLD — no pre-committed trigger met; a
-  reweight is a user decision). Run #72 (Dec 17): HORIZON 15.0/50.0/35.0,
-  STATE 0.1/99.9/0.0 — FLAT vs Run #71 (the only input moved: tankers 1 → 2 on
-  the Lilac sinking; the tanker channel shifts lapse-leaning but transits +
-  volume pin the state on standoff). The standing reweight condition
-  remains met — the next Kpler strait-transit/volume print is the clean
-  reweight point; any volume-basis change (Kpler 5.66M vs clearance ~8.3–9.25M
-  vs Bousso's 10.5M flow basis) moves the STATE/HORIZON rows and needs an
-  explicit decision (user).
-- **Trigger candidate clock:** the Houthi East–West pipeline pumping-station
-  candidate **EXPIRED unpriced** (the ~06:00 MST Dec 16 deadline passed with no
-  decision; the Dec 12 claim stays logged, no flow disruption ever reported —
-  the recommendation was EXPIRE). **The Rezaei/Pourdastan blockade-breaking
-  candidate is due NOW (~07:00 MST Dec 17)** — recommendation: EXPIRE as a
-  reweight candidate (declaratory; no attack on a US warship; keep the watch
-  item). The pre-committed bar remains a CONFIRMED attack on a US warship.
+  263.108M w/e Dec 11). Draw band 0.30M b/d → ~261.0M as of Dec 18; if the
+  report lands, re-baseline the draw rate. US stocks + utilization come with it
+  (last: 97.7% w/e Dec 4 — deliberately held).
+- **Eisenkot–Trump Mar-a-Lago meeting — Dec 22** — his first in-person meeting
+  since taking office Dec 10; Trump said he expects to decide the way forward in
+  the Iran war at the meeting (Antiwar, Dec 15). **US–Saudi civil nuclear deal:**
+  the Dec 14 due date passed without them; watch for a signing or a new date.
+- **Russia–Ukraine truce** — the Dec 24–26 truce is CONFIRMED; the Dec 31–Jan 2
+  + Jan 6–8 holiday windows per Trump stand (Moscow confirmed, WaPo, Dec 11) —
+  the durability test for the de-escalation that drove the Dec 11 oil drop.
+- **Kpler strait-transit/volume print** — the clean reweight point; the model's
+  basis is through Nov 11 (37 days stale). Bousso's Dec 14 column cites a
+  fresh Kpler FLOW print (11.8M Nov avg → 10.5M Dec so far, ~13.5M pre-war
+  baseline) — a different measure from the model's transits-basis 5.66M; see
+  the open basis decision.
+- **TTF/JKM weekly** — the Global LNG Hub weekly of record is the Dec 14 post
+  (TTF 23.7 / JKM 23.8, plotted Dec 16); next post ~Dec 21.
+- Watch (see the site's "Any day" / dated groups for the full list): whether
+  the eight-tanker day's claims are confirmed or denied (CENTCOM / Iran); the
+  IRGC "new phase" / mine claims — corroboration (CENTCOM has said no ship has
+  hit a mine in the recognized lanes); **any attack on a US warship** (the
+  regime-event bar — the blockade candidate expired; a real attack re-surfaces
+  it); the Jeddah port claim — Saudi confirmation or denial; the Lilac missing
+  crew and attribution; the Emirates 5 missing crew (2, off Khasab); Ust-Luga
+  governor confirmation (standing since Dec 12); the Dec 31 Ratcliffe "last
+  drops of Iranian oil" forecast; Aramco's February 2027 OCP schedule; EIA v2
+  API recovery (OECD re-pull). The r/oil + r/energy RSS route is REMOVED by
+  Reddit (Dec 2026: `.rss` 404s, old.reddit → login) — dead, do not retry; the
+  Google News RSS + wire stack covers it.
+- **Model:** judgment 10/50/40 (HOLD — no pre-committed trigger met; a reweight
+  is a user decision). Run #73 (Dec 18): HORIZON 15.1/50.0/35.0, STATE
+  0.2/99.8/0.0 — FLAT vs Run #72; identical in effect to #71 (tanker-loss input
+  back to 1 after the Lilac retraction). The standing reweight condition
+  remains met — the next Kpler strait-transit/volume print is the clean reweight
+  point; any volume-basis change (Kpler 5.66M vs clearance ~8.3–9.25M vs
+  Bousso's 10.5M flow basis) moves the STATE/HORIZON rows and needs an explicit
+  decision (user).
+- **Trigger candidate clock:** the Houthi East–West pipeline candidate and the
+  Rezaei/Pourdastan blockade-breaking candidate both **EXPIRED UNPRICED**
+  (recorded). The pre-committed bar for a new candidate remains a CONFIRMED
+  attack on a US warship; the watchlist tracking item for the blockade front
+  stays.

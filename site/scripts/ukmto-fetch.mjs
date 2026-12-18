@@ -123,6 +123,17 @@ const RECONCILED_DATES = {
   // the crisis.ts comment block; payload research/data/ukmto/
   // ukmto-all-20261201T*.json).
   228: { local: "2026-11-27", apiPlaceholder: "2026-11-30" },
+  // #249/#250 (Dec 18): both records were RE-ISSUED by UKMTO with updates
+  // (249: UPDATE 001 reclassification suspicious activity -> attack, adopted
+  // in the row; 250: UPDATE 001 — the Lilac has NOT sunk, remains on fire,
+  // 4 crew missing). The re-issued utcDateOfIncident values (2026-12-17 for
+  // both) are the update's registration times, not the incident dates — the
+  // incidents occurred Dec 16 (249 at 15:28 UTC, 250 at 17:13 UTC), same
+  // pattern as #166–#169, #189, #192–#196, #228. Incident-date-over-
+  // registration policy applies; the rows stand at 2026-12-16. Payload:
+  // research/data/ukmto/ukmto-all-20261218T*.json.
+  249: { local: "2026-12-16", apiPlaceholder: "2026-12-17" },
+  250: { local: "2026-12-16", apiPlaceholder: "2026-12-17" },
 };
 // Identity sidecar: sitecoreId -> { canonical, warningNumber, firstSeen,
 // lastSeen, aliases? }. The record's stable identity is its sitecoreId (and
