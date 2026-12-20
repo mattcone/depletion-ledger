@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09",
- "generated_by": "World stocks panels, Phase 1 + Phase 2 (benchmarks, persistence baseline, forecast records) + Phase 3 scenarios v2026-09-17; corridor-lapses extended to Dec 2027 as conditional version v2026-09-18 (fixed-total-disruption reading, P2+C0); standoff redefined as candidate A (no net Gulf recovery; research page /research/standoff-recovery) as version v2026-09-19 \u2014 the v2026-09-17/18 records are preserved for scoring. See research/world-stocks-research.md and research/stress-test/.; STEO Oct 2026 edition record added 2026-10-06 (Oct 6 pass); v2 scenario records (v2026-10-15) added 2026-10-15 following the September audit \u2014 rebased to the STEO Oct 6 2026 edition, starting at the observed September (rebase_start 2026-09/-509); the v2026-09-19 records are preserved for scoring; STEO Nov 2026 edition record added 2026-11-10 (Nov 10 evening pass); STEO Dec 2026 edition record added 2026-12-09 (Dec 9 pass) \u2014 anchored to the Oct 2026 IEA cumulative (\u2212462 mb); the Nov 2026 edition record's Oct 2026 outcome recorded from the IEA OMR, November 2026 ed (published 2026-11-13); OECD on-land series re-revised Jan\u2013Jul 2026 and extended through Aug 2026 (API pull 2026-12-09)",
+ "generated": "2026-12-18",
+ "generated_by": "World stocks panels, Phase 1 + Phase 2 (benchmarks, persistence baseline, forecast records) + Phase 3 scenarios v2026-09-17; corridor-lapses extended to Dec 2027 as conditional version v2026-09-18 (fixed-total-disruption reading, P2+C0); standoff redefined as candidate A (no net Gulf recovery; research page /research/standoff-recovery) as version v2026-09-19 \u2014 the v2026-09-17/18 records are preserved for scoring. See research/world-stocks-research.md and research/stress-test/.; STEO Oct 2026 edition record added 2026-10-06 (Oct 6 pass); v2 scenario records (v2026-10-15) added 2026-10-15 following the September audit \u2014 rebased to the STEO Oct 6 2026 edition, starting at the observed September (rebase_start 2026-09/-509); the v2026-09-19 records are preserved for scoring; STEO Nov 2026 edition record added 2026-11-10 (Nov 10 evening pass); STEO Dec 2026 edition record added 2026-12-09 (Dec 9 pass) \u2014 anchored to the Oct 2026 IEA cumulative (\u2212462 mb); the Nov 2026 edition record's Oct 2026 outcome recorded from the IEA OMR, November 2026 ed (published 2026-11-13); OECD on-land series re-revised Jan\u2013Jul 2026 and extended through Aug 2026 (API pull 2026-12-09); 2021\u20132025 values re-revised by EIA and synced 2026-12-18 (API pull 2026-12-18; 57 stored points updated, seasonal band recomputed)",
  "conventions": {
   "sign": "positive = stocks increased; negative = stocks decreased",
   "status": {
@@ -34,83 +34,83 @@
    "points": [
     {
      "period": "2021-01",
-     "value": 4568.3,
+     "value": 4572.3,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4568.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4572.333339). Rounded to 0.1 mb."
     },
     {
      "period": "2021-02",
-     "value": 4500.2,
+     "value": 4504.4,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4500.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4504.381922). Rounded to 0.1 mb."
     },
     {
      "period": "2021-03",
-     "value": 4449.4,
+     "value": 4453.6,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4449.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4453.554211). Rounded to 0.1 mb."
     },
     {
      "period": "2021-04",
-     "value": 4438.4,
+     "value": 4443.0,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4438.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4442.992995). Rounded to 0.1 mb."
     },
     {
      "period": "2021-05",
-     "value": 4451.2,
+     "value": 4456.5,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4451.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4456.534405). Rounded to 0.1 mb."
     },
     {
      "period": "2021-06",
-     "value": 4384.5,
+     "value": 4385.5,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4384.5 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4385.512983). Rounded to 0.1 mb."
     },
     {
      "period": "2021-07",
-     "value": 4352.3,
+     "value": 4352.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4352.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4352.905736). Rounded to 0.1 mb."
     },
     {
      "period": "2021-08",
-     "value": 4316.8,
+     "value": 4317.5,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4316.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4317.450722). Rounded to 0.1 mb."
     },
     {
      "period": "2021-09",
@@ -124,393 +124,393 @@
     },
     {
      "period": "2021-10",
-     "value": 4240.7,
+     "value": 4240.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4240.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4240.762919). Rounded to 0.1 mb."
     },
     {
      "period": "2021-11",
-     "value": 4211.6,
+     "value": 4211.7,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4211.6 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4211.65888). Rounded to 0.1 mb."
     },
     {
      "period": "2021-12",
-     "value": 4113.4,
+     "value": 4112.0,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4113.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4112.04843). Rounded to 0.1 mb."
     },
     {
      "period": "2022-01",
-     "value": 4110.4,
+     "value": 4109.6,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4110.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4109.554849). Rounded to 0.1 mb."
     },
     {
      "period": "2022-02",
-     "value": 4070.3,
+     "value": 4069.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4070.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4069.808227). Rounded to 0.1 mb."
     },
     {
      "period": "2022-03",
-     "value": 4034.0,
+     "value": 4033.2,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4034.0 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4033.234098). Rounded to 0.1 mb."
     },
     {
      "period": "2022-04",
-     "value": 4054.8,
+     "value": 4054.6,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4054.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4054.627189). Rounded to 0.1 mb."
     },
     {
      "period": "2022-05",
-     "value": 4036.4,
+     "value": 4042.1,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4036.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4042.093405). Rounded to 0.1 mb."
     },
     {
      "period": "2022-06",
-     "value": 3986.2,
+     "value": 3989.4,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3986.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3989.363602). Rounded to 0.1 mb."
     },
     {
      "period": "2022-07",
-     "value": 4015.8,
+     "value": 4018.7,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4015.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4018.735088). Rounded to 0.1 mb."
     },
     {
      "period": "2022-08",
-     "value": 3989.5,
+     "value": 3991.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3989.5 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3991.865579). Rounded to 0.1 mb."
     },
     {
      "period": "2022-09",
-     "value": 3974.1,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2022-10",
-     "value": 3976.4,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2022-11",
-     "value": 3998.4,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2022-12",
      "value": 3973.7,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3974.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3973.729108). Rounded to 0.1 mb."
     },
     {
-     "period": "2023-01",
-     "value": 4026.2,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-02",
-     "value": 4012.3,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-03",
-     "value": 3955.1,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-04",
-     "value": 4011.8,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-05",
-     "value": 4003.8,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-06",
-     "value": 3974.8,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-07",
-     "value": 4001.8,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-08",
-     "value": 4010.4,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-09",
-     "value": 4015.2,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-10",
-     "value": 3978.7,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-11",
-     "value": 3972.3,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2023-12",
-     "value": 3962.0,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-01",
-     "value": 3963.2,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-02",
-     "value": 3964.4,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-03",
-     "value": 3968.2,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-04",
-     "value": 4032.5,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-05",
-     "value": 4054.7,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-06",
-     "value": 4043.1,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-07",
-     "value": 4036.3,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-08",
-     "value": 4050.0,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-09",
-     "value": 4018.1,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-10",
-     "value": 3983.7,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-11",
-     "value": 3980.7,
-     "status": "reported",
-     "source_id": "eia-intl-activity5-oecd",
-     "source_url": "https://api.eia.gov/v2/international/data",
-     "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
-    },
-    {
-     "period": "2024-12",
+     "period": "2022-10",
      "value": 3976.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3976.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3976.776746). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2022-11",
+     "value": 4000.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3998.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4000.115977). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2022-12",
+     "value": 3977.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3973.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3977.073063). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-01",
+     "value": 4029.0,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4026.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4028.952866). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-02",
+     "value": 4015.7,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4012.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4015.72839). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-03",
+     "value": 3959.3,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3955.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3959.264547). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-04",
+     "value": 4016.6,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4011.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4016.614484). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-05",
+     "value": 4004.8,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4003.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4004.773515). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-06",
+     "value": 3975.0,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3974.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3975.018134). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-07",
+     "value": 4003.2,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4001.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4003.178572). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-08",
+     "value": 4013.0,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4010.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4013.039826). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-09",
+     "value": 4018.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4015.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4018.06871). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-10",
+     "value": 3980.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3978.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3980.061242). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-11",
+     "value": 3973.9,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3972.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3973.939361). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2023-12",
+     "value": 3967.7,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3962.0 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3967.707466). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-01",
+     "value": 3966.2,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3963.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3966.197741). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-02",
+     "value": 3969.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3964.4 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3969.129429). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-03",
+     "value": 3972.7,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3968.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3972.719863). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-04",
+     "value": 4037.0,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4032.5 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4037.017542). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-05",
+     "value": 4057.9,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4054.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4057.937664). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-06",
+     "value": 4041.5,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4043.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4041.528858). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-07",
+     "value": 4037.2,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4036.3 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4037.169447). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-08",
+     "value": 4049.8,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4050.0 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4049.800636). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-09",
+     "value": 4017.8,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4018.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4017.819726). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-10",
+     "value": 3983.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3983.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3983.139021). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-11",
+     "value": 3980.2,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3980.7 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3980.235568). Rounded to 0.1 mb."
+    },
+    {
+     "period": "2024-12",
+     "value": 3977.1,
+     "status": "reported",
+     "source_id": "eia-intl-activity5-oecd",
+     "source_url": "https://api.eia.gov/v2/international/data",
+     "published": null,
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3976.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3977.051107). Rounded to 0.1 mb."
     },
     {
      "period": "2025-01",
@@ -524,83 +524,83 @@
     },
     {
      "period": "2025-02",
-     "value": 3958.8,
+     "value": 3959.2,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3958.8 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3959.207276). Rounded to 0.1 mb."
     },
     {
      "period": "2025-03",
-     "value": 3971.1,
+     "value": 3973.3,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3971.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3973.298703). Rounded to 0.1 mb."
     },
     {
      "period": "2025-04",
-     "value": 3973.9,
+     "value": 3974.9,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 3973.9 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 3974.936773). Rounded to 0.1 mb."
     },
     {
      "period": "2025-05",
-     "value": 4017.5,
+     "value": 4015.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4017.5 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4015.759762). Rounded to 0.1 mb."
     },
     {
      "period": "2025-06",
-     "value": 4005.2,
+     "value": 4007.1,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4005.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4007.075158). Rounded to 0.1 mb."
     },
     {
      "period": "2025-07",
-     "value": 4036.2,
+     "value": 4036.6,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4036.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4036.641432). Rounded to 0.1 mb."
     },
     {
      "period": "2025-08",
-     "value": 4078.1,
+     "value": 4079.8,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4078.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4079.835764). Rounded to 0.1 mb."
     },
     {
      "period": "2025-09",
-     "value": 4083.0,
+     "value": 4083.1,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4083.0 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4083.09732). Rounded to 0.1 mb."
     },
     {
      "period": "2025-10",
@@ -614,23 +614,23 @@
     },
     {
      "period": "2025-11",
-     "value": 4061.2,
+     "value": 4062.2,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4061.2 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4062.211766). Rounded to 0.1 mb."
     },
     {
      "period": "2025-12",
-     "value": 4065.1,
+     "value": 4068.4,
      "status": "reported",
      "source_id": "eia-intl-activity5-oecd",
      "source_url": "https://api.eia.gov/v2/international/data",
      "published": null,
-     "retrieved": "2026-09-17",
-     "note": null
+     "retrieved": "2026-12-18",
+     "note": "EIA revised this value from 4065.1 mb (retrieved 2026-09-17); updated to the value returned in the Dec 18, 2026 API pull (raw 4068.435147). Rounded to 0.1 mb."
     },
     {
      "period": "2026-01",
@@ -1842,10 +1842,10 @@
   },
   "mb_historical_low_eia_monthly": {
    "series": "oecd_onland_mb",
-   "value": 3786.4,
+   "value": 3785.9,
    "period": "2026-06",
-   "label": "Lowest month in the EIA monthly series (Jan 2021\u2013Jul 2026)",
-   "note": "June 2026 remains the lowest month in the series after the July update; July is the second-lowest."
+   "label": "Lowest month in the EIA monthly series (Jan 2021\u2013Aug 2026)",
+   "note": "June 2026 remains the lowest month in the series (3,785.9 mb after the Dec 9, 2026 re-revision); July and August 2026 are the next-lowest."
   },
   "mb_historical_low_iea_quarterly": {
    "series": "oecd_onland_mb_quarterly_iea",
@@ -1857,55 +1857,55 @@
   "seasonal_band_2021_2025": {
    "series": "oecd_onland_mb",
    "unit": "million barrels",
-   "note": "Min/max per calendar month, Jan 2021\u2013Dec 2025, EIA series. Reference shading (the same calendar month's historical range), applied to 2026 months as well; not a claim of seasonal cause.",
+   "note": "Min/max per calendar month, Jan 2021\u2013Dec 2025, EIA series. Reference shading (the same calendar month's historical range), applied to 2026 months as well; not a claim of seasonal cause. Recomputed 2026-12-18 from the EIA API pull of that day (EIA revised the 2021\u20132025 values since the 2026-09-17 pull; see point notes).",
    "by_month": {
     "01": [
-     3963.2,
-     4568.3
+     3966.2,
+     4572.3
     ],
     "02": [
-     3958.8,
-     4500.2
+     3959.2,
+     4504.4
     ],
     "03": [
-     3955.1,
-     4449.4
+     3959.3,
+     4453.6
     ],
     "04": [
-     3973.9,
-     4438.4
+     3974.9,
+     4443.0
     ],
     "05": [
-     4003.8,
-     4451.2
+     4004.8,
+     4456.5
     ],
     "06": [
-     3974.8,
-     4384.5
+     3975.0,
+     4385.5
     ],
     "07": [
-     4001.8,
-     4352.3
+     4003.2,
+     4352.9
     ],
     "08": [
-     3989.5,
-     4316.8
+     3991.9,
+     4317.5
     ],
     "09": [
-     3974.1,
+     3973.7,
      4260.4
     ],
     "10": [
-     3976.4,
-     4240.7
+     3976.8,
+     4240.8
     ],
     "11": [
-     3972.3,
-     4211.6
+     3973.9,
+     4211.7
     ],
     "12": [
-     3962.0,
-     4113.4
+     3967.7,
+     4112.0
     ]
    }
   }

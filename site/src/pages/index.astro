@@ -244,11 +244,15 @@ const wsAriaTrend = wsMbLastIsMin
   : `then dropping to ${wsMbMinPt.value.toLocaleString()} by ${wsMbMinMonthStr} and edging up to ${wsMbLastStr} by ${wsMbLastMonthStr} — ${wsMbMinMonthStr} is the lowest month in the series`;
 // aria-labels are built in the frontmatter: expressions don't expand inside quoted attributes.
 // Every figure in the aria text is derived from the data file, not re-typed.
-const wsDec22 = wsMb.find((p) => p.period === "2022-12")?.value ?? 0;
+// 2021–22 waypoint: the period's actual low, derived not re-typed — a hand-picked
+// "December 2022" waypoint went stale when EIA's Dec 2026 revision put Sep 2022
+// (3,973.7) below it (external review, Dec 18). Derived so it stays true on revision.
+const wsMin2122 = wsMb.filter((p) => p.period <= "2022-12").reduce((a, b) => (b.value < a.value ? b : a));
+const wsMin2122MonthStr = new Date(wsMin2122.period + "-15T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
 const ws2325 = wsMb.filter((p) => p.period >= "2023-01" && p.period <= "2025-12");
 const ws2325Lo = Math.min(...ws2325.map((p) => p.value));
 const ws2325Hi = Math.max(...ws2325.map((p) => p.value));
-const wsPanelAAria = `OECD on-land oil stocks, commercial plus government-controlled, million barrels. The EIA's monthly levels from ${wsMbFirst.value.toLocaleString()} in January 2021, falling to ${wsDec22.toLocaleString()} by December 2022, then holding between ${ws2325Lo.toLocaleString()} and ${ws2325Hi.toLocaleString()} across 2023 to 2025, ${wsAriaTrend}. The shaded band is the same calendar month's range over 2021 to 2025, extended across 2026; ${wsBelowBandStr} 2026 fall below it. A dashed line marks the start of the war, February 28, 2026.`;
+const wsPanelAAria = `OECD on-land oil stocks, commercial plus government-controlled, million barrels. The EIA's monthly levels from ${wsMbFirst.value.toLocaleString()} in January 2021, falling to a low of ${wsMin2122.value.toLocaleString()} in ${wsMin2122MonthStr}, then holding between ${ws2325Lo.toLocaleString()} and ${ws2325Hi.toLocaleString()} across 2023 to 2025, ${wsAriaTrend}. The shaded band is the same calendar month's range over 2021 to 2025, extended across 2026; ${wsBelowBandStr} 2026 fall below it. A dashed line marks the start of the war, February 28, 2026.`;
 // Forecast paths come from the forecast records — the stored targets are the source of truth,
 // so the copy, the chart, and the record can never drift apart.
 const wsEiaRec = (worldStocksData as any).forecast_records.find((r: any) => r.record_id === "steo-2026-12-global-observed");
@@ -570,7 +574,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
 
         <!-- Chokepoint map: the geography of the crisis -->
         <figure class="mx-auto w-full max-w-[480px]">
-          <svg viewBox="0 0 320 265" role="img" aria-label="Map of the crisis area: the Red Sea between Africa and the Arabian Peninsula, narrowing to the strait of Bab el-Mandeb; and the Persian Gulf between Saudi Arabia and Iran, exiting through the Strait of Hormuz. Both chokepoints are marked with red dots. Hormuz is labeled with Kpler’s seven-day average of oil cleared through Dec 2, about 9M barrels a day, 48% below pre-war; Red Sea with Kpler’s 7-day average through Nov 11, 4.4M barrels a day, 58% above pre-war.">
+          <svg viewBox="0 0 320 265" role="img" aria-label="Map of the crisis area: the Red Sea between Africa and the Arabian Peninsula, narrowing to the strait of Bab el-Mandeb; and the Persian Gulf between Saudi Arabia and Iran, exiting through the Strait of Hormuz. Both chokepoints are marked with red dots. Hormuz is labeled with Kpler’s seven-day average of oil cleared through Dec 16, about 9.9M barrels a day, 42% below pre-war; Red Sea with Kpler’s 7-day average through Nov 11, 4.4M barrels a day, 58% above pre-war.">
             <!-- country coastlines: Natural Earth 110m (public domain) -->
             <path d="M-64.541,276.628L-72.632,271.948L-76.295,268.862L-76.982,265.518L-75.265,261.043L-75.303,256.654L-81.409,249.922L-82.592,245.299L-82.478,242.683L-86.37,239.497L-86.485,233.206L-88.698,229.016L-92.438,229.641L-91.37,225.649L-88.622,221.116L-89.843,216.594L-86.332,213.248L-88.546,210.693L-85.76,203.925L-80.913,195.832L-71.754,196.596L-72.288,152.446L-72.174,147.717L-59.962,147.678L-59.962,124.998L-17.333,124.998L23.769,124.998L65.824,124.998L69.259,136.184L66.931,138.239L68.458,149.873L72.35,163.288L76.396,166.031L82.196,170.167L76.815,176.514L69.03,178.338L65.672,181.736L64.641,189.095L60.062,205.261L61.207,209.638L59.489,219.031L55.215,229.752L48.804,235.133L44.262,243.397L43.194,247.803L38.156,250.835L35.027,262.099L35.179,271.749L35.065,263.39L33.577,263.172L33.767,257.82L32.508,254.12L27.051,249.868L25.753,242.079L27.051,234.087L22.128,233.334L21.402,235.757L15.029,236.307L17.586,239.478L18.464,245.976L12.663,251.894L7.397,259.66L1.901,260.77L-6.991,254.484L-10.998,256.709L-12.105,259.842L-17.562,261.88L-17.906,264.1L-28.477,264.1L-29.927,261.88L-37.56,261.516L-41.376,263.354L-44.315,262.426L-49.772,256.162L-51.604,253.189L-59.236,254.667L-62.137,259.66L-64.885,269.261L-68.51,271.277L-71.754,272.456Z" fill="#ece9dd" stroke="#d0ccbe" stroke-width="0.5" />
             <path d="M189.855,31.431L184.016,24.975L183.901,18.422L180.505,18.422L182.26,9.43L176.803,-0.079L163.828,-6.991L156.462,-19.082L158.943,-29.102L164.247,-33.566L163.446,-41.159L156.5,-45.076L149.631,-60.828L143.83,-71.535L145.929,-75.709L142.609,-91.331L149.86,-95.242L151.539,-90.055L156.92,-83.742L164.171,-81.946L168.025,-82.338L180.505,-92.424L184.474,-93.448L187.603,-89.405L183.978,-82.66L190.58,-75.572L193.213,-76.235L196.572,-66.314L206.608,-63.533L213.974,-56.872L229.048,-54.587L245.611,-58.084L246.642,-61.211L255.954,-63.782L263.472,-71.444L270.57,-71.058L275.226,-73.563L282.744,-72.31L294.498,-65.522L302.932,-64.053L315.068,-52.307L322.968,-51.838L323.884,-40.784L319.572,-24.657L316.671,-15.346L321.289,-13.472L316.747,-6.541L320.22,3.509L321.06,11.432L329.074,13.535L329.952,21.495L320.335,32.631L325.563,39.026L329.837,46.35L339.989,51.658L340.256,62.207L345.332,64.145L346.209,69.622L330.944,75.737L326.937,89.412L306.978,85.862L295.414,83.158L283.469,81.645L278.966,67.128L273.89,65.013L265.723,67.148L255.038,72.893L242.1,68.959L231.376,59.8L221.187,56.395L214.088,44.958L206.265,28.716L200.579,30.706L193.824,26.639Z" fill="#ece9dd" stroke="#d0ccbe" stroke-width="0.5" />
@@ -608,9 +612,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <circle cx="276" cy="70" r="3.5" fill="#b3261e" />
             <circle cx="139" cy="231" r="7.5" fill="none" stroke="#b3261e" stroke-width="1" opacity="0.5" />
             <circle cx="139" cy="231" r="3.5" fill="#b3261e" />
-            <!-- chokepoint labels: Hormuz = Kpler total clearance (to Dec 2); Red Sea = Kpler 7-day average (to Nov 11) -->
+            <!-- chokepoint labels: Hormuz = Kpler total clearance (to Dec 16, AFP/Kpler); Red Sea = Kpler 7-day average (to Nov 11) -->
             <text x="318" y="84" text-anchor="end" font-size="9.5" font-weight="600" font-family="IBM Plex Mono, monospace" fill="#b3261e">Hormuz</text>
-            <text x="318" y="95" text-anchor="end" font-size="8" font-family="IBM Plex Mono, monospace" fill="#b3261e">9M b/d · 48% below pre-war</text>
+            <text x="318" y="95" text-anchor="end" font-size="8" font-family="IBM Plex Mono, monospace" fill="#b3261e">9.9M b/d · 42% below pre-war</text>
             <!-- leader endpoints sit on the outline circles' rims (r 7.5 from the pins), not inside them -->
             <line x1="300" y1="80" x2="282.9" y2="72.9" stroke="#b3261e" stroke-width="0.75" opacity="0.6" />
             <text x="163" y="252" font-size="9.5" font-weight="600" font-family="IBM Plex Mono, monospace" fill="#b3261e">Red Sea</text>
@@ -618,7 +622,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <line x1="161" y1="248" x2="144.6" y2="236" stroke="#b3261e" stroke-width="0.75" opacity="0.6" />
           </svg>
           <figcaption class="mt-2 font-mono text-[10.5px] leading-relaxed text-faint tabular">
-            <span class="block">Hormuz shows Kpler’s seven-day average through Dec 2: about 9M barrels a day, 48% below pre-war (The National, Dec 4). It counts oil crossing the strait plus ship-to-ship transfers in the Gulf of Oman, and leaves out Iranian oil (SANA). The Red Sea figure is Kpler’s seven-day average through Nov 11 and includes rerouted Saudi exports, not just Bab el-Mandeb traffic. Pre-war baselines are 17.1M barrels a day for Hormuz and 2.8M for the Red Sea. These differ from the EIA measures below.</span>
+            <span class="block">Hormuz shows Kpler’s seven-day average through Dec 16: about 9.9M barrels a day, 42% below pre-war (AFP, Dec 19). Kpler’s Hormuz measure counts oil crossing the strait plus ship-to-ship transfers in the Gulf of Oman, and leaves out Iranian oil (SANA). The Red Sea figure is Kpler’s seven-day average through Nov 11 and includes rerouted Saudi exports, not just Bab el-Mandeb traffic. Pre-war baselines are 17.1M barrels a day for Hormuz and 2.8M for the Red Sea. These differ from the EIA measures below.</span>
           </figcaption>
         </figure>
       </header>
@@ -725,12 +729,11 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $89.66 on Dec 17, up $3.48, a second straight gain, and January WTI at $81.51, up $3.17. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.02 on Dec 18, up $0.36, and January WTI at $81.25, down $0.26. The Brent series switched from the January to the February contract after Nov 30. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 17, February Brent settled at $89.66, up $3.48, and January WTI at $81.51,
-            up $3.17 — a second straight gain, up about 7.8% over two sessions, as maritime
-            security sources told Reuters Iran hit at least eight tankers in 24 hours, the
+            On Dec 18, February Brent settled at $90.02, up $0.36, and January WTI at $81.25,
+            down $0.26. Brent gained about 6% for the week after maritime security sources told Reuters Iran hit at least eight tankers in 24 hours, the
             most in a single day of the war. The Saudi-linked tanker Lilac, struck off
             Djibouti on Dec 16, remains afloat but burning (AP, UKMTO).
           </p>
@@ -757,7 +760,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             This chart subtracts the price of WTI crude oil from the retail price of fuel, both in
             dollars per barrel. The gap includes refining, transportation, and retailing costs.
             It helps explain why prices at the pump can keep rising even when crude gets cheaper. The diesel gap peaked at $181.8 a barrel on Sep 23 and had
-            eased to ${dieCrackLast.value.toFixed(1)} by {shortDate(dieCrackLast.date)} — still nearly twice January's $89.
+            eased to ${dieCrackLast.value.toFixed(1)} by {shortDate(dieCrackLast.date)} — still about {(dieCrackLast.value / 89).toFixed(1)} times January's $89.
             The gasoline gap was ${gasCrackLast.value.toFixed(1)} on {shortDate(gasCrackLast.date)}, up from about $59 in January.
             The gaps can narrow when crude prices rise faster than pump prices, as they did on Sep 10.
           </p>
@@ -1386,14 +1389,15 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <div>
             <h3 class="text-lg font-bold tracking-tight">Estimates of US recession risk</h3>
             <p class="mt-2 max-w-prose text-[13px] leading-relaxed text-faint">
-              These estimates, published between June and October 2026, put the chance of a US
-              recession at 13% to 50%, with different forecast windows. Goldman Sachs has kept its estimate at 15%
-              since Jun 26, down from 30% in late March. It repeated that estimate on Sep 14. <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a> priced its recession contract at about 33% on Dec 9. It runs through the end of 2027
+              These estimates, published between June and December 2026, put the chance of a US
+              recession at 16% to 50%, with different forecast windows. Goldman Sachs raised its estimate to 20%
+              on Dec 14, from the 15% it had held since Jun 26, and cut its 2027 growth
+              forecast to 2.0%. <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a> priced its recession contract at about 32% on Dec 19. It runs through the end of 2027
               and resolves on either two consecutive quarters of falling real GDP or a recession
               announcement by the National Bureau of Economic Research. Its window and rules differ from the forecasts above.
             </p>
             <div class="mt-5 h-72">
-              <canvas id="recessionChart" role="img" aria-label="Dot plot of US recession odds with different forecast windows: Moody's 50 percent, JPMorgan 35, Polymarket 33 percent for the longer window through end-2027, TD Securities 25, Wall Street Journal poll of 71 economists 24, Goldman Sachs 15, and the New York Fed yield-curve model 13."></canvas>
+              <canvas id="recessionChart" role="img" aria-label="Dot plot of US recession odds with different forecast windows: Moody's 50 percent, JPMorgan 35, Polymarket 32 percent for the longer window through end-2027, Blue Chip survey 26, TD Securities 25, Wall Street Journal poll of 71 economists 24, Goldman Sachs 20, and the New York Fed yield-curve model 16."></canvas>
             </div>
           </div>
           <div>
@@ -1472,9 +1476,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </div>
             <div>
               <h3 class="text-lg font-bold tracking-tight">US producer prices are rising faster than consumer prices</h3>
-              <p class="mt-2 font-mono text-[11px] text-faint">CPI (retail, amber) + PPI final demand (wholesale, blue) · % year-over-year · monthly (BLS) · CPI Jan – Nov (no October); PPI Jan – Oct.</p>
+              <p class="mt-2 font-mono text-[11px] text-faint">CPI (retail, amber) + PPI final demand (wholesale, blue) · % year-over-year · monthly (BLS) · CPI Jan – Nov (no October); PPI Jan – Nov.</p>
               <div class="mt-4 h-72">
-                <canvas id="cpiChart" role="img" aria-label="US price inflation, 2026, percent year-over-year: consumer prices (CPI) 2.39 in January and 2.41 in February before the war, jumping to 3.3 in March and 3.8 in April, peaking at 4.2 in May, easing to 3.4 in July and August, then rising to 3.7 in September, and 3.7 again in November; BLS could not publish October's because October 2025 data were unavailable during last year's shutdown. Wholesale prices (PPI) rose from 3.1 in January to a September reading of 6.3, then 6.5 in October — the largest annual gain since November 2022 (May 5.9, August 5.5). Reference line at the Fed's 2 percent target."></canvas>
+                <canvas id="cpiChart" role="img" aria-label="US price inflation, 2026, percent year-over-year: consumer prices (CPI) 2.39 in January and 2.41 in February before the war, jumping to 3.3 in March and 3.8 in April, peaking at 4.2 in May, easing to 3.4 in July and August, then rising to 3.7 in September, and 3.7 again in November; BLS could not publish October's because October 2025 data were unavailable during last year's shutdown. Wholesale prices (PPI) rose from 3.1 in January to a September reading of 6.3, then 6.5 in October — the largest annual gain since November 2022 — and eased to 5.7 in November (May 5.9, August 5.5). Reference line at the Fed's 2 percent target."></canvas>
               </div>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 Consumer inflation rose from about 2.4% to 4.2% in three months as fuel became more
@@ -1493,12 +1497,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 the month and run 2.9% for the year (BLS, Dec 10).
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-                Producer prices rose 6.5% in October compared with a year earlier, the
-                largest annual increase since November 2022. The monthly rise slowed to 0.3%,
-                after 1.4% in September (revised). Food rose 1.3% for the month, while energy
-                slipped 0.1%. Prices excluding food, energy and trade services rose 4.9% over
-                the year (BLS, Nov 13; CNN, CNBC). Businesses can face these higher costs before
-                consumers see them in prices.
+                Producer prices rose 5.7% in November compared with a year earlier and fell
+                0.1% for the month, seasonally adjusted (BLS). In October, the annual rise was
+                6.5%, the largest since November 2022 (BLS, Nov 13; CNN, CNBC). Businesses can
+                face these higher costs before consumers see them in prices.
               </p>
             </div>
           </div>
@@ -2275,7 +2277,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               { dataset: 0, index: 3, text: "~70% (Aug 29)", align: "right", dx: -10, dy: 30, ...note },
               { dataset: 0, index: 4, text: "~49% (Oct 4)", align: "right", dx: -8, dy: 6, ...note },
               { dataset: 0, index: 5, text: "~45% (Nov 15)", align: "right", dx: -8, dy: 18, ...note },
-              { dataset: 1, index: 1, text: "Nov 15: 45–80%", align: "right", dx: -10, dy: -68, color: "#b3261e" },
+              { dataset: 1, index: 1, text: "Dec 8: 45–80%", align: "right", dx: -10, dy: -68, color: "#b3261e" },
             ]),
           ],
         });
@@ -2773,10 +2775,19 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // Inflation chart: monthly points fall at month-END, so month ticks must sit at
       // month-end too — gasXScale ticks at month-start, which reads one month ahead for
       // end-of-month points (the Aug point would land just left of the "Sep" tick).
-      const inflMonthEnds = [30, 58, 89, 119, 149, 179, 210, 241, 272];
-      const inflMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
+      // Month-END day-offsets (gd), Jan–Nov: matches the data's month-end dates exactly
+      // (May 31 = gd 150, not 149 — the old list was off by one from May on) and now runs
+      // through Nov so the last two months get axis labels (Dec 20 review: Oct/Nov had none).
+      const inflMonthEnds = [30, 58, 89, 119, 150, 180, 211, 242, 272, 303, 333];
+      const inflMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+      // x-range from THIS chart's own data (CPI/PPI month-ends) + 3 headroom, as gasXScale —
+      // NOT moneyXScale's max, which is treasury10y's last date (mid-Dec) + 3. That stranded
+      // ~3 weeks of empty axis past the November points and re-scaled the chart daily as
+      // treasury10y moved (Dec 20 review). treasury10yChart keeps moneyXScale's own max.
+      const cpiXMax = Math.max(...cpiYtd.map((p) => gd(p.date)), ...ppiYtd.map((p) => gd(p.date))) + 3;
       const cpiXScale = {
         ...moneyXScale,
+        max: cpiXMax,
         min: 28,
         afterBuildTicks: (scale: { ticks: { value: number }[] }) => {
           scale.ticks = inflMonthEnds.map((v) => ({ value: v }));
@@ -3077,7 +3088,15 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // gasoline 63.6); Dec 17 AAA → Dec 16 WTI settle 78.34 (no same-day settlement at the Dec 17
       // morning pass — the Dec 17 settlement lands 14:30 ET; diesel 137.8 / gasoline 63.0); Dec 17
       // AAA → Dec 17 WTI settle 81.51 (same-day — re-paired from the Dec 16 basis once the Dec 17
-      // settlement landed, Dec 18 morning pass; diesel 134.7 / gasoline 59.9).
+      // settlement landed, Dec 18 morning pass; diesel 134.7 / gasoline 59.9);
+      // Dec 18 AAA → Dec 17 WTI settle 81.51 (no same-day settlement at the Dec 18
+      // morning pass — the Dec 18 settlement lands 14:30 ET; diesel 133.1 / gasoline 59.6);
+      // Dec 18 AAA → Dec 18 WTI settle 81.25 (same-day — re-paired from the Dec 17 basis
+      // once the Dec 18 settlement landed, Dec 18 afternoon pass; diesel 133.3 / gasoline 59.9);
+      // Dec 19 AAA → Dec 18 WTI settle 81.25 (no same-day settlement — Dec 19 is a Saturday,
+      // futures closed; diesel 132.0 / gasoline 59.4, Dec 19 morning pass).
+      // Dec 20 AAA → Dec 18 WTI settle 81.25 (no same-day settlement — Dec 20 is a Sunday,
+      // futures closed; diesel 131.1 / gasoline 59.1, Dec 20 morning pass).
       // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
       // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
       // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired
@@ -3330,7 +3349,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             },
             {
               label: "Fed target",
-              data: mref(fedCpiTarget),
+              data: mref(fedCpiTarget, cpiXMax),
               borderColor: "rgba(138,134,122,0.7)",
               borderDash: [4, 4],
               pointRadius: 0,
@@ -3342,7 +3361,12 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
+          // "nearest", not "index": CPI is missing October (BLS could not publish it) so the
+          // two series have different lengths — at one index they sit at different x (CPI[9]=Nov
+          // vs PPI[9]=Oct). "index" mode returns one index across both datasets, so hovering the
+          // tail paired Nov-CPI with Oct-PPI (or dropped one line) — the last dots read wrong.
+          // "nearest" shows the hovered point's true value per line (Dec 20 review).
+          interaction: { mode: "nearest", intersect: false },
           layout: { padding: { top: 20 } },
           scales: {
             y: {
@@ -3390,7 +3414,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             { dataset: 0, index: 4, text: "May · 4.2% — CPI peak", dy: 18, color: "#1c1b17", halo: "#f2f1ec" },
             { dataset: 0, index: cpiYtd.length - 1, text: "Nov · 3.7% — flat", ...endpoint, dy: 18, color: "#1c1b17", halo: "#f2f1ec" },
             { dataset: 1, index: 4, text: "May · 5.9% — prior high", dy: -14, color: "#1c1b17", halo: "#f2f1ec" },
-            { dataset: 1, index: ppiYtd.length - 1, text: "Sep · 6.3% — latest", ...endpoint, color: "#1c1b17", halo: "#f2f1ec" },
+            { dataset: 1, index: ppiYtd.length - 1, text: `${new Date(ppiYtd[ppiYtd.length - 1].date + "T12:00:00").toLocaleDateString("en-US", { month: "short" })} · ${ppiYtd[ppiYtd.length - 1].value.toFixed(1)}% — latest`, ...endpoint, color: "#1c1b17", halo: "#f2f1ec" },
           ]),
         ],
       });

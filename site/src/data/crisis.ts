@@ -6,11 +6,11 @@
 // real observation with a source; `approx: true` marks a source's rounded estimate
 // (e.g. "Brent near $80 on Jun 22") and renders as a hollow marker.
 
-export const DATA_AS_OF = "2026-12-17";
+export const DATA_AS_OF = "2026-12-18";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-18";
+export const PASS_DATE = "2026-12-20";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -111,6 +111,7 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-12-15", value: 83.17, tip: "settlement · February contract −$1.61 (−1.9%) (Reuters; Yahoo BZ=F match)", note: "February settlement at $83.17 (−$1.61, −1.9%, from Dec 14; the Yahoo BZ=F bar matches) — the lowest settlement since early August, as demand and surplus worries outweighed the shipping threats: a drone struck the tanker Pure Point while it was loading fuel near Iraq's Basra oil port (Reuters; the Iraqi Oil Ministry confirmed it, minor damage, no crew injuries), the Houthis claimed six strikes on Saudi targets including an oil refinery and a power station in Riyadh (claims, unverified). OPEC's December report had shown Saudi output down nearly 12% in November (Reuters: “Oil prices fall to four-month low as demand worries outweigh shipping threats”). Brent's lowest settlement since Aug 6 ($82.49, per the BZ=F bar history). Brent is about 9% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-16", value: 86.18, tip: "settlement · February contract +$3.01 (+3.6%) (Reuters; Yahoo BZ=F match)", note: "February settlement at $86.18 (+$3.01, +3.6%, from Dec 15; the Yahoo BZ=F bar matches; Reuters: “Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks”) — a rebound from the four-month lows, as a surprise 2.1M-barrel draw in US commercial crude (EIA, week ended Dec 11) and a widening of tanker attacks outweighed demand and surplus worries: a Saudi-linked tanker, the Lilac, was struck by a projectile and set on fire in the Gulf of Aden off Djibouti, with four crew missing (Djibouti said seven) (AP, Lloyd's List, UKMTO #250) — UKMTO initially reported the tanker sank and then revised: the vessel remains afloat but burning; drones damaged the tanker Ocean Loyalty and injured a crew member (Marisks), and projectile debris fell on ships at the Fujairah anchorage, UAE (UKMTO #249); drones hit two tankers near Iraq's Basra port, setting one ablaze and prompting crew evacuations, and a third was targeted farther offshore (Reuters; UKMTO #251/#253 time-late). Post-settlement: two more tankers were struck in the strait Dec 17 (UKMTO #252/#254) and Brent reached $88.03 early Thursday (3News). Brent is about 13% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-17", value: 89.66, tip: "settlement · February contract +$3.48 (+4.0%) (Reuters; Yahoo BZ=F match)", note: "February settlement at $89.66 (+$3.48, +4.04%, from Dec 16; the Yahoo BZ=F bar matches; Reuters: “Oil prices settle up 4% as Middle East tanker attacks fan supply concerns”) — a second straight gain, up about 7.8% over two sessions from Dec 15's $83.17, as maritime security sources told Reuters that Iran hit at least eight oil tankers in the 24 hours to Dec 17 — the most in a single day since the war began, six of them carrying crude (Reuters, via ynetnews and NewsNation) — and the IRGC navy claimed, without evidence or ship names, that two more tankers exploded after striking mines during ship-to-ship transfers east of the strait (Reuters, Mehr). CENTCOM said it has diverted more than 300 ships and disabled at least 15 in the two phases of the blockade (The Maritime Executive, Dec 17). The Lilac, struck off Djibouti on Dec 16, remains afloat but burning per UKMTO's revised advisory, with four crew missing (AP). Brent is about 18% above its pre-war $76 (Feb 27)." },
+  { date: "2026-12-18", value: 90.02, tip: "settlement · February contract +$0.36 (+0.4%) (CNBC, WSJ; Reuters $90.01)", note: "February settlement at $90.02 (+$0.36, +0.4%, from Dec 17; CNBC, WSJ; Reuters printed $90.01). Yahoo’s BZ=F rolled to the March contract on Dec 18, so its bar (close $88.16) no longer tracks this series; Yahoo’s February contract bar (BZG27) traded $88.47–$90.66, which brackets the settlement. Brent gained over 6% for the week, from $84.77 on Dec 11 (Reuters), after maritime security sources told Reuters Iran hit at least eight tankers in the 24 hours to Dec 17. The Lilac remains afloat but burning (AP, UKMTO). Brent is about 18% above its pre-war $76 (Feb 27)." },
 ];
 export const brentMonthlyAvgs = [
   { month: "Mar", value: 103.0, src: "EIA" },
@@ -248,6 +249,7 @@ export const wtiWeekly: SeriesPoint[] = [
   { date: "2026-12-15", value: 76.08, note: "January settlement at $76.08 (−$1.44, −1.9%, from Dec 14; the Yahoo CL=F bar matches) — the lowest since early August, on the same demand-and-surplus worries that weighed on Brent (Reuters: “Oil prices fall to four-month low as demand worries outweigh shipping threats”). WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
   { date: "2026-12-16", value: 78.34, note: "January settlement at $78.34 (+$2.26, +3.0%, from Dec 15; the Yahoo CL=F bar matches; Reuters: WTI settled about 3% higher) — rebounding from four-month lows on the same surprise US crude draw and spreading tanker attacks that lifted Brent (the Lilac ablaze off Djibouti; strikes near Fujairah and Basra). WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
   { date: "2026-12-17", value: 81.51, note: "January settlement at $81.51 (+$3.17, +4.05%, from Dec 16; the Yahoo CL=F bar matches; Reuters: “US West Texas Intermediate futures settled up $3.17, or 4.05%”) — a second straight gain, as the record tanker-attack day lifted both benchmarks: maritime security sources told Reuters Iran hit at least eight oil tankers in the 24 hours to Dec 17, the most in a single day since the war began. WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
+  { date: "2026-12-18", value: 81.25, note: "January settlement at $81.25 (−$0.26, −0.3%, from Dec 17; CNBC, EnergyNow). Yahoo’s CL=F rolled to the February contract on Dec 18, so its bar (close $81.01) no longer tracks this series; Yahoo’s January contract bar (CLF27) traded $80.36–$82.15, which brackets the settlement. WTI gained about 5% for the week, from $77.20 on Dec 11. WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
 ];
 
 // ---------- US retail gasoline, $/gal — EIA weekly (verified); AAA daily Sep 10–14
@@ -387,6 +389,9 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-15", value: 3.3967, note: "AAA, Dec 15 — down 2.0¢ from Dec 14's 3.4171" },
   { date: "2026-12-16", value: 3.3793, note: "AAA, Dec 16 — down 1.7¢ from Dec 15's 3.3967" },
   { date: "2026-12-17", value: 3.3662, note: "AAA, Dec 17 — down 1.3¢ from Dec 16's 3.3793" },
+  { date: "2026-12-18", value: 3.3597, note: "AAA, Dec 18 — down 0.7¢ from Dec 17's 3.3662" },
+  { date: "2026-12-19", value: 3.3491, note: "AAA, Dec 19 — down 1.1¢ from Dec 18's 3.3597" },
+  { date: "2026-12-20", value: 3.3424, note: "AAA, Dec 20 — down 0.7¢ from Dec 19's 3.3491" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -501,6 +506,9 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-15", value: 5.2166, note: "AAA, Dec 15 — down 2.4¢ from Dec 14's 5.2403, the ninth straight daily drop" },
   { date: "2026-12-16", value: 5.1868, note: "AAA, Dec 16 — down 3.0¢ from Dec 15's 5.2166, the tenth straight daily drop; $1.34 below the Sep 22 record" },
   { date: "2026-12-17", value: 5.1468, note: "AAA, Dec 17 — down 4.0¢ from Dec 16's 5.1868, the eleventh straight daily drop; $1.38 below the Sep 22 record" },
+  { date: "2026-12-18", value: 5.1087, note: "AAA, Dec 18 — down 3.8¢ from Dec 17's 5.1468, the twelfth straight daily drop; $1.42 below the Sep 22 record" },
+  { date: "2026-12-19", value: 5.0785, note: "AAA, Dec 19 — down 3.0¢ from Dec 18's 5.1087, the thirteenth straight daily drop; $1.45 below the Sep 22 record" },
+  { date: "2026-12-20", value: 5.0557, note: "AAA, Dec 20 — down 2.3¢ from Dec 19's 5.0785, the fourteenth straight daily drop; $1.47 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -567,7 +575,7 @@ export const dieselRiseStreak = (() => {
   return n;
 })();
 export const stats = [
-  { label: "Brent", value: "$89.66", sub: "Dec 17 settlement · February contract · +$3.48 (+4.0%) · up about 7.8% over two sessions as Iran hit at least eight tankers in 24 hours — the most in a single day of the war (Reuters)" },
+  { label: "Brent", value: "$90.02", sub: "Dec 18 settlement · February contract · +$0.36 (+0.4%) · up about 6% on the week after Iran hit at least eight tankers in 24 hours — the most in a single day of the war (Reuters)" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
   { label: "SPR", value: "263.1M", sub: "Dec 11 · down 4.0M on the week, a sixth straight draw · down 152.3M from pre-war 415.4M · lowest since May 1982 (EIA)" },
@@ -925,7 +933,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
     when: "Any day",
     items: [
       { item: "Attacks have spread across the Gulf and beyond. On Dec 16 a projectile set the Saudi-linked tanker Lilac on fire off Djibouti; four crew are missing, and Djibouti says seven (AP, UKMTO). UKMTO first said the tanker sank, then said it’s still afloat and burning. The same day, drones hit two tankers near Iraq’s Basra port, setting one ablaze (Reuters), and damaged the tanker Ocean Loyalty (Marisks). Iran hit at least eight tankers in the 24 hours to Dec 17, the most in a single day of the war, maritime security sources told Reuters. Iran’s Revolutionary Guards said four tankers were on fire near the strait and announced a “new phase” of control there; Reuters couldn’t verify the claim.", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
-      { item: "Traffic through the strait is thin. Windward counted 12 crossings in the 24 hours to Dec 17, five with tracking off (Engine Online). Kpler's count of crossings alone, now a month old, was 67% below pre-war in the week to Nov 11; a broader Kpler measure was 48% below in the week to Dec 2 (The National).", why: "Watch for Kpler's next strait count." },
+      { item: "Traffic through the strait is thin. Windward counted 12 crossings in the 24 hours to Dec 17, five with tracking off (Engine Online). Kpler's count of crossings alone, now a month old, was 67% below pre-war in the week to Nov 11; a broader Kpler measure was 42% below in the week to Dec 16 (AFP).", why: "Watch for Kpler's next strait count." },
       { item: "OPEC+ will keep its current output quotas into 2027, Russia's Alexander Novak said Dec 7, with new targets due by June. Iraq wants its quota raised to 5.9M b/d from 4.431M (Reuters).", why: "Watch whether the dispute deepens before the June deadline." },
       { item: "The Houthis keep attacking Saudi Arabia. They claimed five strikes on Dec 12, including on an East-West pipeline pumping station, and six on Dec 15, including on a Riyadh oil refinery and power station; Saudi Arabia has confirmed no damage from those (Defense Post, Middle East Monitor). On Dec 16 a Houthi projectile hit a power plant in the southern Jazan region, cutting power to some customers, and early Dec 17 the coalition destroyed two ballistic missiles fired toward eastern Saudi Arabia (Defense Post, AP). Their spokesman, Yahya Saree, said Dec 18 they had hit Jeddah’s Red Sea port, days after telling workers there to evacuate (Engine Online, Al-Monitor); Saudi Arabia hasn’t confirmed. The Houthis sent a ceasefire proposal through Oman on Nov 30.", why: "Watch whether the pipeline attacks disrupt flows, and whether Saudi Arabia takes up the proposal." },
       { item: "Gadi Eisenkot, prime minister since Dec 10, is scheduled to meet Trump at Mar-a-Lago on Dec 22 (Iran International); Trump said he expects to decide the way forward in the Iran war at the meeting (he answered “I would say yes” when asked, Antiwar, Dec 15). At their Dec 11 handover, Netanyahu pressed for an immediate strike on Iran; Eisenkot left unconvinced (Channel 12, via Times of Israel). Netanyahu has urged supporters to protest against the new government (Time).", why: "Watch whether Eisenkot's government moves toward a ceasefire or a strike." },
@@ -1001,7 +1009,7 @@ export const russiaCurrentSpread = { date: "2026-12-08", low: 45, high: 80 };
 // Gazprom Neftekhim Salavat (Oct 8), Omsk ~440 kb/d — second hit (Oct 8), Lukoil
 // Ukhta (Oct 9), Ryazan — repeat strike (Oct 15), Surgut-district condensate plant
 // (Oct 16). See the Oct 24 log.
-const russiaStrikeWindow = { start: "Oct 24", end: "Dec 17" };
+const russiaStrikeWindow = { start: "Oct 24", end: "Dec 18" };
 // Labels shortened Dec 4 at the user's request; sourcing for each entry is in the
 // daily logs and the git history (commit a723831 has the long labels).
 const russiaStruckRefineries = [
@@ -1018,7 +1026,7 @@ const russiaStruckRefineries = [
   { plant: "Omsk (Gazprom Neft)", date: "Nov 11" },
   { plant: "Volgograd (Lukoil), four killed", date: "Nov 13" },
   { plant: "Nizhnekamsk (TAIF-NK)", date: "Nov 14–15" },
-  { plant: "Ilsky", date: "Nov 15–16; Nov 17–18" },
+  { plant: "Ilsky", date: "Nov 15–16; Nov 17–18; Dec 18" },
   { plant: "Salavat (Gazprom Neftekhim)", date: "Nov 16–17" },
   { plant: "Novoshakhtinsk, operations suspended", date: "Nov 22–23; Nov 27–28" },
   { plant: "Perm (Lukoil), one killed", date: "Nov 22–23; Dec 14" },
@@ -1066,6 +1074,19 @@ const russiaStruckRefineries = [
 // pass had not counted the Perm-region claim pending a refinery confirmation.
 // Repeat strike on the plant already counted Nov 22–23 — the count holds at 22;
 // Dec 14 falls inside the Oct 24–Dec 17 window.
+// Dec 19 (counted — repeat strike, no new site): drones hit southern Russia
+// overnight Dec 18–19. Reuters (citing local authorities) reported three injured
+// and a fire at an enterprise; Krasnodar Krai authorities reported the fire and
+// high-voltage power-line damage in the Seversky district, and ASTRA identified
+// the burning facility as the Ilsky refinery — NASA FIRMS detected two fire
+// hotspots at the facility and its vicinity, OSINT footage (Exilenova+) shows at
+// least one storage tank burning, and railway damage delayed trains on the
+// Severskaya–Ilskaya section (glavnoe.in.ua, UNITED24media, Kyiv Post,
+// Censor.NET; ~9:30 p.m. local per monitoring channels). Ukraine's General Staff
+// had not confirmed the strike and Russian officials did not name the refinery
+// as of the pass; the three injured are across the southern-Russia attack wave,
+// not confirmed Ilsky-specific. Repeat strike on the plant already counted
+// Nov 15–18 — the count holds at 22; the window end extends to Dec 18.
 export const russiaSnapshot = [
   { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11); Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
@@ -1080,24 +1101,35 @@ export const russiaBanCascade = [
 ];
 
 // ---------- Second-order effects (recession / rates / food — report macro channel + §11B) ----------
-// 12-mo US recession odds, Jun–Oct 2026. Polymarket is "by end-2027" (longer window, ~15 months).
+// 12-mo US recession odds, Jun–Dec 2026. Polymarket is "by end-2027" (longer window, ~15 months).
 // Ordered by pct desc (chart plots in array order, first = top).
-// Goldman: 25% (Mar 12) → 30% (Mar 25) → 25% (May 11) → 15% (Jun 26, current). The Sep 14
-// "raised this week" quote (Hatzius, Bloomberg TV) restated the 15% with a caveat that the
-// odds could be higher given the oil shock — not a new revision. See logs/2026-09-14.md.
+// Goldman: 25% (Mar 12) → 30% (Mar 25) → 25% (May 11) → 15% (Jun 26) → 20% (Dec 14 note, Hatzius —
+// Fed tightening + AI-monetization doubts; 2027 GDP cut to 2.0% from 2.3%; scenario split
+// baseline 45% / recession 20% / aggressive hikes 35%). The Sep 14 "raised this week" quote
+// restated the 15% — superseded by the Dec 14 raise. See logs/2026-09-14.md + logs/2026-12-19.md.
 // NY Fed yield-curve model (newyorkfed.org prob_rec.pdf): printed 25 in early Sep; 12.76%
-// for the Sep 2027 horizon using data through Sep 2026, checked Oct 16 → dot at 13.
+// for the Sep 2027 horizon, checked Oct 16 → dot at 13; Dec 2026 update: 15.7% for the
+// 12-month horizon — NY Fed allmonth.xls, Rec_prob for Nov 2027 (data through Nov 2026)
+// = 0.1569 → 16 (external review confirmed against the primary file; whatisarecession.com
+// + fa-mag converge; the prob_rec.pdf route is blocked from this machine — logged in
+// 2026-12-19.md).
+// Blue Chip (the compilation of Wall Street forecasts, cited by JPMorgan): 26% as of
+// mid-Dec 2026 (CNBC, Dec 17). JPMorgan's own estimate (35, a Jun–Oct snapshot) was not
+// re-published with a number this week — its equity-strategy team "raised its recession
+// probability" per a syndicated report, but no figure is located; the report's market-pricing
+// read (equities 45–46% vs junk bonds 15%) is log-only (see 2026-12-19.md).
 export const recessionOdds = [
   // `tip` (not `note`): these are short tooltip labels — the chart renders the tip,
   // and the tooltip-hygiene rule (Dec 14) keeps the long-form `note` field out of
   // page code entirely. Don't rename back.
   { name: "Moody's", pct: 50, tip: "highest estimate" },
   { name: "JPMorgan", pct: 35, tip: "" },
-  { name: "Polymarket (by end-2027)", pct: 32.5, tip: "covers a longer period · Dec 9" },
+  { name: "Polymarket (by end-2027)", pct: 32, tip: "covers a longer period · Dec 19" },
+  { name: "Blue Chip (economists)", pct: 26, tip: "survey consensus · Dec" },
   { name: "TD Securities", pct: 25, tip: "Sep 7" },
   { name: "WSJ poll (71 economists)", pct: 24, tip: "Oct 11 · Jul 25% · Apr 33%" },
-  { name: "Goldman Sachs", pct: 15, tip: "since Jun 26 · restated Sep 14" },
-  { name: "NY Fed model", pct: 13, tip: "yield-curve model · data through Sep" },
+  { name: "Goldman Sachs", pct: 20, tip: "Dec 14 · raised from 15%" },
+  { name: "NY Fed model", pct: 16, tip: "yield-curve model · data through Nov" },
 ];
 
 export const ratesStats = [
@@ -1107,8 +1139,8 @@ export const ratesStats = [
 
 export const foodStats = [
   { label: "Gulf–India tanker shipping costs", value: "+411%", sub: "$4.34/bbl in Aug vs pre-war (Frontline)" },
-  { label: "TTF gas (Europe)", value: "≈$26.7/MMBtu", sub: "Jan delivery Dec 4 (Global LNG Hub, pub. Dec 7) · Nov 27: $26.7" },
-  { label: "JKM gas (Asia)", value: "≈$24.2/MMBtu", sub: "low-$24s Dec 4 (Global LNG Hub, pub. Dec 7) · Nov 27: $27.2" },
+  { label: "TTF gas (Europe)", value: "≈$23.7/MMBtu", sub: "Jan delivery Dec 11 (Global LNG Hub, pub. Dec 14) · Dec 4: $26.7" },
+  { label: "JKM gas (Asia)", value: "≈$23.8/MMBtu", sub: "high-$23s Dec 11 (Global LNG Hub, pub. Dec 14) · Dec 4: $24.2" },
 ];
 
 // The lag chain: energy shock → food shock, 12–18 months. Dates are the midpoint of
@@ -1363,6 +1395,7 @@ export const treasury10y: Y10Pt[] = [
   { date: "2026-12-15", value: 4.839, note: "session close (Yahoo ^TNX; O 4.869 / H 4.879 / L 4.823 / C 4.839) · fifth straight close below 5%, down about 2.0 basis points on the day (Dec 14 close 4.859) — the lowest close since Nov 5 (4.837%). Backfilled: the Dec 15 bar was empty at the Dec 16 pass and has since been filled as a real session. (The Fed’s H.15 constant-maturity value for Dec 15 is not yet posted)" },
   { date: "2026-12-16", value: 4.895, note: "session close (Yahoo ^TNX; O 4.871 / H 4.911 / L 4.847 / C 4.895) · sixth straight close below 5% — up about 5.6 basis points on the day (Dec 15 close 4.839), the streak's first rise, as oil rebounded on the surprise crude draw and spreading tanker attacks. (The Fed’s H.15 constant-maturity value for Dec 16 is not yet posted)" },
   { date: "2026-12-17", value: 4.971, note: "session close (Yahoo ^TNX; O 4.951 / H 4.983 / L 4.939 / C 4.971) · seventh straight close below 5% — up about 7.6 basis points on the day (Dec 16 close 4.895), the streak's second straight rise and its highest close, as Brent settled 4% higher on the spreading tanker attacks. (The Fed’s H.15 constant-maturity value for Dec 17 is not yet posted)" },
+  { date: "2026-12-18", value: 4.979, note: "session close (Yahoo ^TNX; O 4.979 / H 4.993 / L 4.975 / C 4.979) · eighth straight close below 5% — up about 0.8 basis points on the day (Dec 17 close 4.971), the streak's third straight rise and its highest close, as Brent settled 0.4% higher at $90.02 after the record tanker-attack day. (The Fed’s H.15 constant-maturity value for Dec 18 is not yet posted)" },
 ];
 export const treasuryPreWar = 3.97; // week of Feb 27, before the closure
 export const treasuryTestLevel = 4.8; // "the high reached in January 2025" — the level strategists watch (CNBC, Sep 7)
@@ -1429,7 +1462,9 @@ export const ppiYtd: CpiPt[] = [
   // revised +1.3% → +1.4%). Core (ex food, energy, trade) +0.5% MoM, +4.9% YoY.
   // BLS index 160.248 (preliminary).
   { date: "2026-10-31", value: 6.5 },
-  // Nov 2026: 5.7% YoY (WPUFD4 final demand), −0.5% MoM SA; BLS index 159.184.
+  // Nov 2026: 5.7% YoY (WPUFD4 final demand), −0.1% MoM SA (WPSFD4 159.931 → 159.731;
+  // the −0.5% figure is the unadjusted index change, 159.923 → 159.184); BLS index 159.184.
+  // Review Dec 19: BLS now shows Oct at 6.3% (159.923) — the plotted 6.5 is preliminary (open user decision).
   { date: "2026-11-30", value: 5.7 },
 ];
 
@@ -1798,7 +1833,7 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 199, type: "attack", date: "2026-11-07" },
   { num: 200, type: "attack", date: "2026-11-07" },
   { num: 201, type: "attack", date: "2026-11-10" },
-  { num: 202, type: "attack", date: "2026-11-11" },
+  { num: 202, type: "suspicious activity", date: "2026-11-11" },
   { num: 203, type: "attack", date: "2026-11-10" },
   { num: 204, type: "attack", date: "2026-11-11" },
   { num: 205, type: "attack", date: "2026-11-15" },
@@ -1829,7 +1864,7 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 230, type: "attack", date: "2026-12-04" },
   { num: 231, type: "attack", date: "2026-12-05" },
   { num: 232, type: "attack", date: "2026-12-05" },
-  { num: 233, type: "attack", date: "2026-12-05" },
+  { num: 233, type: "suspicious activity", date: "2026-12-05" },
   { num: 234, type: "attack", date: "2026-12-06" },
   { num: 235, type: "advisory", date: "2026-12-06" },
   { num: 236, type: "attack", date: "2026-12-07" },
@@ -1861,7 +1896,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-18";
+export const ukmtoCoverageEnd = "2026-12-20";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

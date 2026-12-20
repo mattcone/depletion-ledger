@@ -479,6 +479,26 @@ old ×10 convention).
 `meta.regularMarketTime`: if the market has already closed for the day, the last bar **is** the
 last completed session; if it's mid-session, the last bar is the live, not-yet-settled price.
 
+**10-yr same-day filter (Dec 18):** `daily-update.mjs apply` only appends a `^TNX` bar dated
+BEFORE the UTC pass date ("fully elapsed sessions only — no same-day guess"). A pass run after
+the bond session ends (close ~14:00 CT; `meta.regularMarketTime` + `fulldayPrice` confirm the
+final close) can hand-append the day's close to `treasury10y` in the array's note format (OHLC
++ streak wording + the H.15-not-yet-posted note); the date dedupe keeps the next pass from
+double-adding.
+
+**Continuous tickers roll (Dec 18, corrected by external review):** on Dec 18 Yahoo's BZ=F
+rolled from February to March Brent (its Dec 18 bar is identical to BZH27.NYM: O 87.29 /
+H 88.57 / L 86.64) and CL=F rolled from January to February WTI (identical to CLG27.NYM:
+O 80.65 / H 81.53 / L 79.85). That is why the bars sat below the February Brent settle (90.02)
+and off the January WTI settle (81.25) — not a data-quality fault. The plotted contracts'
+bars are BZG27.NYM (Dec 18: 88.47–90.66) and CLF27.NYM (80.36–82.15). Yahoo's daily "close"
+can also be a post-settlement last trade, so match on the wires' settlement and use the
+contract-specific ticker's range as the sanity check. Until the site's series roll, use
+BZG27.NYM for Brent (February) and CLF27.NYM for WTI (January, last trade Dec 21) instead of
+BZ=F / CL=F. Newsquawk's settle headlines can
+carry LATER-CONTRACT prints (G7/H7 codes ≠ the plotted front months) — check the contract,
+not just the number.
+
 **Site convention:** keep the FRED weekly series pure; add the latest day as a single
 *disclosed* Yahoo point (`wtiWeekly` Sep 10 = 102.93 front-month close; `treasury10y`
 Sep 10 = 4.94). When FRED posts the next morning, the point can be swapped to the FRED value.
