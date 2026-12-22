@@ -1,0 +1,7 @@
+{
+ "source": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+ "retrieved": "2026-12-21T13:55Z (local 06:55 MST)",
+ "sha256": "a7b7d0174760ab5069b709f8423c448865eb6a6b7e84d7c272406e16e8906d6f",
+ "records": 251,
+ "note": "Dec 21 pass: +4 entries (#255-#258, all attacks) — #255 tanker struck 22.5NM S of Al Faw, Iraq (the SHT2 drone strike, Dec 20 11:50Z); #256 bulk carrier struck starboard quarter, Strait of Hormuz (Dec 20 21:45Z); #257 tanker struck bow, Strait of Hormuz, fire extinguished (Dec 21 00:32Z, late-Dec-20 incident per Reuters/TradeWinds); #258 tanker struck 8NM N of Sohar, Oman (Dec 21 09:55Z, crew safe). coverageEnd -> 2026-12-21. No confirmed sinkings/losses — tanker-loss input stays 1."
+}

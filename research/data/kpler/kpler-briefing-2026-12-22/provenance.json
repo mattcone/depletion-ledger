@@ -1,0 +1,43 @@
+{
+  "report": "Kpler Media Briefing — Middle East Energy and Maritime Disruptions",
+  "edition": "kpler-briefing-2026-12-22",
+  "publishedAt": "2026-12-22",
+  "flowDataAsOf": "2026-12-20 (T-2, to reduce day-to-day revision noise; latest four days preliminary, 'typically settle 1.5-2 times higher'; edition: 'every figure is a confirmed floor and can revise upward at any horizon')",
+  "retrievedAt": "2026-12-22T14:34:25Z",
+  "retrievedAtLocal": "2026-12-22 07:34 MST (America/Denver)",
+  "retrievedVia": "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2022%20Dec%202026.pdf (downloaded to /tmp at the Dec 22 follow-up and archived here; same URL family as the 2026-10-14, 2026-10-19, 2026-10-30 and 2026-11-13 editions). Server probe confirmed Dec 10/11/17/18/21/22 exist and Dec 23-26 are 404, i.e. Kpler moved to near-daily December editions and this is the newest.",
+  "files": [
+    {
+      "file": "kpler-briefing-2026-12-22.pdf",
+      "sha256": "f796b71a9aeb41a00ddc8e7c91d2a9180eba3a07152bb5f9117681173689c907",
+      "bytes": 1394697
+    },
+    {
+      "file": "kpler-briefing-2026-12-22.txt",
+      "sha256": "ce7830d534287a543ad775bde9fd29bccaae229312d8cb9832a7e977867a8f35",
+      "bytes": 13082,
+      "note": "prose extracted from the PDF via pypdf (chart/vector streams dropped); local extraction, not part of the published briefing"
+    }
+  ],
+  "keyFigures": {
+    "totalHormuzClearance7dAvgKbd": 9300,
+    "totalHormuzClearanceCrudeKbd": 7800,
+    "totalHormuzClearanceProductsKbd": 1500,
+    "preWarBaselineKbd": 17100,
+    "clearanceVsBaselinePct": 54,
+    "dailyClearanceMbdDec17to20": [14.3, 5.3, 10.6, 3.1],
+    "tankerCrossings7dAvgPerDay": 9,
+    "tankerCrossingsPreWarPerDay": 50,
+    "tankerCrossingsLatestDay": { "2026-12-20": 3 },
+    "gulfOfOmanCumulative7dAvgKbd": 13600,
+    "regionalFlowsInclRedSea7dAvgKbd": 18800,
+    "regionalFlowsVsBaselinePct": 81,
+    "redSeaFlows7dAvgKbd": 5300,
+    "redSeaPreWarKbd": 2800,
+    "brentClose21Dec": 90.6,
+    "middleEastCrudeCondensateLoadingsNovMbd": 17.4,
+    "straitTransitsNote": "This edition does NOT restate the strait-transit cargo-volume figure in its text (chart-only; the 'Middle East Regional Flows' panel measure (1) 'the strait itself'). The model's --volume measure (strait transits, Iranian-origin excluded) therefore stays on the 2026-11-13 print (5.66M b/d) per the shipping-input-framework no-substitution rule; only --transits (Kpler tanker crossings/day) took the clean refresh 11 -> 9.",
+    "lilacNote": "States as fact 'the tanker Lilac sank off Djibouti' and ties the 18 December spread buying to it. CONTRADICTS UKMTO UPDATE 001 (2026-12-17: 'the Tanker has not sunk ... remains on fire, 4 crew missing') and the newest wires (Dec 18-19 'still afloat and burning'). Kpler is the lone outlier against the official monitor; no wire post-Dec 19 confirms a sinking. Tanker-loss input held at 1 (RITI precedent: a burning vessel stays at 1 until a sinking/CTL).",
+    "modelImpact": "Run #80 (prior 0.10,0.50,0.40; transits 9; tankers 1; brent 90.61; volume 5.66) -> HORIZON 15.0/50.0/35.0, STATE 0.0/100.0/0.0 (vs Run #79 at transits 11: 15.1/50.0/35.0, state 0.1/99.9/0.0). Horizon flat; judgment unchanged 10/50/40 HOLD."
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "source": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+ "retrieved": "2026-12-22T13:56Z (local 06:56 MST)",
+ "sha256": "fba618b9e7c185f1aa71c5f4c4fb317f0409f9a3185e1f018614197236c95b1d",
+ "records": 255,
+ "note": "Dec 22 pass: +4 entries (#259-#262, all attacks) \u2014 #259 tanker struck starboard by two projectiles, 32NM SE of Al Faw, Iraq (Dec 21, reported time-late; a second Al-Faw-area tanker in two days \u2014 #255 was the SHT2 off Basra); #260 tanker struck alongside the Jizan oil terminal, 35NM NW of Jizan, Saudi Arabia (Dec 20, reported time-late; distinct from the coalition-reported Jazan pier strike); #261 LNG tanker struck port-side, 7NM SE of Khor Fakkan, UAE (Dec 22 06:30Z, fire extinguished, crew safe; Al Jazeera + AA); #262 cargo ship struck by unknown projectile, 10NM E of Khor Fakkan, UAE (Dec 22 06:31Z, crew safe). coverageEnd -> 2026-12-22. The Khor Fakkan hits are the first UKMTO-logged attacks on UAE east-coast waters. IRGC mine claims still uncorroborated (no vessel named; UKMTO reports no mine strike). No confirmed sinkings/losses \u2014 the Lilac remains afloat/burning off Djibouti (4 crew missing); tanker-loss input stays 1."
+}
