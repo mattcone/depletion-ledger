@@ -1,0 +1,51 @@
+{
+  "report": "EIA WPSR",
+  "weekEnd": "2026-12-18",
+  "releasedAt": "2026-12-23T10:30 ET (the CloudFront signed-URL validity window start, 2026-12-23T15:30Z, confirms the release)",
+  "retrievedAt": "2026-12-23T17:52:25Z",
+  "source": "ir.eia.gov/wpsr/overview.pdf + table0.pdf — the post-modernization standalone per-table PDF format. (Effective Dec 9 the legacy table{1,5,6}.csv + summary.txt were retired and the wstk API facet queries return HTTP 500, so BOTH report-check.mjs routes are broken.) Fetched with a full browser-header set (Chrome UA + Accept: application/pdf + Referer: https://www.eia.gov/petroleum/supply/weekly/ + Sec-Fetch-* + Upgrade-Insecure-Requests + -L) via a 302 -> CloudFront signed URL (/secure/wpsr/...?Policy=...&Signature=...&Key-Pair-Id=K1LUTTUBUPMMND, validity ~7 days). table1.pdf–table7.pdf return 403 (nonexistent/blocked in the current layout); overview.pdf (Tables 1–3) is the working source.",
+  "note": "Manual ingest on the Dec 23 pass. The wstk API endpoint is up (unfiltered queries work) but EVERY facets[series][] query returns HTTP 500 and its latest period lags at 2026-12-11; the legacy CSV/summary.txt routes 403. report-check.mjs needs a rewrite to the per-table-PDF route before the next pass. sprWeekly w/e Dec 18 = 259.4M (overview.pdf Table 1; overview.pdf rounds to 0.1M — the exact WCSSTUS1 value is pending API recovery). commercialCrude2026 = 423.3M (Table 1; cross-checked against table0.pdf 'U.S.' = 423.3). usRefineryUtil2026: w/e Dec 11 = 96.9 (Table 2 'last week' column, backfill — the w/e Dec 11 report 403'd) + w/e Dec 18 = 98.2 (Table 2 'current week'). Distillate w/e Dec 18 = 115.0M (Table 2). The five-year-average % and the East Coast distillate-stock breakdown are unavailable (summary.txt retired) — the distillate stats cell was switched to a year-ago comparison (118.7M, -3.1%).",
+  "files": [
+    {
+      "file": "overview.pdf",
+      "sha256": "de226c03409dc12b737d009000c144f4c4c7f8c9b5527c28e15fd08d205b0ca1",
+      "bytes": 241177,
+      "note": "Table 1 (U.S. Petroleum Balance Sheet), Table 2 (U.S. and PADD Weekly Estimates, pp. 2–8), Table 3 (Preliminary Crude Imports by Country of Origin, p. 9)"
+    },
+    {
+      "file": "table0.pdf",
+      "sha256": "8cde5b0f5250343c3ecb285500d2ab6236bd912815cfacee168f18301101c550",
+      "bytes": 43070,
+      "note": "U.S. and PADD Commercial Crude Oil Stocks (cross-check for the Table 1 commercial-crude figure)"
+    },
+    {
+      "file": "description.pdf",
+      "sha256": "dc9241cad138454ba8aac2411da679b5ee6118000f5ff18d3cb4bc24b3ee5381",
+      "bytes": 223011,
+      "note": "WPSR format description (new post-modernization structure) — reference for future passes navigating the new layout"
+    }
+  ],
+  "keyFigures": {
+    "sprMbbl": 259.4,
+    "sprWeekAgoMbbl": 263.1,
+    "sprChangeMbbl": -3.7,
+    "sprDrawStreak": "seventh straight weekly withdrawal",
+    "sprReportedPaceMbD": 0.53,
+    "sprYearAgoMbbl": 413.0,
+    "sprNote": "Lowest of the drawdown; below the May 1982 month-end level (261.0M, EIA monthly MCSSTUS1). Pre-war 415.4M (Feb 27) -> down 156.0M. draw_rate.py @ Brent $93.90 (band $90–100 = 0.45M b/d): ~257.1M as of Dec 23; at the reported 0.53M b/d pace, ~13 days to the 250M GEF operational floor (~2027-01-05).",
+    "commercialCrudeMbbl": 423.3,
+    "commercialCrudeWeekAgoMbbl": 422.5,
+    "commercialCrudeChangeMbbl": 0.8,
+    "commercialCrudeYearAgoMbbl": 424.8,
+    "distillateMbbl": 115.0,
+    "distillateWeekAgoMbbl": 113.3,
+    "distillateChangeMbbl": 1.7,
+    "distillateBuildStreak": "seventh straight weekly build",
+    "distillateYearAgoMbbl": 118.7,
+    "refineryUtilPct": 98.2,
+    "refineryUtilWeekAgoPct": 96.9,
+    "refineryUtilYearAgoPct": 94.6,
+    "refineryUtilNote": "Seventh straight week above 95%; w/e Dec 18 is the 2026 peak (prior peak 98.0% on Aug 28). Crude runs 17.483M b/d (+313k w/w). 2026 avg 94.0% vs 2025 avg 90.7% (2025 series extended Dec 23 with w/e Dec 12 + Dec 19).",
+    "crudeProductionMbD": 14.194
+  }
+}

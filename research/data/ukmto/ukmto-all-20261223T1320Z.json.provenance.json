@@ -1,0 +1,16 @@
+{
+  "source": "UKMTO incidents API \u2014 https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "retrievedAt": "2026-12-23T13:20:33Z",
+  "retrievedVia": "curl --http2 with Referer: https://www.ukmto.org/recent-incidents + Origin: https://www.ukmto.org headers (plain curl is Cloudflare-challenged); pulled by scripts/ukmto-fetch.mjs --apply, raw payload archived here",
+  "file": "ukmto-all-20261223T1320Z.json",
+  "sha256": "2e378aecde1b5435d580b48e3d34b7032d7c049966f33a7049e15eb3e7b0fcbe",
+  "bytes": 350510,
+  "entries": 258,
+  "maxIncidentNumber": 265,
+  "newSinceLastPass": [
+    "#263 (advisory, 2026-12-22, Gulf of Oman \u2014 bulk carrier + military forces, no casualties; matches CENTCOM's disabling of the cargo ship Ken G)",
+    "#264 (attack, 2026-12-22, Northern Arabian Gulf \u2014 tanker struck starboard by unknown projectile near Basrah Oil Terminal, Iraq; matches the Trident 9 drone strike)",
+    "#265 (attack, 2026-12-23 12:05Z, Southern Arabian Gulf \u2014 LNG tanker struck by unknown projectile, all crew safe)"
+  ],
+  "coverageEnd": "2026-12-23"
+}

@@ -424,27 +424,101 @@ function streakFacts() {
   };
 }
 
-// streak-aware notes for apply (Oct 5) — the hand-typed "Nth straight decline off
-// the Sep 22 record" annotations, computed instead of typed
-function dieselNoteFor(newPt) {
-  const d = seriesPts(readCrisis(), "dieselYtd");
-  const rec = d.reduce((a, b) => (b.value > a.value ? b : a));
-  const last = d[d.length - 1];
-  if (newPt.value > rec.value) return "AAA record";
-  const gap = (Date.parse(newPt.date) - Date.parse(last.date)) / 86400000;
-  if (newPt.value < last.value && gap === 1) {
-    let n = 1;
-    for (let i = d.length - 1; i > 0; i--) {
-      const g = (Date.parse(d[i].date) - Date.parse(d[i - 1].date)) / 86400000;
-      if (d[i].value < d[i - 1].value && g === 1) n++;
-      else break;
-    }
-    const offRecord = n - 1 === d.length - 1 - d.indexOf(rec);
-    return offRecord
-      ? `AAA — ${ordinal(n)} straight decline off the ${shortDate(rec.date)} record`
-      : `AAA — ${ordinal(n)} straight decline`;
+// Cardinal words for "the first rise after N straight drops" — the house pattern uses
+// the cardinal for the drop count ("after eleven straight drops") while the streak
+// position uses the ordinal ("the second straight rise"). crisis.ts exports only the
+// ordinal, so the cardinals live here.
+const CARDINALS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+  "seventeen", "eighteen", "nineteen"];
+const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+  "eighty", "ninety"];
+const cardinal = (n) => {
+  if (n >= 0 && n < 20) return CARDINALS[n];
+  if (n < 100) {
+    const t = Math.floor(n / 10), l = n % 10;
+    return TENS_WORDS[t] + (l ? "-" + CARDINALS[l] : "");
   }
-  return `AAA release, ${shortDate(newPt.date)}`;
+  return String(n);
+};
+
+// the trailing run of one-day-later moves in `d` (the series BEFORE the new point):
+// { dir: "down"|"up"|"flat", n: run length }. "flat" when the last two points aren't
+// consecutive days or are equal — no contiguous run to hang streak wording on.
+function trailingRun(d) {
+  if (d.length < 2) return { dir: "flat", n: 0 };
+  const last = d[d.length - 1], prev = d[d.length - 2];
+  const gap = (Date.parse(last.date) - Date.parse(prev.date)) / 86400000;
+  if (gap !== 1) return { dir: "flat", n: 0 };
+  const dir = last.value < prev.value ? "down" : last.value > prev.value ? "up" : "flat";
+  if (dir === "flat") return { dir: "flat", n: 0 };
+  let n = 0; // the loop counts the last→prior move itself; aaaNoteFor adds the new point's +1
+  for (let i = d.length - 1; i > 0; i--) {
+    const g = (Date.parse(d[i].date) - Date.parse(d[i - 1].date)) / 86400000;
+    const same = dir === "down" ? d[i].value < d[i - 1].value : d[i].value > d[i - 1].value;
+    if (same && g === 1) n++;
+    else break;
+  }
+  return { dir, n };
+}
+
+// House-pattern AAA notes (Dec 23 fix) — computed from the series so the daily pass
+// stops needing a manual retype (it was needed four passes running). The patterns
+// match the hand-typed notes in crisis.ts:
+//   gasoline decline: "AAA, Dec 18 — down 0.7¢ from Dec 17's 3.3662"
+//   gasoline rise:    "…, the first rise after eleven straight drops" / "…, the second straight rise"
+//   diesel decline:   "AAA, Dec 23 — down 1.4¢ from Dec 22's 5.0186, the seventeenth
+//                      straight daily drop; $1.52 below the Sep 22 record"
+//   diesel decline after a rise run: "…, down 1.4¢ from Dec 22's 5.0186 after two
+//                      straight daily rises; $1.52 below the Sep 22 record"
+//   diesel record:    "AAA record" — checked FIRST, so a record print after a missed
+//                      day or a 0.0¢-rounding move still reads "AAA record"
+//   flat / missed day / empty series / a move rounding to 0.0¢: "AAA release, Dec 23"
+// `newPt` is the point being added; the series read from crisis.ts does NOT include it.
+function aaaNoteFor(fuel, newPt) {
+  const d = seriesPts(readCrisis(), fuel === "diesel" ? "dieselYtd" : "gasolineYtd");
+  const dateStr = shortDate(newPt.date);
+  if (d.length === 0) return `AAA release, ${dateStr}`;
+  const prior = d[d.length - 1];
+  const gap = (Date.parse(newPt.date) - Date.parse(prior.date)) / 86400000;
+  const delta = newPt.value - prior.value;
+  const cents = Math.abs(delta * 100).toFixed(1);
+  const priorStr = `${shortDate(prior.date)}'s ${prior.value.toFixed(4)}`;
+
+  // record check FIRST (review-2026-12-23-wpsr #2): a record print is a record even
+  // after a missed day or a move too small to print
+  const rec = fuel === "diesel" ? d.reduce((a, b) => (b.value > a.value ? b : a)) : null;
+  if (rec && newPt.value > rec.value) return "AAA record";
+  // missed day, flat print, or a move that rounds to 0.0¢
+  if (gap !== 1 || delta === 0 || cents === "0.0") return `AAA release, ${dateStr}`;
+
+  if (fuel === "diesel") {
+    // a tie with the record reads "matching the ... record", not "$0.00 below" (pass-2 review #8)
+    const gapToRecord = rec.value - newPt.value;
+    const recTail = gapToRecord === 0
+      ? `matching the ${shortDate(rec.date)} record`
+      : `$${gapToRecord.toFixed(2)} below the ${shortDate(rec.date)} record`;
+    if (delta < 0) {
+      const run = trailingRun(d);
+      // a drop right after a rise run is the first drop, not "the first straight
+      // daily drop" — say what it ended instead (review-2026-12-23-wpsr #1);
+      // a one-day run reads "after a one-day rise", not "after one straight daily rises" (pass-2 #2)
+      if (run.dir === "up") return `AAA, ${dateStr} — down ${cents}¢ from ${priorStr} after ${run.n === 1 ? "a one-day rise" : `${cardinal(run.n)} straight daily rises`}; ${recTail}`;
+      const streak = run.dir === "down" ? `, the ${ordinal(run.n + 1)} straight daily drop` : "";
+      return `AAA, ${dateStr} — down ${cents}¢ from ${priorStr}${streak}; ${recTail}`;
+    }
+    const run = trailingRun(d);
+    const tail = run.dir === "down" ? `, the first rise after ${run.n === 1 ? "a one-day drop" : `${cardinal(run.n)} straight daily drops`}`
+      : run.dir === "up" ? `, the ${ordinal(run.n + 1)} straight daily rise` : "";
+    return `AAA, ${dateStr} — up ${cents}¢ from ${priorStr}${tail}; ${recTail}`;
+  }
+
+  // gasoline
+  if (delta < 0) return `AAA, ${dateStr} — down ${cents}¢ from ${priorStr}`;
+  const run = trailingRun(d);
+  if (run.dir === "up") return `AAA, ${dateStr} — up ${cents}¢ from ${priorStr}, the ${ordinal(run.n + 1)} straight rise`;
+  if (run.dir === "down") return `AAA, ${dateStr} — up ${cents}¢ from ${priorStr}, the first rise after ${run.n === 1 ? "a one-day drop" : `${cardinal(run.n)} straight drops`}`;
+  return `AAA, ${dateStr} — up ${cents}¢ from ${priorStr}`;
 }
 
 // Streak note for a 10-yr addition, computed from a WORKING series (the crisis.ts
@@ -649,16 +723,16 @@ async function runApply() {
   const entries = [];
   const notes = [];
 
-  // AAA — mechanical daily; the diesel note carries the streak wording (Oct 5) —
-  // "AAA — fourteenth straight decline off the Sep 22 record" — instead of the
-  // hand-typed annotation (the note patterns: AAA record / Nth straight decline off
-  // the record / plain release)
+  // AAA — mechanical daily; the notes are computed to the house pattern (Dec 23 fix —
+  // they needed a manual retype four passes running): gasoline declines carry just the
+  // change, gasoline rises the streak wording, diesel declines the streak + the gap
+  // below the record (see aaaNoteFor)
   try {
     const a = fetchAAA();
     entries.push({ series: "gasolineYtd", date: a.date, value: a.regular,
-      line: `{ date: "${a.date}", value: ${a.regular}, note: "AAA release, ${shortDate(a.date)}" }` });
+      line: `{ date: "${a.date}", value: ${a.regular}, note: "${aaaNoteFor("gasoline", { date: a.date, value: a.regular })}" }` });
     entries.push({ series: "dieselYtd", date: a.date, value: a.diesel,
-      line: `{ date: "${a.date}", value: ${a.diesel}, note: "${dieselNoteFor({ date: a.date, value: a.diesel })}" }` });
+      line: `{ date: "${a.date}", value: ${a.diesel}, note: "${aaaNoteFor("diesel", { date: a.date, value: a.diesel })}" }` });
   } catch (e) { notes.push(`AAA fetch failed (${e.message}) — retail not applied`); }
 
   // 10-yr — fully elapsed sessions only (no same-day guess); note carries the

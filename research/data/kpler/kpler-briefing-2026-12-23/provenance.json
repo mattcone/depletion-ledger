@@ -1,0 +1,46 @@
+{
+  "report": "Kpler Media Briefing \u2014 Middle East Energy and Maritime Disruptions",
+  "edition": "kpler-briefing-2026-12-23",
+  "publishedAt": "2026-12-23",
+  "flowDataAsOf": "2026-12-21 (T-2; latest 4 days preliminary, 'typically settle 1.5-2 times higher'; all figures are confirmed floors)",
+  "retrievedAt": "2026-12-23T13:20:33Z",
+  "retrievedVia": "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2023%20Dec%202026.pdf (downloaded to /tmp at the Dec 23 morning pass, archived here; -A Mozilla/5.0 required)",
+  "files": [
+    {
+      "file": "kpler-briefing-2026-12-23.pdf",
+      "sha256": "4510ae5ba8cd9358c915ddd3235bb8a3a3c6a9be73fbb68609dd4f418c5635c9",
+      "bytes": 1289076
+    },
+    {
+      "file": "kpler-briefing-2026-12-23.txt",
+      "sha256": "75d574e1e80f66e399a11218f5ddc5d5461561698fa4ca30d95c51452f63b555",
+      "bytes": 13363,
+      "note": "prose extracted from the PDF via pypdf (chart/vector streams dropped); local extraction, not part of the published briefing"
+    }
+  ],
+  "keyFigures": {
+    "totalHormuzClearance7dAvgKbd": 9816,
+    "clearanceVsPreWarPct": 57,
+    "preWarBaselineKbd": 17143,
+    "crudeClearanceKbd": 8132,
+    "productsClearanceKbd": 1684,
+    "straitTransits7dAvgKbd": 5106,
+    "straitTransitsNote": "THE MODEL'S --volume MEASURE (Strait of Hormuz transits, Iranian-origin excluded, oil-only, 7-day avg). This edition RESTATES it in text (5,106 kbd, 7 days to Dec 21) \u2014 unlike the Dec 22 edition (chart-only). Same measure as the Nov 13 print (5,660 kbd), so the no-substitution rule is satisfied: volume refreshed 5.66 -> 5.106.",
+    "tankerCrossingsPerDay": 10,
+    "tankerCrossingsNote": "7-day avg to Dec 21 (vs 50 pre-war); latest day (Dec 21) = 3 crossings (freshest, most subject to revision). Refreshed 9 -> 10 from the Dec 22 edition's 9/day (to Dec 20).",
+    "dailyClearanceKbd": {
+      "2026-12-18": 7300,
+      "2026-12-19": 11111,
+      "2026-12-20": 3092,
+      "2026-12-21": 2991
+    },
+    "fujairahOmanLoadingsKbd": 4583,
+    "gulfOfOmanInclusiveClearanceKbd": 14399,
+    "redSeaExportsKbd": 4504,
+    "regionalTotalKbd": 18904,
+    "regionalTotalVsPreWarPct": 81,
+    "brentReference": "Brent futures closed $93.9/bbl on 22 December, 4.4% above a month earlier",
+    "lilacNote": "Kpler states 'The tanker LILAC sank off Djibouti in the same period' (week to Dec 18) \u2014 the SECOND consecutive edition to say 'sank'. Contradicts the official monitor (UKMTO UPDATE 001: 'not sunk') and the newest wires (Dec 18-19: still afloat/burning). Kpler remains the lone outlier; tanker-loss input STAYS 1 (RITI precedent) until UKMTO confirms a sinking / CTL declaration.",
+    "modelImpact": "Run #81 (--prior 0.10,0.50,0.40 --transits 10 --tankers 1 --brent 93.90 --volume 5.106): HORIZON 15.0/50.0/35.0, STATE 0.0/100.0/0.0 \u2014 flat vs Run #80. The volume refresh (5.66->5.106, the 41-day-stale measure resolved) does NOT move the horizon (volume still in the degraded 4-10M band). Judgment unchanged 10/50/40 HOLD."
+  }
+}
