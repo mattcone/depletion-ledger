@@ -1,0 +1,191 @@
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 1 
+ 
+Kpler Media Briefing 
+Middle East Energy and Maritime Disruptions 
+Flow data as of Tuesday, 22 December 2026 (T-2, to reduce day-to-day revision noise) 
+Prepared Thursday, 24 December 2026. Kpler Insight and Kpler platform data, with a market price reference for Brent 
+ 
+1. Executive summary and key price drivers 
+Total Hormuz clearance averaged 11,926 kbd over the seven days to 22 December. That is about 70% of the pre -war 
+level of 17,143 kbd. Tanker crossings of the strait averaged 12 a day against 50 before the war. Loadings at Fujairah 
+and Omani terminals averaged 5,045 kbd, above the pre-war level of 3,416 kbd. Kpler analysis shows that 31 
+maritime attack alerts were recorded in December by 23 December. That is close to the October peak of 35. Brent 
+futures closed at $90.7 a barrel on 23 December, 1.3% below a month earlier. 
+Explore these flows in the new Middle East Flows dashboard in the Kpler terminal. It brings Strait of Hormuz transits, 
+Gulf of Oman ship-to-ship net exports, Gulf of Oman terminal loadings and Red Sea exports together in one view.  
+Middle East Regional Flows (kbd) 
+ 
+Three cumulative measures of confirmed clearance move outward from the strait itself (1) to Gulf of Oman and Fujairah/Oman terminal loadings (2) 
+and then Red Sea volumes (3). Iranian-origin transits are excluded throughout. Figures are oil only, covering Crude/Co, CPP, DPP and Chem/Bio 
+and excluding NGLs and LNG. Source, Kpler. 
+
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 2 
+ 
+Middle East Regional Flows, daily series from 11 June to 22 December 
+ 
+ 
+ 
+Stacked bars are the confirmed components of each cumulative measure. The solid line is the 7-day average and the dashed line the pre-war 
+baseline. Shaded bands mark the provisional (8 to 14 days) and preliminary (last 7 days) recency tiers, which have typically settled 1.5 to 2 times 
+higher as later confirmations land. The late-June peak reflects the evacuation of cargoes stranded by the outbreak of the war. Source, Kpler. 
+
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 3 
+ 
+Month-on-month comparison, 7-day average by day of month 
+ 
+ 
+ 
+Each line is one month of the 7-day average, plotted by day of month so months can be compared directly. June starts on 17 June, when the first 7-
+day average is available. December runs to 22 December. The dashed line is the pre-war baseline. The latest 7 days are preliminary, so the final 
+points are confirmed floors. Source, Kpler. 
+
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 4 
+ 
+Strait of Hormuz 
+Total Hormuz clearance averaged 11,926 kbd over the seven days to 22 December. Crude clearance averaged 
+10,459 kbd and products 1,467 kbd. Strait transits alone averaged 8,832 kbd, with the balance coming from ship -to-
+ship exports off the Gulf of Oman. 
+Tanker crossings averaged 12 a day against 50 before the war. The latest day shows 6 crossings. That is the freshest 
+figure and the most likely to change, because many transits are dark and confirmation takes longer.  
+The latest four days are preliminary. Total clearance was 13,659 kbd on 19 December and 9,089 kbd on 20 
+December. It was 14,767 kbd on 21 December and 10,484 kbd on 22 December. Such readings have typically settled 
+1.5 to 2 times higher, because each transit is confirmed against more than one source. 
+Adding Fujairah and Omani terminal loadings lifts clearance to 16,971 kbd, about 83% of the pre -war level of 20,504 
+kbd. Kpler analysis of 23 December puts Middle East crude exports from the Gulf, including bypass pipelines, at 16.5 
+mbd so far in December. That is 600 kbd above November, and recent data are likely to be revised upward.  
+Bab el-Mandeb and Red Sea 
+Red Sea exports, Saudi and unattributed, averaged 5,045 kbd over the seven days to 22 December against 2,800 
+kbd before the war. Adding them lifts total regional flows to 22,016 kbd, about 94% of the pre -war level of 23,304 kbd. 
+The latest day reads 10,568 kbd, which is preliminary and the most likely to change. 
+Table and chart methodology and caveats 
+● Every figure is a confirmed floor and can revise upward at any horizon. The recency tiers mark where 
+revisions concentrate, not where they stop. 
+● Reported figures are older than 14 days, provisional figures are 8 to 14 days old, and preliminary figures 
+cover the last 7 days. Preliminary figures have typically settled 1.5 to 2 times higher once confirmations land.  
+● Gulf of Oman, Kutch Light and Red Sea volumes with no confirmed load terminal capture ship -to-ship cargo 
+net of unmatched arrivals, and they carry no origin attribution. The Iranian-origin exclusion therefore applies to 
+strait transits only. 
+● Pre-war baselines are averages over March 2025 to February 2026 on the same definitions and product -
+bucket selection. 
+● Strait crossings are dated by transit, unattributed ship-to-ship cargo by the date it surfaces or departs, and 
+berth loadings by loading date. Daily totals therefore mix event timings, and the 7-day averages absorb most 
+of that noise. 
+Primary drivers 
+● Attacks on vessels in the Persian Gulf region continue, but flows have held up so far. The maritime risk and 
+fleet status section sets out the latest alert count. 
+● Asian buyers are rerouting supply toward Yanbu and Fujairah. The critical infrastructure section shows how 
+far Japan and South Korea have shifted. 
+● Persian Gulf barrels continue to swamp Asia. Dubai has slipped back into contango, and the premium for 
+Murban over Dubai has faded. 
+● Trend funds that sold Brent and WTI spreads in early December are buying back part of that selling. 
+Positioning has moved with the vessel attacks. 
+● US policy is a downside risk for oil prices in 2027. Congressional proposals on Iran target the naval blockade 
+and could let Iranian exports partly recover. 
+● US product stocks mostly built last week as refiners raised runs. The refined products and bunker fuel section 
+covers the latest data. 
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 5 
+ 
+2. Maritime risk and fleet status 
+Kpler analysis shows that 31 maritime attack alerts were recorded in December by 23 December. That is close to the 
+October peak of 35. The IRGC has also threatened the ship-to-ship trade off the Gulf of Oman. 
+Flows from the Persian Gulf have held up so far despite the attacks. Cargo offers from Saudi Arabia on a ship -to-ship 
+basis were reported as low as $3 a barrel below Dubai. Kpler expects the Dubai contango to persist into the January 
+cycle unless shuttle volumes fall. 
+Illustrative Mideast Gulf tanker crossings, 19 to 22 December 
+ 
+Illustrative sample, not the full crossing log. Source, Kpler, Strait of Hormuz Tanker Crossings dashboard. 
+Where AIS coverage lapses, Kpler applies a dark-transit methodology, cross-referencing satellite imagery and human 
+intelligence against a binary confirmation standard before attributing a movement. See the full methodology note at 
+the end of this briefing. 
+3. Critical infrastructure status 
+Saudi infrastructure, Petroline and Yanbu 
+Yanbu is carrying a larger share of Asian crude supply as buyers route around the strait. In November, Japan drew 
+about 33% of its Middle East arrivals from Yanbu, including 14% via Sidi Kerir. Fujairah supplied a further 37%, 
+leaving only about 21% to come through Hormuz. 
+South Korea took about 19% of its Middle East arrivals from Yanbu in November, including 4% via Sidi Kerir. 
+Signalled December arrivals put the Yanbu share at about 42%. These December figures are signalled so far and are 
+not final. 
+China and India remain tied to the strait. They took about 91% and 89% of their Middle East crude through Hormuz in 
+November. China's signalled December arrivals are about 9.9 mbd, 92% of its 2025 average. Saudi arrivals into 
+China are falling to about 1.1 mbd while Iraqi arrivals rise to about 1.5 mbd. 
+Source, Kpler research dated 22 December. 
+
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 6 
+ 
+4. Refined products and bunker fuel impact 
+US commercial crude stocks added about 800 kb in the week to 18 December. Crude intake rebounded by 300 kbd 
+and now sits 650 kbd above the five-year range. Refiners in the Gulf Coast region are running at about 101% of 
+capacity. 
+Gasoline, diesel and jet stocks all built over the week, while fuel oil stocks fell marginally. Diesel production remains 
+near record highs at a little over 5.5 mbd. 
+A monthly outlook published on 23 December expects jet to weaken globally. Inventories are likely to build in the West 
+over the first quarter, while open arbitrages should put a floor under the East.  
+ 
+Source, Kpler, Market Pulse published 23 December and Aviation Fuels Monthly published 23 December. 
+5. Sources and notes 
+This briefing draws on Kpler Insight research and Kpler platform data. It also carries a market price reference for 
+Brent. 
+Kpler Insight citations 
+● “IRGC attacks mount but Persian Gulf flows hold up, trapping Atlantic crude”, Crude Oil, published 23 
+December 2026. https://terminal.kpler.com/insight/research/reports/irgc-attacks-mount-but-persian-gulf-flows-
+hold-up-trapping-atlantic-crude  
+● “EIA Digest, US product stocks mainly build as refiners push runs higher”, Market Pulse, published 23 
+December 2026. https://terminal.kpler.com/insight/research/research-updates/eia-digest-us-product-stocks-
+mainly-build-as-refiners-push-runs-higher  
+● “Strong supply puts pressure on global jet markets”, Aviation Fuels Monthly, published 23 December 2026. 
+https://terminal.kpler.com/insight/research/reports/strong-supply-put-pressure-on-global-jet-markets  
+● “Asia's four largest buyers of Middle East crude stayed above their 2025 average import levels in November, 
+but December splits as Japan surges and China eases”, News, published 22 December 2026. 
+https://terminal.kpler.com/insight/news/asias-four-largest-buyers-of-middle-east-crude-stayed-above-their-
+2025-average-import-levels-in-november-but-december-splits-as-japan-surges-and-china-eases  
+● “CTA buying in Brent and WTI spreads extends reversal of recent selling”, Market Pulse, published 22 
+December 2026. https://terminal.kpler.com/insight/research/research-updates/cta-buying-in-brent-and-wti-
+spreads-extends-reversal-of-recent-selling  
+● “2027 Geopolitical Themes, America's Shifting Balance of Power”, Kpler Compass, published 22 December 
+2026. https://terminal.kpler.com/insight/compass/2027-geopolitical-themes-americas-shifting-balance-of-
+power  
+Kpler platform data 
+● Kpler Insight search API (reports and short-form content), published-by-date range from 22 December to 
+today. Uses a 48-hour rolling window on Wednesday to Friday editions, extended back to the prior Friday on 
+Monday and Tuesday editions to include weekend publications. 
+
+ 
+Kpler Media Briefing, 24 December 2026 
+Page 7 
+ 
+● Refined products coverage uses publications from the previous day, extended back to Friday on Monday 
+editions, plus the relevant weekly report. 
+● Kpler internal flow-tracking data, “Middle East Regional Flows” measures (Total Hormuz Clearance and Strait 
+of Hormuz Tanker Crossings panel), flow data to 22 December, compiled by the Insight team.  
+● Kpler, Strait of Hormuz Tanker Crossings dashboard, illustrative vessel sample, 19 to 22 December.  
+● Market price reference, Brent futures close and monthly change, as at 23 December.  
+ 
+Standing methodology note, vessel and cargo tracking 
+Kpler compiles vessel and cargo tracking data from 3 complementary sources. Automatic Identification System (AIS) 
+signals form the backbone, providing real-time position data whenever a vessel's transponder is active. A gap in that 
+signal is informative but not conclusive on its own. Satellite imagery, both optical and synthetic aperture radar (SAR), 
+corroborates vessel presence and laden state at terminals and along transit routes. SAR can see through cloud cover 
+where optical imagery cannot. These streams are supplemented by human intelligence, meaning market sources 
+reporting loading events, ship-to-ship transfer scheduling and port call activity. This intelligence often flags a 
+movement before satellite imagery can confirm it. 
+The 3 streams are cross-referenced against a binary confirmation standard. An event is recorded only when 
+consistent evidence from more than one source supports it, not through probabilistic attribution or a single source. 
+Where AIS coverage lapses, such as during a dark transit, analysts look for satellite imagery placing a vessel inside a 
+region on one date and outside it on another. They also draw on human intelligence and discharge -side confirmation 
+that corroborates timing and cargo grade. Volumes that cannot be independently verified this way are classified as 
+unknown origin rather than attributed by inference, a deliberately conservative approach that favours accuracy over 
+completeness. 
+Source, Middle East and Gulf of Oman dark crude exports methodology, Kpler Help Centre. https://help.kpler.com/en/articles/15462913-middle-
+east-and-gulf-of-oman-dark-crude-exports-methodology  

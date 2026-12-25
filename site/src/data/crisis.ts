@@ -6,11 +6,11 @@
 // real observation with a source; `approx: true` marks a source's rounded estimate
 // (e.g. "Brent near $80 on Jun 22") and renders as a hollow marker.
 
-export const DATA_AS_OF = "2026-12-22";
+export const DATA_AS_OF = "2026-12-23";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-23";
+export const PASS_DATE = "2026-12-24";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -114,6 +114,7 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-12-18", value: 90.02, tip: "settlement · February contract +$0.36 (+0.4%) (CNBC, WSJ; Reuters $90.01)", note: "February settlement at $90.02 (+$0.36, +0.4%, from Dec 17; CNBC, WSJ; Reuters printed $90.01). Yahoo’s BZ=F rolled to the March contract on Dec 18, so its bar (close $88.16) no longer tracks this series; Yahoo’s February contract bar (BZG27) traded $88.47–$90.66, which brackets the settlement. Brent gained over 6% for the week, from $84.77 on Dec 11 (Reuters), after maritime security sources told Reuters Iran hit at least eight tankers in the 24 hours to Dec 17. The Lilac remains afloat but burning (AP, UKMTO). Brent is about 18% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-21", value: 90.61, tip: "settlement · February contract +$0.59 (+0.7%) (CNBC/ICE, Dow Jones)", note: "February settlement at $90.61 (+$0.59, +0.7%, from Dec 18; CNBC market data (ICE) and Dow Jones Newswires; The Circuitry has +0.66%, GazeWire and The Edge concur) — the fourth straight gain and the highest settlement since Dec 8 ($90.75); the session ran $89.38–$90.99 (CNBC). Yahoo's February bar (BZG27) printed no Dec 21 close at this pass, so the wire settlement is plotted. The rise came as tanker attacks continued, including one 8 nm north of Sohar, Oman (UKMTO #258), and a projectile hit Saudi Arabia's Jazan port, killing one worker. Brent is about 19% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-22", value: 93.9, tip: "settlement · February contract +$3.29 (+3.6%) (Bloomberg; Yahoo BZG27 match)", note: "February settlement at $93.90 (+$3.29, +3.6%, from Dec 21's $90.61; Bloomberg; Yahoo's February contract bar, BZG27, matches) — the fifth straight gain and the highest settlement since Dec 2 ($95.33). Oil rose as attacks on tankers near the Strait of Hormuz ramped up in thin pre-holiday trading (Bloomberg). Brent is about 24% above its pre-war $76 (Feb 27)." },
+  { date: "2026-12-23", value: 90.65, tip: "settlement · February contract −$3.25 (−3.5%) (CNBC/ICE, Reuters; Yahoo BZG27 match)", note: "February settlement at $90.65 (−$3.25, −3.5%, from Dec 22's $93.90; CNBC market data (ICE) and Reuters; Yahoo's February contract bar, BZG27, matches) — the first drop after five straight gains. Prices fell as Trump said the US had “no immediate plan” for new military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. Brent is about 19% above its pre-war $76 (Feb 27)." },
 ];
 export const brentMonthlyAvgs = [
   { month: "Mar", value: 103.0, src: "EIA" },
@@ -254,6 +255,7 @@ export const wtiWeekly: SeriesPoint[] = [
   { date: "2026-12-18", value: 81.25, note: "January settlement at $81.25 (−$0.26, −0.3%, from Dec 17; CNBC, EnergyNow). Yahoo’s CL=F rolled to the February contract on Dec 18, so its bar (close $81.01) no longer tracks this series; Yahoo’s January contract bar (CLF27) traded $80.36–$82.15, which brackets the settlement. WTI gained about 5% for the week, from $77.20 on Dec 11. WTI keeps tracking the January contract (last trading day Dec 21); the Brent series is on February, so no same-month spread is quoted." },
   { fred: false, date: "2026-12-21", value: 81.94, note: "January settlement at $81.94 (+$0.69, +0.8%, from Dec 18; Rigzone/Reuters wire: 'the less active January contract settled at $81.94'; CNBC market data, Dow Jones Newswires, GazeWire and CTOL concur) — the January contract's FINAL settlement (its last trading day was Dec 21); the series switches to the February contract from Dec 22, which settled at $81.67. Yahoo's January bar (CLF27) closed at $82.02, about $0.08 off the wire, so the wire settlement is plotted." },
   { fred: false, date: "2026-12-22", value: 84.34, note: "February settlement at $84.34 (+$2.67, +3.3%, from the February contract's Dec 21 settlement of $81.67; Bloomberg; the Yahoo CLG27 bar matches) — the series' first February-contract point. The plotted line rises $2.40 from the January contract's final settlement of $81.94 (Dec 21). Oil rose as attacks on tankers near the Strait of Hormuz ramped up (Bloomberg)." },
+  { date: "2026-12-23", value: 81.29, note: "February settlement at $81.29 (−$3.05, −3.6%, from Dec 22's $84.34; CNBC market data, Newsquawk; Yahoo's CLG27 bar matches) — more than erasing the prior session's $2.67 gain. Prices fell as Trump's “no immediate plan” remarks on military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. WTI tracks the February contract." },
 ];
 
 // ---------- US retail gasoline, $/gal — EIA weekly (verified); AAA daily Sep 10–14
@@ -399,6 +401,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-21", value: 3.3403, note: "AAA, Dec 21 — down 0.2¢ from Dec 20's 3.3424" },
   { date: "2026-12-22", value: 3.3506, note: "AAA, Dec 22 — up 1.0¢ from Dec 21's 3.3403, the first rise after eleven straight drops" },
   { date: "2026-12-23", value: 3.3592, note: "AAA, Dec 23 — up 0.9¢ from Dec 22's 3.3506, the second straight rise" },
+  { date: "2026-12-24", value: 3.3541, note: "AAA, Dec 24 — down 0.5¢ from Dec 23's 3.3592" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -519,6 +522,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-21", value: 5.0203, note: "AAA, Dec 21 — down 3.5¢ from Dec 20's 5.0557, the fifteenth straight daily drop; $1.51 below the Sep 22 record" },
   { date: "2026-12-22", value: 5.0186, note: "AAA, Dec 22 — down 0.2¢ from Dec 21's 5.0203, the sixteenth straight daily drop; $1.51 below the Sep 22 record" },
   { date: "2026-12-23", value: 5.0046, note: "AAA, Dec 23 — down 1.4¢ from Dec 22's 5.0186, the seventeenth straight daily drop; $1.52 below the Sep 22 record" },
+  { date: "2026-12-24", value: 4.9881, note: "AAA, Dec 24 — down 1.6¢ from Dec 23's 5.0046, the eighteenth straight daily drop; $1.54 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -585,7 +589,7 @@ export const dieselRiseStreak = (() => {
   return n;
 })();
 export const stats = [
-  { label: "Brent", value: "$93.90", sub: "Dec 22 settlement · February contract · +$3.29 (+3.6%) · fifth straight gain, highest since Dec 2 (Bloomberg)" },
+  { label: "Brent", value: "$90.65", sub: "Dec 23 settlement · February contract · −$3.25 (−3.5%) · first drop after five straight gains, as Trump says there is “no immediate plan” for new strikes and an increase in commercial crude stocks outweighs tanker attacks (CNBC/ICE, Reuters)" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
   { label: "SPR", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight draw · down 156.0M from pre-war 415.4M · below the May 1982 level of 261.0M (EIA)" },
@@ -1415,6 +1419,8 @@ export const treasury10y: Y10Pt[] = [
   { date: "2026-12-17", value: 4.971, note: "session close (Yahoo ^TNX; O 4.951 / H 4.983 / L 4.939 / C 4.971) · seventh straight close below 5% — up about 7.6 basis points on the day (Dec 16 close 4.895), the streak's second straight rise and its highest close, as Brent settled 4% higher on the spreading tanker attacks. (The Fed’s H.15 constant-maturity value for Dec 17 is not yet posted)" },
   { date: "2026-12-18", value: 4.979, note: "session close (Yahoo ^TNX; O 4.979 / H 4.993 / L 4.975 / C 4.979) · eighth straight close below 5% — up about 0.8 basis points on the day (Dec 17 close 4.971), the streak's third straight rise and its highest close, as Brent settled 0.4% higher at $90.02 after the record tanker-attack day. (The Fed’s H.15 constant-maturity value for Dec 18 is not yet posted)" },
   { date: "2026-12-21", value: 5.010, note: "session close (Yahoo ^TNX; O 5.007 / H 5.032 / L 5.001 / C 5.010) · first close above 5% since Dec 8 (5.004), ending the eight-session streak below it — up about 3.1bp on the day (Dec 18 close 4.979); the session traded above 5% throughout (low 5.001). (The Fed’s H.15 constant-maturity value for Dec 21 is not yet posted)" },
+  { date: "2026-12-22", value: 5.011, note: "session close (Yahoo ^TNX; O 5.022 / H 5.028 / L 5.003 / C 5.011) · second straight close above 5% — little changed on the day (Dec 21 close 5.010), the session ranging 5.003–5.028 and staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 22 is not yet posted)" },
+  { date: "2026-12-23", value: 5.028, note: "session close (Yahoo ^TNX; O 5.022 / H 5.042 / L 5.011 / C 5.028) · third straight close above 5% — up about 1.7bp on the day (Dec 22 close 5.011), the highest close of the streak. (The Fed’s H.15 constant-maturity value for Dec 23 is not yet posted)" },
 ];
 export const treasuryPreWar = 3.97; // week of Feb 27, before the closure
 export const treasuryTestLevel = 4.8; // "the high reached in January 2025" — the level strategists watch (CNBC, Sep 7)
@@ -1916,6 +1922,9 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 263, type: "advisory", date: "2026-12-22" },
   { num: 264, type: "attack", date: "2026-12-22" },
   { num: 265, type: "attack", date: "2026-12-23" },
+  { num: 266, type: "attack", date: "2026-12-23" },
+  { num: 267, type: "attack", date: "2026-12-24" },
+  { num: 268, type: "attack", date: "2026-12-24" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1926,7 +1935,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-23";
+export const ukmtoCoverageEnd = "2026-12-24";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.
