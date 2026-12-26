@@ -1,0 +1,12 @@
+{
+ "source": "UKMTO plain-JSON API (PRIMARY)",
+ "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+ "retrieved_utc": "2026-12-25T12:54Z",
+ "retrieved_local": "2026-12-25 05:54 MST",
+ "method": "curl with Referer=https://www.ukmto.org/recent-incidents + Origin=https://www.ukmto.org",
+ "record_count": 263,
+ "sequential_range": "#1-#269 (+ re-slots/duplicates reconciled by ukmto-fetch.mjs)",
+ "sha256": "21dd3b5d95cbb4ad2a804f61505d16693dc76a09dd662a43a62f15881b9d0fee",
+ "new_this_pass": "#269 (attack, 2026-12-24, cargo/tanker 19NM NE Khasab Oman, outbound Hormuz transit, crew safe, no env impact)",
+ "note": "Raw payload archived per skill rule (pass with new entries). ukmto-fetch.mjs --apply already appended #269 to crisis.ts + advanced coverageEnd to 2026-12-25 + updated the identities sidecar (260 records)."
+}

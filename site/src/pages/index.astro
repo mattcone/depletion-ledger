@@ -691,10 +691,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               <p class="mt-2 font-mono text-[11px] text-faint">TTF, $/MMBtu. Filled dots: EIA weekly futures averages. Hollow dots: assessments and market quotes, including converted euro quotes. Sep 14 uses a contract for difference (CFD), which tracks gas prices. Contracts and delivery periods differ; comparisons are approximate.</p>
             </div>
             <div class="h-72">
-              <canvas id="gasTtfChart" role="img" aria-label="European gas benchmark TTF, 2026: the Dec 18 weekly print was about $22.50 per MMBtu on a January-delivery basis, down from about $23.70 on Dec 11, and about 105% above the pre-closure reference of $10.99. Source: Global LNG Hub, Dec 21; Global LNG Hub, Dec 14; PricePedia, Nov 30. The chart mixes weekly futures averages, assessments and market quotes; contracts and delivery periods differ. Filled and hollow dots distinguish these sources."></canvas>
+              <canvas id="gasTtfChart" role="img" aria-label="European gas benchmark TTF, 2026: the Dec 18 weekly price was about $22.50 per MMBtu for January delivery, down from about $23.70 on Dec 11, and about 105% above the pre-closure reference of $10.99. Source: Global LNG Hub, Dec 21; Global LNG Hub, Dec 14; PricePedia, Nov 30. The chart mixes weekly futures averages, assessments and market quotes; contracts and delivery periods differ. Filled and hollow dots distinguish these sources."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              TTF is Europe’s gas benchmark. Global LNG Hub’s Dec 21 weekly put January TTF at
+              TTF is Europe’s gas benchmark. Global LNG Hub’s Dec 21 weekly update put TTF for January delivery at
               $22.50 per MMBtu on Dec 18, down from $23.70 on Dec 11. Mild weather, more renewable
               power and weak LNG demand in Asia pushed prices down. An attack on a Qatari LNG carrier
               in the Strait of Hormuz on Dec 15 and unplanned maintenance at Norway’s Dvalin gas field
@@ -702,8 +702,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              EU gas storage was 55.9% full on Dec 18, down from 58.0% the previous weekend —
-              18.4% below the same period last year and 25.6% below the five-year average (AGSI+).
+              EU gas storage was 55.9% full on Dec 18, down from 58.0% the previous weekend.
+              That’s 18.4% below the same period last year and 25.6% below the five-year average (AGSI+).
             </p>
           </div>
           <div>
@@ -712,10 +712,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               <p class="mt-2 font-mono text-[11px] text-faint">JKM, $/MMBtu. Filled dots: EIA weekly futures averages (Jan–Apr). Hollow dots: assessed spot prices and market quotes (May–Dec). Contracts and delivery periods differ, so comparisons are approximate.</p>
             </div>
             <div class="h-72">
-              <canvas id="gasJkmChart" role="img" aria-label="Asian LNG benchmark JKM, 2026: the Dec 18 assessment was about $20.80 per MMBtu on a February-delivery basis (the assessment rolled to February on Dec 16), down from about $23.80 on Dec 11, and about 95% above the pre-closure reference of $10.66. Source: Global LNG Hub, Dec 21; PricePedia, Nov 30; JOGMEC, Nov 16. Filled dots are weekly futures averages; hollow dots are assessments and market quotes. Contracts and delivery periods differ."></canvas>
+              <canvas id="gasJkmChart" role="img" aria-label="Asian LNG benchmark JKM, 2026: the Dec 18 assessment was about $20.80 per MMBtu for February delivery (the assessment switched to February on Dec 16), down from about $23.80 on Dec 11, and about 95% above the pre-closure reference of $10.66. Source: Global LNG Hub, Dec 21; PricePedia, Nov 30; JOGMEC, Nov 16. Filled dots are weekly futures averages; hollow dots are assessments and market quotes. Contracts and delivery periods differ."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              JKM tracks liquefied natural gas (LNG) delivered to Asia. The Dec 21 Global LNG Hub weekly put February JKM just under $21 per MMBtu on Dec 18 (plotted at $20.80), down from just under $24 for January delivery on Dec 11; the assessment switched to February delivery on Dec 16. Weak demand, ample stocks and a mild-winter forecast pulled prices down, and fewer ships crossing the Strait of Hormuz lifted them on Dec 18 (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
+              JKM tracks liquefied natural gas (LNG) delivered to Asia. Global LNG Hub’s Dec 21 weekly update put JKM for February delivery just under $21 per MMBtu on Dec 18 (plotted at $20.80). That’s down from just under $24 for January delivery on Dec 11. The assessment switched to February delivery on Dec 16. Weak demand, ample stocks and a mild-winter forecast pulled prices down, and fewer ships crossing the Strait of Hormuz lifted them on Dec 18 (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
             </p>
           </div>
         </div>
@@ -729,24 +729,24 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="font-mono text-[11px] text-faint tabular">Brent: selected observations and monthly averages. WTI: weekly FRED spot prices and recent futures closes.</p>
           </div>
           <div class="h-80 sm:h-[440px]">
-            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.65 on Dec 23, down $3.25 — the first drop after five straight gains — and February WTI at $81.29, down $3.05. The Brent series switched from the January to the February contract after Nov 30; the WTI series has tracked the February contract since Dec 22. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
+            <canvas id="brentChart" role="img" aria-label="Crude oil prices, 2026: February Brent settled at $90.80 on Dec 24, up $0.15 and little changed after the previous day's 3.5% drop. February WTI settled at $80.93, down $0.36. The Brent series switched from the January to the February contract after Nov 30; the WTI series has tracked the February contract since Dec 22. The March intraday Brent peak was $126. The chart combines selected Brent observations and monthly averages with weekly spot prices and recent futures closes. Reference lines mark $100 and the pre-crisis Brent price of $76."></canvas>
           </div>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            On Dec 23, February Brent settled at $90.65, down $3.25 (−3.5%), its first
-            drop after five straight gains. February WTI settled at $81.29, down $3.05. Prices
-            fell as Trump said the US had “no immediate plan” for new military action against Iran
-            and an increase in US commercial crude stocks (EIA, week ended Dec 18)
-            outweighed the continuing tanker attacks near the Strait of Hormuz.
+            On Dec 24, February Brent settled at $90.80, up $0.15 (+0.2%) and little changed
+            after the previous day's 3.5% drop. February WTI settled at $80.93, down $0.36. Prices
+            steadied after Trump said there was “no immediate plan” for new military action against Iran.
+            Attacks on shipping continued off Oman and in the Strait of Hormuz, including one
+            reported on a cargo vessel completing an outbound Hormuz transit (UKMTO).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             Brent combines selected observations and monthly averages; gray WTI combines
             weekly spot prices with recent futures closes. Hollow dots mark rounded estimates.
             Earlier contract switches affect comparisons. December Brent's final settlement
-            was $117.64 on Oct 30; the November points use January Brent. December WTI was
-            the front month through Nov 20, its last trading day; the series
-            tracked the January contract from there. After January's first expiry on
-            Nov 30 the Brent series tracks the February contract; WTI's January
-            contract expired Dec 21 — its final settlement is the last January point,
+            was $117.64 on Oct 30; the November points use January Brent. That contract
+            expired on Nov 30, and the Brent series has tracked the February contract since
+            then. December WTI was the front-month contract (the one closest to expiring)
+            through Nov 20, its last trading day. The WTI series then tracked the January
+            contract, which expired Dec 21. Its final settlement is the last January point,
             and the series tracks February from the next session.
           </p>
         </div>
@@ -930,13 +930,13 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="mb-6 max-w-[65ch] text-[13px]">
           <p class="text-[13px] leading-relaxed text-ink/80">
             Commercial crude stocks exclude the Strategic Petroleum Reserve (SPR). They rose 0.8 million barrels to 423.3 million
-            in the week ending Dec 18, a one-week build after the prior draw, and are 0.4% below
+            in the week ending Dec 18, after falling the week before. They're 0.4% below
             year-ago stocks (EIA). Moving oil
             from the SPR to commercial storage leaves their combined total unchanged.
           </p>
         </div>
         <div class="relative h-72">
-          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Dec 18 they rose 0.8 million to 423.3 million, a one-week build after the prior draw, and are 0.4% below year-ago stocks."></canvas>
+          <canvas id="commercialCrudeChart" role="img" aria-label="US commercial crude inventories excluding the Strategic Petroleum Reserve, weekly, million barrels, 2026 versus corresponding weeks in 2025. Stocks peaked at 465.7 million on Apr 17 and reached a wartime low of 404.5 million on Jul 24. In the week ending Dec 18 they rose 0.8 million to 423.3 million, after falling the week before, and are 0.4% below year-ago stocks."></canvas>
         </div>
 
         <p class="mt-3 font-mono text-[11px] text-faint">EIA weekly stocks, excluding the SPR, in million barrels. The Jul 24 low was 22.2M below the same week in 2025.</p>
@@ -1241,9 +1241,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </div>
             <p class="mb-4 text-[13px] leading-relaxed text-ink/70">
               US refineries used 98.2% of their available capacity in the week ending Dec 18,
-              the seventh straight week above 95% after seven weeks below it (Sep 18–Oct 30),
-              up from 96.9% the week before. Crude runs were 17.5 million barrels a day,
-              up from 17.2 million the week before. Across the January–December weeks shown, utilization
+              up from 96.9% the week before. It was the seventh straight week above 95%, after
+              seven weeks below it (Sep 18–Oct 30). Refineries processed 17.5 million barrels of
+              crude a day, up from 17.2 million the week before. Across the January–December weeks shown, utilization
               averaged 94.0% in 2026 and 90.7% in 2025. The Dec 18 reading was the highest of the year.
             </p>
             <div class="relative h-96">
@@ -1346,7 +1346,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <h3 class="text-lg font-bold tracking-tight">World oil use fell about 5% in May compared with last year</h3>
             <p class="mt-2 font-mono text-[11px] text-faint">World oil and other liquid fuel use, million barrels/day. EIA STEO, Dec 8 release; January–November, 2026 vs 2025.</p>
             <div class="mt-4 h-72">
-              <canvas id="demandChart" role="img" aria-label="World petroleum consumption, 2026 versus the same months of 2025, in million barrels per day: in line with last year through March, then falling away — 99.1 in May, 5.1 below the prior year, 101.7 in July, 4.3 below — recovering to 102.9 in August, 2.0 below, 104.4 in September, 1.8 below, 102.9 in October, 1.9 below, and 103.8 in November, 0.8 below."></canvas>
+              <canvas id="demandChart" role="img" aria-label="World petroleum consumption, 2026 versus the same months of 2025, in million barrels per day: in line with last year through March, then lower. Use was 99.1 in May, 5.1 below the prior year, and 101.7 in July, 4.3 below. The gap then narrowed: 102.9 in August, 2.0 below; 104.4 in September, 1.8 below; 102.9 in October, 1.9 below; and 103.8 in November, 0.8 below."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               World oil use fell 5.1 million barrels per day below last year's level in May, a
@@ -1357,8 +1357,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               The IEA now expects demand to fall by 2.7 million barrels per day in 2026, a
-              deeper drop than the 2.5 million in its November report, and by the same amount
-              year on year in the fourth quarter. It expects a 2.2 million barrel per day recovery in 2027,
+              deeper drop than the 2.5 million in its November report. It expects a decline of the
+              same size in the fourth quarter compared with a year earlier. It also expects a 2.2 million barrel per day recovery in 2027,
               led by petrochemical feedstock demand. The losses are concentrated in fuels such
               as diesel and in raw materials used to make chemicals, especially in Asia.
               OPEC expects a different result: demand growth of 0.4 million barrels per day in
@@ -1407,18 +1407,18 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="mt-2 max-w-prose text-[13px] leading-relaxed text-faint">
               The Federal Reserve can cut interest rates to help a slowing economy, but inflation
               makes that harder when prices are still rising too quickly. October producer prices rose 6.3% from a year
-              earlier, matching September’s rise as the largest since December 2022, with prices excluding food, energy and trade services up 4.9%.
-              Consumer prices fell 0.1% in November, their first monthly drop since June, and ran 3.7%
-              for the year, with core inflation at 2.9%; BLS still could not publish October's
+              earlier, matching September’s rise as the largest since December 2022. Prices excluding food, energy and trade services were up 4.9%.
+              Consumer prices fell 0.1% in November, their first monthly drop since June. They were up 3.7%
+              from a year earlier, with core inflation at 2.9%. BLS still couldn't publish October's
               annual rate because October 2025 data were unavailable during last year's shutdown.
             </p>
             <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
               On Dec 9, the Fed voted 12-to-0 to raise rates by a quarter point to 4.00–4.25%,
-              its second increase of 2026 after the Sep 16 hike. Oct 28 had been a 10-to-2 hold,
-              with Cook and Hammack voting to raise. The statement said inflation remained
-              elevated and that the Committee "will deliver price stability." The dot plot now
-              points to 4.6% by end-2027, up from 4.1% in September — two more quarter-point
-              hikes. Higher borrowing costs add to the pressure from rising energy prices.
+              its second increase of 2026 after the Sep 16 hike. On Oct 28, it had voted 10-to-2 to
+              hold rates steady, with Cook and Hammack voting to raise. The Dec 9 statement said inflation remained
+              elevated and that the Committee "will deliver price stability." The dot plot, which
+              shows where Fed officials expect rates to go, now points to 4.6% by end-2027, up from
+              4.1% in September. That implies two more quarter-point hikes. Higher borrowing costs add to the pressure from rising energy prices.
             </p>
             <div class="mt-5 grid grid-cols-1 border border-rule sm:grid-cols-2">
               {
@@ -1466,8 +1466,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                 {t10HighClause}. Its quarterly increase was the largest since 1994,
                 helping push US mortgage rates above 7% (Wall Street Journal, Oct 1).
                 On Oct 2, the G7 reserve-release announcement and a weak September jobs report
-                cut expectations of another Fed hike. After the above-expected October CPI
-                release on Nov 10, the yield closed at 4.98%, up from 4.86% the day before.
+                cut expectations of another Fed hike. On Nov 10, after a report showed October
+                consumer prices rising more than expected, the yield closed at 4.98%, up from
+                4.86% the day before.
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 The 2-year yield was 4.63% on Sep 11, its highest since July 2024.
@@ -1484,19 +1485,19 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               </div>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 Consumer inflation rose from about 2.4% to 4.2% in three months as fuel became more
-                expensive. It eased to 3.4% in July and August, then rose to 3.7% in September —
-                above the 3.6% analysts expected — with gasoline prices running 34% above a year
+                expensive. It eased to 3.4% in July and August, then rose to 3.7% in September,
+                above the 3.6% analysts expected. Gasoline prices were 34% higher than a year
                 earlier (BLS, Oct 14; AP). Core inflation, which excludes food and energy, rose
                 to 2.6% from 2.4% over the year. Core prices rose 0.3% in September,
                 matching August’s monthly increase.
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-                October CPI rose 0.4% for the month, above the 0.3% consensus, but BLS could
-                not publish its annual rate because October 2025 data were unavailable during
+                Consumer prices rose 0.4% in October, above the 0.3% consensus forecast. BLS couldn't
+                publish the annual rate because October 2025 data were unavailable during
                 last year's shutdown. In November, prices fell 0.1% for the month, seasonally
-                adjusted — the first monthly decline since June — on gasoline prices falling
-                8.6%; the annual rate was 3.7%, flat with September. Core prices rose 0.2% for
-                the month and run 2.9% for the year (BLS, Dec 10).
+                adjusted, as gasoline prices fell 8.6%. It was the first monthly decline since
+                June. The annual rate was 3.7%, the same as in September. Core prices rose 0.2% for
+                the month and 2.9% from a year earlier (BLS, Dec 10).
               </p>
               <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
                 Producer prices rose 5.7% in November compared with a year earlier and fell
@@ -3114,6 +3115,11 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
       // was 125.9 / 56.7 on the Dec 22 basis).
       // Dec 24 AAA → Dec 23 WTI settle 81.29 (the Dec 24 settlement had not landed at the Dec 24
       // morning pass; diesel 128.2 / gasoline 59.6, Dec 24 pass).
+      // Dec 24 AAA → Dec 24 WTI settle 80.93 (re-paired from the Dec 23 basis once the Dec 24
+      // settlement landed, Dec 25 pass — the nearer trading day; diesel 128.6 / gasoline 59.9,
+      // was 128.2 / 59.6 on the Dec 23 basis).
+      // Dec 25 AAA → Dec 24 WTI settle 80.93 (no same-day settlement — Dec 25 is Christmas,
+      // futures closed; diesel 127.9 / gasoline 59.7, Dec 25 pass).
       // This retail-minus-WTI chart does not use heating-oil futures: Dec 10 diesel gap = 143.7;
       // gasoline gap = 63.4 dollars per barrel (Dec 9: 145.2 / 63.3 same-day — re-paired from the
       // Dec 8 basis once the Dec 9 settlement landed; Dec 8: 146.2 / 63.0 same-day — re-paired
@@ -3443,7 +3449,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         300: "300M — cavern-damage reference level. Below it, caverns can't safely be refilled after withdrawals. First report below this level: week ending Aug 7.",
         250: "250M — the operational minimum cited by the reserve's operators. No projected date: withdrawals run through DOE contracts and scheduled deliveries, and they could pause.",
         180: "180M — hard operable limit",
-        70: "70M — the DOE's stated safe minimum: the draw stops here, it does not continue",
+        70: "70M — the DOE's stated safe minimum. Withdrawals stop here.",
       };
       const sprLabels = sprWeekly.map((p) => fmt(p.date));
       const anchorIdx = sprWeekly.length - 1;

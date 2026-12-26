@@ -6,11 +6,11 @@
 // real observation with a source; `approx: true` marks a source's rounded estimate
 // (e.g. "Brent near $80 on Jun 22") and renders as a hollow marker.
 
-export const DATA_AS_OF = "2026-12-23";
+export const DATA_AS_OF = "2026-12-24";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-24";
+export const PASS_DATE = "2026-12-25";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -45,12 +45,12 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-09-14", value: 105.68, note: "closing price (Yahoo, corrected Sep 15)" },
   { date: "2026-09-15", value: 108.75, tip: "Closing price (Yahoo, nearest-month futures contract; corrected from $108.50)", note: "closing price (Yahoo front-month; corrected from $108.50). Before the shutdown, the East–West pipeline carried about 4M barrels a day to Yanbu, according to Reuters. Stored oil at the port was estimated to cover 5–7 days of exports." },
   { date: "2026-09-16", value: 105.83, tip: "settlement · down 2.7% (CNBC)", note: "Settlement down 2.7% (CNBC). Prices fell as the US energy secretary called the pipeline outage 'brief and temporary,' 'measured in days.' Officials and analysts point to weeks; no official damage assessment or repair schedule has been published." },
-  { date: "2026-09-17", value: 104.82, tip: "settlement · down 1.0% (Yahoo front-month)", note: "settlement (Yahoo front-month; −1.0% vs Sep 16). A second straight down session in the settlement series as Saudi bypass hopes — the 20M-barrel ship-to-ship sale and pipeline repair targets — eased disruption fears (Reuters/CNBC; CNBC framed it as the 'third day')." },
-  { date: "2026-09-18", value: 103.87, tip: "settlement · down 0.9% (Yahoo front-month; also reported by CNBC)", note: "settlement (Yahoo front-month; −0.9% vs Sep 17; CNBC concurs). A third straight down session; the week finished roughly flat. JPMorgan: Middle East flows averaged ~17M b/d over 10 days, and satellite imagery shows ~2.8M b/d moving through Hormuz over six days. Rapidan: the pipeline outage will constrain Saudi exports through at least the end of September." },
+  { date: "2026-09-17", value: 104.82, tip: "settlement · down 1.0% (Yahoo, nearest-month contract)", note: "settlement (Yahoo front-month; −1.0% vs Sep 16). A second straight down session in the settlement series as Saudi bypass hopes — the 20M-barrel ship-to-ship sale and pipeline repair targets — eased disruption fears (Reuters/CNBC; CNBC framed it as the 'third day')." },
+  { date: "2026-09-18", value: 103.87, tip: "settlement · down 0.9% (Yahoo, nearest-month contract; also reported by CNBC)", note: "settlement (Yahoo front-month; −0.9% vs Sep 17; CNBC concurs). A third straight down session; the week finished roughly flat. JPMorgan: Middle East flows averaged ~17M b/d over 10 days, and satellite imagery shows ~2.8M b/d moving through Hormuz over six days. Rapidan: the pipeline outage will constrain Saudi exports through at least the end of September." },
   { date: "2026-09-21", value: 100.34, tip: "settlement · down 3.4% (Reuters)", note: "settlement (Reuters, November contract; −3.4% vs Sep 18). A fourth straight down session and the lowest since Sep 9. Both presidents arrived in New York for the UN General Assembly; no meeting between them has been confirmed. Saudi Arabia is again shipping oil through the strait (WSJ: ~2.4M b/d over the past two weeks, per Kpler)." },
-  { date: "2026-09-22", value: 99.25, tip: "settlement · down 1.1% (Yahoo front-month; news: below $100)", note: "Session close (Yahoo, November front-month; −1.1% vs Sep 21) — the first close below $100 since Sep 8 (Reuters) and a fifth straight down session. Drivers: the first acknowledged US–Iran contact since June (Witkoff and Kushner met Araghchi on the UN margins, Sep 22) and the East–West pipeline restart. News: Brent fell below $100 on Tuesday (OilPrice/Reuters; TradingEconomics: 'fell to $99')." },
+  { date: "2026-09-22", value: 99.25, tip: "settlement · down 1.1% (Yahoo, nearest-month contract; news: below $100)", note: "Session close (Yahoo, November front-month; −1.1% vs Sep 21) — the first close below $100 since Sep 8 (Reuters) and a fifth straight down session. Drivers: the first acknowledged US–Iran contact since June (Witkoff and Kushner met Araghchi on the UN margins, Sep 22) and the East–West pipeline restart. News: Brent fell below $100 on Tuesday (OilPrice/Reuters; TradingEconomics: 'fell to $99')." },
   { date: "2026-09-23", value: 103.08, tip: "settlement · up 3.9% (Reuters)", note: "Session close (Yahoo, November front-month; +3.9% vs Sep 22) — five straight down sessions reversed and the first close back above $100 (Reuters). Drivers: Iran's security-council secretary gave Washington four to five days to accept Tehran's seven conditions, a written road map (up to 60-day regionwide ceasefire, phased strait reopening) produced no announced breakthrough from the second New York round, and a Supreme Leader adviser said the war could extend to the Indian Ocean." },
-  { date: "2026-09-24", value: 106.60, tip: "settlement · up 3.4% (Yahoo front-month) · intraday high $108.23", note: "Session close (Yahoo, November front-month; +3.4% vs Sep 23; intraday high $108.23). The strait's risk premium came back: the Houthis fired the first missiles at Saudi territory since the pause began (six ballistic missiles at Taif and Yanbu, all intercepted), France said it would send troops and air-defence systems to protect the Red Sea port of Yanbu, and Iran's security-council secretary restated the four-to-five-day deadline in harder terms — 'talk is enough, negotiations are enough, now we must act.' Prices retreated in the afternoon from the intraday high on Iran's seven-day road map to reopen the strait (Araghchi; NYT)." },
+  { date: "2026-09-24", value: 106.60, tip: "settlement · up 3.4% (Yahoo, nearest-month contract) · intraday high $108.23", note: "Session close (Yahoo, November front-month; +3.4% vs Sep 23; intraday high $108.23). The strait's risk premium came back: the Houthis fired the first missiles at Saudi territory since the pause began (six ballistic missiles at Taif and Yanbu, all intercepted), France said it would send troops and air-defence systems to protect the Red Sea port of Yanbu, and Iran's security-council secretary restated the four-to-five-day deadline in harder terms — 'talk is enough, negotiations are enough, now we must act.' Prices retreated in the afternoon from the intraday high on Iran's seven-day road map to reopen the strait (Araghchi; NYT)." },
   { date: "2026-09-25", value: 104.32, tip: "settlement · down 2.1% (Reuters)", note: "Settlement (Reuters; −$2.28 vs Sep 24) — a third straight close above $100 and a small weekly gain. Friday's decline: hopes that the US and Iran could negotiate a phased path toward ending the war and reopening the strait outweighed worry over the Houthis' escalating attacks on Saudi oil facilities (Reuters). The Wall Street Journal reported the rejection of Iran's seven-day proposal after Friday's settlement. Watch how prices respond when futures trading resumes." },
   { date: "2026-09-28", value: 105.28, tip: "settlement · up 0.9% (Reuters)", note: "Settlement (Reuters, November contract; +$0.96 vs Sep 25, +0.9%) — a fourth straight close above $100. Brent jumped toward $108 in Asian trading on Monday after the rejection of Iran's seven-day proposal, then eased. Foreign Minister Araghchi met Qatari mediators on Sep 28 in separate sessions and said Iran expects an official US response to the amended proposal on Sep 29; the Houthis vowed 'severe consequences' for Saudi Arabia after strikes on a Taiz market (Sep 27–28)." },
   { date: "2026-09-29", value: 102.59, tip: "settlement · down 2.6% (CNBC)", note: "Settlement (CNBC; −2.6% vs Sep 28) — a fifth straight close above $100. The decline tracked the recovery in Saudi Red Sea exports: satellite imagery showed tankers loading some 12.5 million barrels at the Yanbu and Muajjiz terminals on Sunday (Kpler, via AP), and Kpler's strait flow ran at a seven-day average of 13.2 million barrels a day through Sep 23, about three-quarters of pre-war (CNBC, Sep 25)." },
@@ -115,6 +115,7 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-12-21", value: 90.61, tip: "settlement · February contract +$0.59 (+0.7%) (CNBC/ICE, Dow Jones)", note: "February settlement at $90.61 (+$0.59, +0.7%, from Dec 18; CNBC market data (ICE) and Dow Jones Newswires; The Circuitry has +0.66%, GazeWire and The Edge concur) — the fourth straight gain and the highest settlement since Dec 8 ($90.75); the session ran $89.38–$90.99 (CNBC). Yahoo's February bar (BZG27) printed no Dec 21 close at this pass, so the wire settlement is plotted. The rise came as tanker attacks continued, including one 8 nm north of Sohar, Oman (UKMTO #258), and a projectile hit Saudi Arabia's Jazan port, killing one worker. Brent is about 19% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-22", value: 93.9, tip: "settlement · February contract +$3.29 (+3.6%) (Bloomberg; Yahoo BZG27 match)", note: "February settlement at $93.90 (+$3.29, +3.6%, from Dec 21's $90.61; Bloomberg; Yahoo's February contract bar, BZG27, matches) — the fifth straight gain and the highest settlement since Dec 2 ($95.33). Oil rose as attacks on tankers near the Strait of Hormuz ramped up in thin pre-holiday trading (Bloomberg). Brent is about 24% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-23", value: 90.65, tip: "settlement · February contract −$3.25 (−3.5%) (CNBC/ICE, Reuters; Yahoo BZG27 match)", note: "February settlement at $90.65 (−$3.25, −3.5%, from Dec 22's $93.90; CNBC market data (ICE) and Reuters; Yahoo's February contract bar, BZG27, matches) — the first drop after five straight gains. Prices fell as Trump said the US had “no immediate plan” for new military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. Brent is about 19% above its pre-war $76 (Feb 27)." },
+  { date: "2026-12-24", value: 90.8, tip: "settlement · February contract +$0.15 (+0.2%) (CNBC/ICE, Reuters)", note: "February settlement at $90.80 (+$0.15, +0.2%, from Dec 23's $90.65; CNBC market data (ICE), Reuters, The Edge and The Company Chronicle concur) — little changed, steadying after the prior session's 3.5% drop; Reuters described the session as oil settling flat after Trump ruled out immediate military action against Iran. Attacks on shipping continued off Oman and in the Strait of Hormuz (UKMTO #267–#269, including one reported on a cargo vessel completing an outbound transit 19NM northeast of Khasab). Yahoo was rate-limited at this pass, so the February contract bar (BZG27) was not cross-checked; the wire settlement is plotted. Brent is about 19% above its pre-war $76 (Feb 27)." },
 ];
 export const brentMonthlyAvgs = [
   { month: "Mar", value: 103.0, src: "EIA" },
@@ -256,6 +257,7 @@ export const wtiWeekly: SeriesPoint[] = [
   { fred: false, date: "2026-12-21", value: 81.94, note: "January settlement at $81.94 (+$0.69, +0.8%, from Dec 18; Rigzone/Reuters wire: 'the less active January contract settled at $81.94'; CNBC market data, Dow Jones Newswires, GazeWire and CTOL concur) — the January contract's FINAL settlement (its last trading day was Dec 21); the series switches to the February contract from Dec 22, which settled at $81.67. Yahoo's January bar (CLF27) closed at $82.02, about $0.08 off the wire, so the wire settlement is plotted." },
   { fred: false, date: "2026-12-22", value: 84.34, note: "February settlement at $84.34 (+$2.67, +3.3%, from the February contract's Dec 21 settlement of $81.67; Bloomberg; the Yahoo CLG27 bar matches) — the series' first February-contract point. The plotted line rises $2.40 from the January contract's final settlement of $81.94 (Dec 21). Oil rose as attacks on tankers near the Strait of Hormuz ramped up (Bloomberg)." },
   { date: "2026-12-23", value: 81.29, note: "February settlement at $81.29 (−$3.05, −3.6%, from Dec 22's $84.34; CNBC market data, Newsquawk; Yahoo's CLG27 bar matches) — more than erasing the prior session's $2.67 gain. Prices fell as Trump's “no immediate plan” remarks on military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. WTI tracks the February contract." },
+  { date: "2026-12-24", value: 80.93, note: "February settlement at $80.93 (−$0.36, −0.4%, from Dec 23's $81.29; DTN Progress Report and The Company Chronicle, citing the NYMEX February delivery; Reuters described the session as oil settling flat) — little changed. Yahoo was rate-limited at this pass, so the CLG27 bar was not cross-checked; the wire settlement is plotted. WTI tracks the February contract." },
 ];
 
 // ---------- US retail gasoline, $/gal — EIA weekly (verified); AAA daily Sep 10–14
@@ -402,6 +404,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-22", value: 3.3506, note: "AAA, Dec 22 — up 1.0¢ from Dec 21's 3.3403, the first rise after eleven straight drops" },
   { date: "2026-12-23", value: 3.3592, note: "AAA, Dec 23 — up 0.9¢ from Dec 22's 3.3506, the second straight rise" },
   { date: "2026-12-24", value: 3.3541, note: "AAA, Dec 24 — down 0.5¢ from Dec 23's 3.3592" },
+  { date: "2026-12-25", value: 3.3492, note: "AAA, Dec 25 — down 0.5¢ from Dec 24's 3.3541" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -523,6 +526,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-22", value: 5.0186, note: "AAA, Dec 22 — down 0.2¢ from Dec 21's 5.0203, the sixteenth straight daily drop; $1.51 below the Sep 22 record" },
   { date: "2026-12-23", value: 5.0046, note: "AAA, Dec 23 — down 1.4¢ from Dec 22's 5.0186, the seventeenth straight daily drop; $1.52 below the Sep 22 record" },
   { date: "2026-12-24", value: 4.9881, note: "AAA, Dec 24 — down 1.6¢ from Dec 23's 5.0046, the eighteenth straight daily drop; $1.54 below the Sep 22 record" },
+  { date: "2026-12-25", value: 4.9726, note: "AAA, Dec 25 — down 1.6¢ from Dec 24's 4.9881, the nineteenth straight daily drop; $1.55 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -589,11 +593,11 @@ export const dieselRiseStreak = (() => {
   return n;
 })();
 export const stats = [
-  { label: "Brent", value: "$90.65", sub: "Dec 23 settlement · February contract · −$3.25 (−3.5%) · first drop after five straight gains, as Trump says there is “no immediate plan” for new strikes and an increase in commercial crude stocks outweighs tanker attacks (CNBC/ICE, Reuters)" },
+  { label: "Brent", value: "$90.80", sub: "Dec 24 settlement · February contract · +$0.15 (+0.2%) · little changed, steadying after the previous day’s 3.5% drop. Trump said there was “no immediate plan” for new strikes, and tanker attacks continued off Oman (CNBC/ICE, Reuters; UKMTO)" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
-  { label: "SPR", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight draw · down 156.0M from pre-war 415.4M · below the May 1982 level of 261.0M (EIA)" },
-  { label: "US distillate stocks", value: "115.0M", sub: "Dec 18 · up 1.7M in a week, a seventh straight build · 3% below year-ago stocks of 118.7M" },
+  { label: "SPR", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight weekly withdrawal · down 156.0M from 415.4M before the war · below the May 1982 level of 261.0M (EIA)" },
+  { label: "US distillate stocks", value: "115.0M", sub: "Dec 18 · up 1.7M in a week, a seventh straight weekly increase · 3% below year-ago stocks of 118.7M" },
 ];
 
 // ---------- SPR, million bbl — EIA weekly ending stocks (verified) ----------
@@ -943,7 +947,7 @@ export const usRefineryUtil2025: UtilPt[] = [
 // overview page, so the Aug runs anchor stands until an edition publishes it.
 export const globalRefining = [
   { name: "Global refining, November", value: "83 mb/d", delta: "up 1.4 mb/d from October as seasonal maintenance ended (OMR, Dec 11)" },
-  { name: "4Q26 runs forecast", value: "82.9 mb/d", delta: "IEA forecast — 1.6 mb/d below a year earlier, as Ukrainian strikes cut Russian runs to a multi-decade low (OMR, Dec 11)" },
+  { name: "Global refining, Q4 2026", value: "82.9 mb/d", delta: "IEA forecast — 1.6 mb/d below a year earlier, as Ukrainian strikes cut Russian refining to a multi-decade low (OMR, Dec 11)" },
   { name: "World supply, November", value: "103.1 mb/d", delta: "down 2.3 mb/d from October — Gulf exports fell to 17.8 mb/d (28% below pre-war) and Russian crude fell 760 kb/d (OMR, Dec 11)" },
 ];
 
@@ -955,7 +959,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UKMTO has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal, a bulk carrier and a tanker in the Strait of Hormuz, and an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac, burning off Djibouti since Dec 16, is still afire with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
+      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UKMTO has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal, a bulk carrier and a tanker in the Strait of Hormuz, and an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac, burning off Djibouti since Dec 16, is still on fire with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
       { item: "The Houthis keep attacking Saudi Arabia, and on Dec 19 declared all Saudi Red Sea ports targets. On Dec 20, the Saudi-led coalition said, a Houthi drone hit the Khazeen gas company in Jeddah; the coalition also blamed the Houthis for a projectile that hit a pier at Jazan port, killing a Filipino worker. Saudi Arabia has not confirmed the group’s other claims.", why: "Watch whether the attacks disrupt flows, and whether Saudi Arabia responds." },
       { item: "Trump and Israel's prime minister, Gadi Eisenkot, met at Mar-a-Lago on Dec 22, their first meeting since Eisenkot took office Dec 10. Afterward Trump said there was “no immediate plan” for new military action against Iran: “We're not looking for anything immediate.” He said a decision could follow if Iran did not “virtually surrender” (IBTimes, Bloomberg). Eisenkot said they agreed to set up a joint strategic working group on Iran and to work together against its unconventional weapons, including chemical arms (Times of Israel, Axios). Hours before the meeting, Trump wrote that he was “very close to closing out Iran” (HNGN).", why: "Watch whether the pause holds. Iran's Revolutionary Guards have promised a “decisive and harsh response” to the Dec 21 US strike in Iraq, and attacks on shipping continue." },
       { item: "Iran has threatened to strike US warships enforcing the naval blockade of its ports. On Dec 14, Supreme National Security Council secretary Mohsen Rezaei said Iran would strike US warships that come too close to Iranian vessels; on Dec 16 an army general said Iran may strike them “in the near future.” No attack on a US warship has been reported.", why: "Watch whether Iran acts on the threat. An attack on a US warship would be a major escalation." },
@@ -964,7 +968,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Dec 30",
     items: [
-      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the SPR at 259.4M barrels — a seventh straight weekly draw (down 3.7M), the lowest of the drawdown and below the May 1982 level; commercial crude rose 0.8M to 423.3M and distillate 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 b/d." },
+      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the SPR at 259.4M barrels, down 3.7M in a seventh straight weekly withdrawal. That's the lowest of the drawdown and below the May 1982 level. Commercial crude rose 0.8M to 423.3M, and distillate (diesel and heating oil) rose 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 b/d." },
     ],
   },
   {
@@ -977,7 +981,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
 
 // ---------- Breaking-points cascade (§11, compressed twice) ----------
 export const cascade = [
-  { date: "Each weekly EIA report (latest: Dec 23, 10:30 a.m. ET)", region: "US distillate", trigger: "US distillate stocks rose 1.7M barrels to 115.0M in the week ending Dec 18, up for a seventh straight week and 3% below year-ago stocks of 118.7M. East Coast (PADD 1) distillate stocks rose 1.2M to 27.5M, still below the year-ago 28.5M. At the four-week average supply rate of 3.8M b/d, national stocks equal about 30 days of use; that is a comparison, not a countdown to empty tanks." },
+  { date: "Each weekly EIA report (latest: Dec 23, 10:30 a.m. ET)", region: "US distillate", trigger: "US stocks of distillate (diesel and heating oil) rose 1.7M barrels to 115.0M in the week ending Dec 18. They've risen for seven straight weeks but are 3% below year-ago stocks of 118.7M. East Coast (PADD 1) distillate stocks rose 1.2M to 27.5M, still below the year-ago 28.5M. At the four-week average supply rate of 3.8M b/d, national stocks equal about 30 days of use. That's a comparison, not a countdown to empty tanks." },
   { date: "Jan 31, 2027", region: "Russia", trigger: "Russia extended the producer diesel export ban through Jan 31, with exceptions for global supplies (TASS, Oct 31). US authorization doesn't remove Russian restrictions. The IEA's October report says limited refinery capacity makes the easing unlikely to materially increase global diesel supplies." },
   { date: "Q2 2027", region: "Europe's oil hubs", trigger: "Diesel and heating oil stocks at the Amsterdam-Rotterdam-Antwerp hub are about 13.4M barrels, up from the May low (Insights Global, Nov 16). Reuters expects the global diesel market to slip into a deficit in Q2 2027 as refinery maintenance cuts output (Nov 27)." },
   { date: "Mar 31, 2027", region: "Air travel", trigger: "Russia's jet-fuel export ban, in force since Jun 1, has been extended by government decree from Dec 1 through Mar 31, 2027 (TASS, Nov 27). The government will also consider in December whether to extend the gasoline export ban beyond Jan 31." },
@@ -993,7 +997,7 @@ export const russiaCapacityAnchors = [
   { date: "2026-08-29", pct: 70, label: ">30% of actual capacity offline (Moscow Times, Aug 29)" },
   { date: "2026-10-04", pct: 49, label: "51% of capacity disabled (UA Defense Ministry, Oct 4 — Khmara; up from >45% Sep 21; not independently verifiable)" },
   { date: "2026-11-15", pct: 45, label: "More than 55% of refining capacity 'neutralized' (Zelensky, Nov 15 address — Kyiv Independent; Ukraine's claim, not independently verifiable)" },
-  { date: "2026-12-08", pct: 50, label: "Nearly half of 930,000 t/d of refining capacity idle since November (Reuters, Dec 8) → ~50% of baseline remaining" },
+  { date: "2026-12-08", pct: 50, label: "Nearly half of 930,000 t/d of refining capacity idle since November (Reuters, Dec 8), leaving ~50% of baseline" },
 ];
 // Spread of estimates (capacity OUT), current as of Dec 8: Zelensky >55% neutralized
 // (Nov 15 address) · Bloomberg ~40% offline (Nov 13 analysis) · Russian Forbes 54%
@@ -1108,7 +1112,7 @@ const russiaStruckRefineries = [
 // not confirmed Ilsky-specific. Repeat strike on the plant already counted
 // Nov 15–18 — the count holds at 22; the window end extends to Dec 18.
 export const russiaSnapshot = [
-  { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11); Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11); Bloomberg puts November output at 8.48M b/d, the lowest since 2003 (Dec 21). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
+  { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11). Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11); Bloomberg puts November output at 8.48M b/d, the lowest since 2003 (Dec 21). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
   { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
 ];
@@ -1153,8 +1157,8 @@ export const recessionOdds = [
 ];
 
 export const ratesStats = [
-  { label: "Fed's target rate, Dec 9", value: "4.00–4.25%", sub: "Hiked a quarter point by a 12-to-0 vote — the second hike of 2026 (Sep 16 was the first; Oct 28 was a 10-to-2 hold) · statement: 'Inflation remains elevated. … The Committee will deliver price stability.' · dot-plot median: 4.6% by end-2027 (Sep: 4.1%) — two more quarter-point hikes" },
-  { label: "November consumer prices (BLS, Dec 10)", value: "3.7% YoY", sub: "−0.1% for the month (seasonally adjusted) — the first monthly decline since June, on gasoline falling 8.6% · core +0.2% for the month, 2.9% YoY · energy +13.9% annually · the October annual rate is still unpublished (October 2025 data missing)" },
+  { label: "Fed's target rate, Dec 9", value: "4.00–4.25%", sub: "Raised a quarter point by a 12-to-0 vote, the second hike of 2026 (Sep 16 was the first; the Oct 28 vote was 10-to-2 to hold) · statement: 'Inflation remains elevated. … The Committee will deliver price stability.' · Fed officials’ median projection: 4.6% by end-2027 (Sep: 4.1%), or two more quarter-point hikes" },
+  { label: "November consumer prices (BLS, Dec 10)", value: "3.7% YoY", sub: "−0.1% for the month (seasonally adjusted), the first monthly decline since June, as gasoline fell 8.6% · core +0.2% for the month, +2.9% from a year earlier · energy +13.9% from a year earlier · the October annual rate is still unpublished (October 2025 data missing)" },
 ];
 
 export const foodStats = [
@@ -1925,6 +1929,7 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 266, type: "attack", date: "2026-12-23" },
   { num: 267, type: "attack", date: "2026-12-24" },
   { num: 268, type: "attack", date: "2026-12-24" },
+  { num: 269, type: "attack", date: "2026-12-24" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1935,7 +1940,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-24";
+export const ukmtoCoverageEnd = "2026-12-25";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.
