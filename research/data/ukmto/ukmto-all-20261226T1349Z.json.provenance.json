@@ -1,0 +1,12 @@
+{
+  "source": "UKMTO plain-JSON API (PRIMARY)",
+  "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "retrieved_utc": "2026-12-26T13:49Z",
+  "retrieved_local": "2026-12-26 06:49 MST",
+  "method": "curl with Referer=https://www.ukmto.org/recent-incidents + Origin=https://www.ukmto.org",
+  "record_count": 264,
+  "sequential_range": "#1-#270 (+ re-slots/duplicates reconciled by ukmto-fetch.mjs; the script counted 258 sequential entries)",
+  "sha256": "7d287f11bf35d1d6bd5658918c25bbc9f1ccb6d7f13aa32b34df308ae5bc5352",
+  "new_this_pass": "#270 (attack, 2026-12-25T14:58Z, tanker struck by unknown projectile 66NM NE Al Jubail Saudi Arabia, fire extinguished, all crew safe, no environmental impact, Northern Arabian Gulf, vesselType Tanker)",
+  "note": "Raw payload archived per skill rule (pass with new entries). ukmto-fetch.mjs --apply already appended #270 to crisis.ts + advanced coverageEnd to 2026-12-26 + updated the identities sidecar (261 records tracked)."
+}

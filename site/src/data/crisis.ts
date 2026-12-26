@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-24";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-25";
+export const PASS_DATE = "2026-12-26";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -405,6 +405,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-23", value: 3.3592, note: "AAA, Dec 23 — up 0.9¢ from Dec 22's 3.3506, the second straight rise" },
   { date: "2026-12-24", value: 3.3541, note: "AAA, Dec 24 — down 0.5¢ from Dec 23's 3.3592" },
   { date: "2026-12-25", value: 3.3492, note: "AAA, Dec 25 — down 0.5¢ from Dec 24's 3.3541" },
+  { date: "2026-12-26", value: 3.3508, note: "AAA, Dec 26 — up 0.2¢ from Dec 25's 3.3492, the first rise after two straight drops" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -527,6 +528,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-23", value: 5.0046, note: "AAA, Dec 23 — down 1.4¢ from Dec 22's 5.0186, the seventeenth straight daily drop; $1.52 below the Sep 22 record" },
   { date: "2026-12-24", value: 4.9881, note: "AAA, Dec 24 — down 1.6¢ from Dec 23's 5.0046, the eighteenth straight daily drop; $1.54 below the Sep 22 record" },
   { date: "2026-12-25", value: 4.9726, note: "AAA, Dec 25 — down 1.6¢ from Dec 24's 4.9881, the nineteenth straight daily drop; $1.55 below the Sep 22 record" },
+  { date: "2026-12-26", value: 4.9497, note: "AAA, Dec 26 — down 2.3¢ from Dec 25's 4.9726, the twentieth straight daily drop; $1.58 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -596,8 +598,8 @@ export const stats = [
   { label: "Brent", value: "$90.80", sub: "Dec 24 settlement · February contract · +$0.15 (+0.2%) · little changed, steadying after the previous day’s 3.5% drop. Trump said there was “no immediate plan” for new strikes, and tanker attacks continued off Oman (CNBC/ICE, Reuters; UKMTO)" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
-  { label: "SPR", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight weekly withdrawal · down 156.0M from 415.4M before the war · below the May 1982 level of 261.0M (EIA)" },
-  { label: "US distillate stocks", value: "115.0M", sub: "Dec 18 · up 1.7M in a week, a seventh straight weekly increase · 3% below year-ago stocks of 118.7M" },
+  { label: "US emergency oil reserve (SPR)", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight weekly withdrawal · down 156.0M from 415.4M before the war · below the May 1982 level of 261.0M (EIA)" },
+  { label: "US distillate stocks", value: "115.0M", sub: "Diesel and heating oil · Dec 18 · up 1.7M in a week, a seventh straight weekly increase · 3% below year-ago stocks of 118.7M" },
 ];
 
 // ---------- SPR, million bbl — EIA weekly ending stocks (verified) ----------
@@ -959,7 +961,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UKMTO has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal, a bulk carrier and a tanker in the Strait of Hormuz, and an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac, burning off Djibouti since Dec 16, is still on fire with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
+      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UK Maritime Trade Operations (UKMTO) has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal, a bulk carrier and a tanker in the Strait of Hormuz, and an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac, burning off Djibouti since Dec 16, is still on fire with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
       { item: "The Houthis keep attacking Saudi Arabia, and on Dec 19 declared all Saudi Red Sea ports targets. On Dec 20, the Saudi-led coalition said, a Houthi drone hit the Khazeen gas company in Jeddah; the coalition also blamed the Houthis for a projectile that hit a pier at Jazan port, killing a Filipino worker. Saudi Arabia has not confirmed the group’s other claims.", why: "Watch whether the attacks disrupt flows, and whether Saudi Arabia responds." },
       { item: "Trump and Israel's prime minister, Gadi Eisenkot, met at Mar-a-Lago on Dec 22, their first meeting since Eisenkot took office Dec 10. Afterward Trump said there was “no immediate plan” for new military action against Iran: “We're not looking for anything immediate.” He said a decision could follow if Iran did not “virtually surrender” (IBTimes, Bloomberg). Eisenkot said they agreed to set up a joint strategic working group on Iran and to work together against its unconventional weapons, including chemical arms (Times of Israel, Axios). Hours before the meeting, Trump wrote that he was “very close to closing out Iran” (HNGN).", why: "Watch whether the pause holds. Iran's Revolutionary Guards have promised a “decisive and harsh response” to the Dec 21 US strike in Iraq, and attacks on shipping continue." },
       { item: "Iran has threatened to strike US warships enforcing the naval blockade of its ports. On Dec 14, Supreme National Security Council secretary Mohsen Rezaei said Iran would strike US warships that come too close to Iranian vessels; on Dec 16 an army general said Iran may strike them “in the near future.” No attack on a US warship has been reported.", why: "Watch whether Iran acts on the threat. An attack on a US warship would be a major escalation." },
@@ -968,7 +970,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Dec 30",
     items: [
-      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the SPR at 259.4M barrels, down 3.7M in a seventh straight weekly withdrawal. That's the lowest of the drawdown and below the May 1982 level. Commercial crude rose 0.8M to 423.3M, and distillate (diesel and heating oil) rose 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 b/d." },
+      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the Strategic Petroleum Reserve (SPR) at 259.4M barrels, down 3.7M in a seventh straight weekly withdrawal. That's the lowest of the drawdown and below the May 1982 level. Commercial crude rose 0.8M to 423.3M, and distillate (diesel and heating oil) rose 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 barrels a day." },
     ],
   },
   {
@@ -995,9 +997,9 @@ export const russiaCapacityAnchors = [
   { date: "2025-08-01", pct: 100, label: "strikes begin (Aug 2025)" },
   { date: "2026-04-15", pct: 75, label: "~25% of capacity lost (mid-April)" },
   { date: "2026-08-29", pct: 70, label: ">30% of actual capacity offline (Moscow Times, Aug 29)" },
-  { date: "2026-10-04", pct: 49, label: "51% of capacity disabled (UA Defense Ministry, Oct 4 — Khmara; up from >45% Sep 21; not independently verifiable)" },
+  { date: "2026-10-04", pct: 49, label: "51% of capacity disabled (Ukraine's Defense Ministry, Oct 4 — Khmara; up from >45% Sep 21; not independently verifiable)" },
   { date: "2026-11-15", pct: 45, label: "More than 55% of refining capacity 'neutralized' (Zelensky, Nov 15 address — Kyiv Independent; Ukraine's claim, not independently verifiable)" },
-  { date: "2026-12-08", pct: 50, label: "Nearly half of 930,000 t/d of refining capacity idle since November (Reuters, Dec 8), leaving ~50% of baseline" },
+  { date: "2026-12-08", pct: 50, label: "Nearly half of 930,000 tonnes a day of refining capacity idle since November (Reuters, Dec 8), leaving ~50% of baseline" },
 ];
 // Spread of estimates (capacity OUT), current as of Dec 8: Zelensky >55% neutralized
 // (Nov 15 address) · Bloomberg ~40% offline (Nov 13 analysis) · Russian Forbes 54%
@@ -1112,7 +1114,7 @@ const russiaStruckRefineries = [
 // not confirmed Ilsky-specific. Repeat strike on the plant already counted
 // Nov 15–18 — the count holds at 22; the window end extends to Dec 18.
 export const russiaSnapshot = [
-  { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11). Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11); Bloomberg puts November output at 8.48M b/d, the lowest since 2003 (Dec 21). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
+  { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity (the first stage of refining) was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11). Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11); Bloomberg puts November output at 8.48M b/d, the lowest since 2003 (Dec 21). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
   { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
 ];
@@ -1121,7 +1123,7 @@ export const russiaBanCascade = [
   { date: "Jan 31, 2027", what: "diesel, marine-fuel and gasoil exports by producers, with exceptions tied to the US diesel deal (TASS, Moscow Times)" },
   { date: "Jan 31, 2027", what: "gasoline exports and diesel exports by non-producers; an extension is due for review in December (Novak, Nov 25)" },
   { date: "Mar 31, 2027", what: "jet fuel exports (government decree, Nov 27)" },
-  { date: "Apr 30, 2027", what: "LPG exports by non-producers (government, Dec 15; Interfax via OilPrice)" },
+  { date: "Apr 30, 2027", what: "liquefied petroleum gas (LPG) exports by non-producers (government, Dec 15; Interfax via OilPrice)" },
 ];
 
 // ---------- Second-order effects (recession / rates / food — report macro channel + §11B) ----------
@@ -1425,6 +1427,7 @@ export const treasury10y: Y10Pt[] = [
   { date: "2026-12-21", value: 5.010, note: "session close (Yahoo ^TNX; O 5.007 / H 5.032 / L 5.001 / C 5.010) · first close above 5% since Dec 8 (5.004), ending the eight-session streak below it — up about 3.1bp on the day (Dec 18 close 4.979); the session traded above 5% throughout (low 5.001). (The Fed’s H.15 constant-maturity value for Dec 21 is not yet posted)" },
   { date: "2026-12-22", value: 5.011, note: "session close (Yahoo ^TNX; O 5.022 / H 5.028 / L 5.003 / C 5.011) · second straight close above 5% — little changed on the day (Dec 21 close 5.010), the session ranging 5.003–5.028 and staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 22 is not yet posted)" },
   { date: "2026-12-23", value: 5.028, note: "session close (Yahoo ^TNX; O 5.022 / H 5.042 / L 5.011 / C 5.028) · third straight close above 5% — up about 1.7bp on the day (Dec 22 close 5.011), the highest close of the streak. (The Fed’s H.15 constant-maturity value for Dec 23 is not yet posted)" },
+  { date: "2026-12-24", value: 5.028, note: "session close (Yahoo ^TNX; O 5.028 / H 5.036 / L 5.018 / C 5.028) · fourth straight close above 5% — unchanged on the day (Dec 23 close 5.028), the session ranging 5.018–5.036 and staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 24 is not yet posted)" },
 ];
 export const treasuryPreWar = 3.97; // week of Feb 27, before the closure
 export const treasuryTestLevel = 4.8; // "the high reached in January 2025" — the level strategists watch (CNBC, Sep 7)
@@ -1930,6 +1933,7 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 267, type: "attack", date: "2026-12-24" },
   { num: 268, type: "attack", date: "2026-12-24" },
   { num: 269, type: "attack", date: "2026-12-24" },
+  { num: 270, type: "attack", date: "2026-12-25" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1940,7 +1944,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-25";
+export const ukmtoCoverageEnd = "2026-12-26";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

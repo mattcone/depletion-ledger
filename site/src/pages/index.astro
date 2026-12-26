@@ -694,7 +694,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               <canvas id="gasTtfChart" role="img" aria-label="European gas benchmark TTF, 2026: the Dec 18 weekly price was about $22.50 per MMBtu for January delivery, down from about $23.70 on Dec 11, and about 105% above the pre-closure reference of $10.99. Source: Global LNG Hub, Dec 21; Global LNG Hub, Dec 14; PricePedia, Nov 30. The chart mixes weekly futures averages, assessments and market quotes; contracts and delivery periods differ. Filled and hollow dots distinguish these sources."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              TTF is Europe’s gas benchmark. Global LNG Hub’s Dec 21 weekly update put TTF for January delivery at
+              TTF is Europe’s benchmark price for natural gas. It’s shown here in dollars per
+              million British thermal units (MMBtu), a measure of energy. Global LNG Hub’s Dec 21 weekly update put TTF for January delivery at
               $22.50 per MMBtu on Dec 18, down from $23.70 on Dec 11. Mild weather, more renewable
               power and weak LNG demand in Asia pushed prices down. An attack on a Qatari LNG carrier
               in the Strait of Hormuz on Dec 15 and unplanned maintenance at Norway’s Dvalin gas field
@@ -715,7 +716,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               <canvas id="gasJkmChart" role="img" aria-label="Asian LNG benchmark JKM, 2026: the Dec 18 assessment was about $20.80 per MMBtu for February delivery (the assessment switched to February on Dec 16), down from about $23.80 on Dec 11, and about 95% above the pre-closure reference of $10.66. Source: Global LNG Hub, Dec 21; PricePedia, Nov 30; JOGMEC, Nov 16. Filled dots are weekly futures averages; hollow dots are assessments and market quotes. Contracts and delivery periods differ."></canvas>
             </div>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-              JKM tracks liquefied natural gas (LNG) delivered to Asia. Global LNG Hub’s Dec 21 weekly update put JKM for February delivery just under $21 per MMBtu on Dec 18 (plotted at $20.80). That’s down from just under $24 for January delivery on Dec 11. The assessment switched to February delivery on Dec 16. Weak demand, ample stocks and a mild-winter forecast pulled prices down, and fewer ships crossing the Strait of Hormuz lifted them on Dec 18 (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
+              JKM is a benchmark price for liquefied natural gas (LNG) delivered to Asia. LNG is natural gas that’s been cooled into a liquid so ships can carry it. Global LNG Hub’s Dec 21 weekly update put JKM for February delivery just under $21 per MMBtu on Dec 18 (plotted at $20.80). That’s down from just under $24 for January delivery on Dec 11. The assessment switched to February delivery on Dec 16. Weak demand, ample stocks and a mild-winter forecast pulled prices down, and fewer ships crossing the Strait of Hormuz lifted them on Dec 18 (<a href="https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/" class="underline decoration-rule underline-offset-2 hover:text-ink">Global LNG Hub</a>).
             </p>
           </div>
         </div>
@@ -739,9 +740,13 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             reported on a cargo vessel completing an outbound Hormuz transit (UKMTO).
           </p>
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
-            Brent combines selected observations and monthly averages; gray WTI combines
-            weekly spot prices with recent futures closes. Hollow dots mark rounded estimates.
-            Earlier contract switches affect comparisons. December Brent's final settlement
+            The Brent line combines selected observations and monthly averages. The gray line
+            shows WTI, the main US crude oil benchmark, and combines weekly spot prices with recent
+            futures closes. Hollow dots mark rounded estimates.
+          </p>
+          <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
+            Futures contracts expire, so each line has to switch from one contract to the next.
+            Earlier switches affect comparisons between dates. December Brent's final settlement
             was $117.64 on Oct 30; the November points use January Brent. That contract
             expired on Nov 30, and the Brent series has tracked the February contract since
             then. December WTI was the front-month contract (the one closest to expiring)
@@ -761,7 +766,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
             This chart subtracts the price of WTI crude oil from the retail price of fuel, both in
             dollars per barrel. The gap includes refining, transportation, and retailing costs.
-            It helps explain why prices at the pump can keep rising even when crude gets cheaper. The diesel gap peaked at $181.8 a barrel on Sep 23 and had
+            It helps explain why prices at the pump can keep rising even when crude gets cheaper.
+          </p>
+          <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
+            The diesel gap peaked at $181.8 a barrel on Sep 23 and had
             eased to ${dieCrackLast.value.toFixed(1)} by {shortDate(dieCrackLast.date)} — still about {(dieCrackLast.value / 89).toFixed(1)} times January's $89.
             The gasoline gap was ${gasCrackLast.value.toFixed(1)} on {shortDate(gasCrackLast.date)}, up from about $59 in January.
             The gaps can narrow when crude prices rise faster than pump prices, as they did on Sep 10.
@@ -769,8 +777,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="mt-2 text-[12px] leading-relaxed text-faint">
             The switch to a cheaper WTI contract on Oct 20 mechanically widens these gaps.
             Readings without a same-day WTI price use the nearest trading day’s price within
-            1–3 days; missing prices aren’t estimated. The EIA's official <em>crack spread</em> uses wholesale
-            fuel prices, so these values differ.
+            1–3 days; missing prices aren’t estimated. The EIA's official <em>crack spread</em>, another
+            measure of the gap between fuel and crude prices, uses wholesale fuel prices, so these
+            values differ.
           </p>
         </div>
       </div>
@@ -782,8 +791,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <h2 class="text-2xl font-bold tracking-tight">Supply</h2>
           <p class="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink/70">
             When the world uses more oil than it produces, the difference comes out of storage.
-            These charts show the reported record of changes in stored oil since the war began
-            and how much oil remains in the US emergency reserve.
+            These charts show the reported changes in stored oil since the war began and how much
+            oil is left in the US emergency reserve.
           </p>
         </div>
 
@@ -802,9 +811,12 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink/80">
             Before the war, the world produced about 4 million more barrels of oil per day than it
             used. Since the war began, it has used stored oil to cover the shortfall in most
-            months. The EIA's Dec 8 estimates show the world roughly in balance in July and stocks
-            building in October (2.8 million barrels per day) and November (0.7).
-            The IEA's Dec 11 report says world supply fell 2.3 million barrels per day in
+            months. The US Energy Information Administration's (EIA) Dec 8 estimates show the world
+            roughly in balance in July and stocks growing in October (2.8 million barrels per day)
+            and November (0.7).
+          </p>
+          <p class="mt-3 max-w-prose text-sm leading-relaxed text-ink/80">
+            The International Energy Agency's (IEA) Dec 11 report says world supply fell 2.3 million barrels per day in
             November, to 103.1 million, and expects it to average 5 million less in 2026 than
             in 2025. Gulf exports fell by nearly 1 million barrels per day in November, to 17.8
             million, 28% below pre-war levels.
@@ -915,7 +927,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           estimates plus forecasts from December. Dotted: the recent trend, repeating the
           June–August average monthly change ({ wsPersMonthlyStr } million barrels a month).
           All lines combine crude oil and refined fuels. Transfers from government reserves
-          to commercial stocks do not reduce the combined total.
+          to commercial stocks don't reduce the combined total.
         </p>
 
         <!-- Oct 21, 2026: the "Likely outcomes" (corridor odds) section was removed from
@@ -929,7 +941,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         </div>
         <div class="mb-6 max-w-[65ch] text-[13px]">
           <p class="text-[13px] leading-relaxed text-ink/80">
-            Commercial crude stocks exclude the Strategic Petroleum Reserve (SPR). They rose 0.8 million barrels to 423.3 million
+            Commercial crude stocks are the oil held by companies. They don't include the
+            government's Strategic Petroleum Reserve (SPR). They rose 0.8 million barrels to 423.3 million
             in the week ending Dec 18, after falling the week before. They're 0.4% below
             year-ago stocks (EIA). Moving oil
             from the SPR to commercial storage leaves their combined total unchanged.
@@ -953,7 +966,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             the war began. In the week ending Dec 18 it held 259.4 million, down 3.7 million, its
             seventh straight weekly withdrawal. It peaked at 727 million in 2009 and
             is now below the May 1982 month-end level of 261.0 million (EIA monthly data).
-            SPR releases help offset supplies that cannot leave the Gulf.
+            SPR releases help offset supplies that can't leave the Gulf.
           </p>
           <div>
             <h3 class="flex items-center gap-2 text-[13px] font-bold leading-relaxed text-ink/70">
@@ -977,9 +990,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p id="sprChartAssumptions" class="mt-1.5 text-[13px] leading-relaxed text-ink/70">
               SPR stocks fell 3.7 million barrels in the week ending Dec 18, about 520,000
               barrels a day (EIA's reported pace), after a 4.0 million drop the week before. From Sep 11
-              through Oct 30, weekly withdrawals had stayed under 1 million barrels. DOE's September offering scheduled deliveries for
+              through Oct 30, weekly withdrawals had stayed under 1 million barrels. The Department of Energy's (DOE) September offering scheduled deliveries for
               November–December. On Oct 16, <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://boereport.com/2026/10/16/us-solicits-exchange-of-up-to-17-million-barrels-of-oil-from-strategic-reserve/">DOE sought bids</a> to exchange up to
-              17 million barrels. This request does not confirm the earlier awards of
+              17 million barrels. This request doesn't confirm the earlier awards of
               20–25 million barrels <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2890203-us-awards-up-to-25mn-bl-spr-crude-sources">reported by Argus</a>, citing sources, on Oct 13.
               Separately, <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://www.energy.gov/articles/energy-department-authorizes-strategic-petroleum-reserve-exchange-address-supply">DOE authorized</a> hurricane-related
               exchanges of up to 4 million barrels on Oct 10, including
@@ -1125,9 +1138,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             The war has cut supplies of the medium-sour oil those plants were built to use.
             The IEA's September report put lost Gulf production at more than {cqBrk.volume_mb_d} million
             barrels a day (August 2026). Several of the Gulf's main export grades sit in this
-            chart's medium-sour band (26–35° API): Arab Light (32.8°), Arab Medium (30.2°) and
-            Basrah Medium (27.9°, Iraq's largest export grade since 2021). The IEA does not break
-            the shut-in down by grade, so how the loss splits across the bands is not known.
+            chart's medium-sour band (26–35° API, a density scale where higher numbers mean lighter
+            oil): Arab Light (32.8°), Arab Medium (30.2°) and
+            Basrah Medium (27.9°, Iraq's largest export grade since 2021). The IEA doesn't break
+            the lost production down by grade, so we don't know how the loss splits across the bands.
             The production data ends in 2024; the annotation above the 2024 column shows the loss
             reported in 2026, across all grades.
           </p>
@@ -1236,7 +1250,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
         <div class="mt-12 grid gap-10 lg:grid-cols-3">
           <div class="lg:col-span-2">
             <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 class="text-xl font-bold tracking-tight">{refineryStreak > 0 ? `US refineries ran below 95% of capacity ${refineryStreak === 1 ? "for a week" : `for a ${ordinal(refineryStreak)} straight week`}` : "US refineries back above 95% of capacity"}</h2>
+              <h2 class="text-xl font-bold tracking-tight">{refineryStreak > 0 ? `US refineries ran below 95% of capacity ${refineryStreak === 1 ? "for a week" : `for a ${ordinal(refineryStreak)} straight week`}` : "US refineries are back above 95% of capacity"}</h2>
               <p class="font-mono text-[11px] text-faint">Share of available refinery capacity in use, weekly.</p>
             </div>
             <p class="mb-4 text-[13px] leading-relaxed text-ink/70">
@@ -1361,6 +1375,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               same size in the fourth quarter compared with a year earlier. It also expects a 2.2 million barrel per day recovery in 2027,
               led by petrochemical feedstock demand. The losses are concentrated in fuels such
               as diesel and in raw materials used to make chemicals, especially in Asia.
+            </p>
+            <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               OPEC expects a different result: demand growth of 0.4 million barrels per day in
               2026. That's a difference of 3.1 million between the two forecasts.
             </p>
@@ -1372,7 +1388,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           </div>
           <div>
             <h3 class="text-lg font-bold tracking-tight">Where oil use fell in July</h3>
-            <p class="mt-2 text-[13px] leading-relaxed text-faint">Million b/d, July 2026 vs July 2025 — same table.</p>
+            <p class="mt-2 text-[13px] leading-relaxed text-faint">Million barrels a day, July 2026 vs July 2025, from the same EIA table.</p>
             <div class="mt-4 border border-rule rounded-md">
               {demandDecline.map((r, i) => (
                 <div class={`px-4 py-3 ${i > 0 ? "border-t border-rule/70" : ""} ${r.sub ? "bg-[#f2f1ec]/70" : ""}`}>
@@ -1394,7 +1410,10 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               These estimates, published between June and December 2026, put the chance of a US
               recession at 16% to 50%, with different forecast windows. Goldman Sachs raised its estimate to 20%
               on Dec 14, from the 15% it had held since Jun 26, and cut its 2027 growth
-              forecast to 2.0%. <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a> priced its recession contract at about 32% on Dec 19. It runs through the end of 2027
+              forecast to 2.0%.
+            </p>
+            <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
+              <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a>, a prediction market where people trade on the outcomes of events, priced its recession contract at about 32% on Dec 19. It runs through the end of 2027
               and resolves on either two consecutive quarters of falling real GDP or a recession
               announcement by the National Bureau of Economic Research. Its window and rules differ from the forecasts above.
             </p>
@@ -1406,10 +1425,14 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <h3 class="text-lg font-bold tracking-tight">The Fed raised rates on Dec 9</h3>
             <p class="mt-2 max-w-prose text-[13px] leading-relaxed text-faint">
               The Federal Reserve can cut interest rates to help a slowing economy, but inflation
-              makes that harder when prices are still rising too quickly. October producer prices rose 6.3% from a year
+              makes that harder when prices are still rising too quickly. October producer prices, which measure what
+              businesses receive for their goods and services, rose 6.3% from a year
               earlier, matching September’s rise as the largest since December 2022. Prices excluding food, energy and trade services were up 4.9%.
+            </p>
+            <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
               Consumer prices fell 0.1% in November, their first monthly drop since June. They were up 3.7%
-              from a year earlier, with core inflation at 2.9%. BLS still couldn't publish October's
+              from a year earlier, with core inflation, which excludes food and energy, at 2.9%. The
+              Bureau of Labor Statistics (BLS) still couldn't publish October's
               annual rate because October 2025 data were unavailable during last year's shutdown.
             </p>
             <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
@@ -1433,7 +1456,8 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             </div>
             <p class="mt-4 text-[13px] leading-relaxed text-ink/80">
               The European Central Bank says Germany and Italy could both be in a technical
-              recession by the end of 2026 if the conflict continues.
+              recession (two straight quarters of falling economic output) by the end of 2026 if the
+              conflict continues.
             </p>
           </div>
         </div>
@@ -2345,7 +2369,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
                   label: (ctx) => {
                     if (ctx.datasetIndex !== 0) return "";
                     const r = byName[String(ctx.raw.y)];
-                    const horizon = r?.name === "Polymarket (by end-2027)" ? "US recession by end-2027" : "12-mo US recession";
+                    const horizon = r?.name === "Polymarket (by end-2027)" ? "US recession by end-2027" : "US recession within 12 months";
                     return r ? ` ${r.pct}% — ${horizon}${r.tip ? " · " + r.tip : ""}` : "";
                   },
                 },
