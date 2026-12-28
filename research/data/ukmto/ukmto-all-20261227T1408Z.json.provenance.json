@@ -1,0 +1,12 @@
+{
+  "source": "UKMTO plain-JSON API (PRIMARY)",
+  "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "retrieved_utc": "2026-12-27T14:08Z",
+  "retrieved_local": "2026-12-27 07:08 MST",
+  "method": "curl with Referer=https://www.ukmto.org/recent-incidents + Origin=https://www.ukmto.org",
+  "record_count": 266,
+  "sequential_range": "#1-#272 (+ re-slots/duplicates reconciled by ukmto-fetch.mjs; the script counted 260 sequential entries)",
+  "sha256": "8e346fd3e3f3b7ce0a9b0f93541d6e01029d3ccffaa253d1ba3b8d3e1ece7065",
+  "new_this_pass": "#271 (attack; incident 2026-12-26T22:45Z per GlobalSecurity's Dec 27 edition — the API utcDateOfIncident 2026-12-27T07:33Z is a registration-time placeholder and the API text carries no incident time; a tanker 69NM NE of Al Jubail, Central Arabian Gulf, per UKMTO's report text (\"the Master of the Tanker reported...\"); the API's vesselType field says Cargo; engine room hit, fire on the upper deck, crew safe, reported by the ship's master) + #272 (attack; incident 2026-12-25T19:18Z per GlobalSecurity's Dec 27 edition — the API utcDateOfIncident 2026-12-27T08:02Z is a registration-time placeholder; a tanker in the Strait of Hormuz, 26.38N 56.45E; UKMTO's text explicitly calls it a \"time late report\"; the Dec 26 edition did not include it)",
+  "note": "Raw payload archived per skill rule (pass with new entries). ukmto-fetch.mjs --apply appended #271/#272 to crisis.ts + advanced coverageEnd to 2026-12-27 + updated the identities sidecar (263 records tracked). Both API utcDateOfIncident values are registration-time placeholders (as with #228/#249/#250); the rows were corrected to the GlobalSecurity-reported incident dates (2026-12-26 / 2026-12-25) per incident-date-over-registration policy, and RECONCILED_DATES in ukmto-fetch.mjs carries both pairs. The timestamp gap alone is not the proof (#269/#270 carry similar gaps yet keep their API dates). Warning PDFs are Cloudflare-gated from this box and were not read; incident times are from GlobalSecurity's Dec 27 edition (the API text carries none)."
+}

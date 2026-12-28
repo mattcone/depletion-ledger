@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-24";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-26";
+export const PASS_DATE = "2026-12-27";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -406,6 +406,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-24", value: 3.3541, note: "AAA, Dec 24 — down 0.5¢ from Dec 23's 3.3592" },
   { date: "2026-12-25", value: 3.3492, note: "AAA, Dec 25 — down 0.5¢ from Dec 24's 3.3541" },
   { date: "2026-12-26", value: 3.3508, note: "AAA, Dec 26 — up 0.2¢ from Dec 25's 3.3492, the first rise after two straight drops" },
+  { date: "2026-12-27", value: 3.3413, note: "AAA, Dec 27 — down 1.0¢ from Dec 26's 3.3508" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -529,6 +530,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-24", value: 4.9881, note: "AAA, Dec 24 — down 1.6¢ from Dec 23's 5.0046, the eighteenth straight daily drop; $1.54 below the Sep 22 record" },
   { date: "2026-12-25", value: 4.9726, note: "AAA, Dec 25 — down 1.6¢ from Dec 24's 4.9881, the nineteenth straight daily drop; $1.55 below the Sep 22 record" },
   { date: "2026-12-26", value: 4.9497, note: "AAA, Dec 26 — down 2.3¢ from Dec 25's 4.9726, the twentieth straight daily drop; $1.58 below the Sep 22 record" },
+  { date: "2026-12-27", value: 4.9121, note: "AAA, Dec 27 — down 3.8¢ from Dec 26's 4.9497, the twenty-first straight daily drop; $1.62 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -1743,6 +1745,29 @@ export const wtiNonFred = wtiWeekly.filter((p) => !p.fred).map((p) => p.date);
 // Dec 17 20:06, is the update's registration time); RECONCILED_DATES carries
 // the pair. Tanker-loss model input: back to 1 — no confirmed loss (the RITI
 // precedent above: a burning vessel stays at 1 until a sinking is confirmed).
+// #271/#272 (Dec 27 fetch): #272 is explicitly a "time late report" (UKMTO's
+// text); for both, the API's utcDateOfIncident (#271 2026-12-27T07:33Z,
+// #272 2026-12-27T08:02Z) is a registration-time placeholder — as with
+// #228/#249/#250 — not the incident date. The API text carries no incident
+// time; the warning PDFs are Cloudflare-gated from this box and were not
+// read. The incident times come from GlobalSecurity's Dec 27 edition: #271
+// struck 2245 GMT Dec 26 — a tanker 69NM NE of Al Jubail per UKMTO's report
+// text ("the Master of the Tanker reported..."; the API's vesselType field
+// says "Cargo"), engine room hit, fire on the upper deck, crew safe,
+// reported by the ship's master; #272 struck 1918 GMT Dec 25 — a tanker in
+// the Strait of Hormuz (26.38N 56.45E), the late report the Dec 26 edition
+// did not include; its time is close to Iran's navy's Dec 25 mine claims
+// (1810-1915 GMT) but the master reported a projectile and the ship
+// continued, and whether the two describe one event could not be
+// established. (The timestamp gap alone is not the proof — #269/#270 carry
+// similar gaps yet keep their API dates; the correction rests on the
+// reported incident times.) Incident-date-over-
+// registration policy applies (same pattern as #166–#169, #189, #192–#196,
+// #228, #249/#250): the rows stand at 2026-12-26 (#271) and 2026-12-25
+// (#272). RECONCILED_DATES in ukmto-fetch.mjs carries both pairs so the next
+// fetch does not re-flag them. No confirmed sinking in either — the
+// tanker-loss model input stays 1. Payload:
+// research/data/ukmto/ukmto-all-20261227T*.json.
 export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempted boarding" | "illegal boarding" | "advisory" | "suspicious activity"; date: string }[] = [
   { num: 77, type: "illegal boarding", date: "2026-07-01" },
   { num: 78, type: "suspicious activity", date: "2026-07-01" },
@@ -1934,6 +1959,8 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 268, type: "attack", date: "2026-12-24" },
   { num: 269, type: "attack", date: "2026-12-24" },
   { num: 270, type: "attack", date: "2026-12-25" },
+  { num: 271, type: "attack", date: "2026-12-26" },
+  { num: 272, type: "attack", date: "2026-12-25" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1944,7 +1971,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-26";
+export const ukmtoCoverageEnd = "2026-12-27";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

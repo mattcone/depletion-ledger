@@ -134,6 +134,18 @@ const RECONCILED_DATES = {
   // research/data/ukmto/ukmto-all-20261218T*.json.
   249: { local: "2026-12-16", apiPlaceholder: "2026-12-17" },
   250: { local: "2026-12-16", apiPlaceholder: "2026-12-17" },
+  // #271/#272 (Dec 27): for both, the API's utcDateOfIncident
+  // (2026-12-27T07:33Z / 08:02Z) is a registration-time placeholder — as with
+  // #228/#249/#250 — not the incident date. The API text carries no incident
+  // time; the incident times come from GlobalSecurity's Dec 27 edition (the
+  // warning PDFs are Cloudflare-gated from this box and were not read): #271
+  // struck 2245 GMT Dec 26 (a tanker 69NM NE of Al Jubail per UKMTO's report
+  // text), #272 struck 1918 GMT Dec 25 (a tanker in the Strait of Hormuz;
+  // UKMTO's text explicitly calls it a "time late report").
+  // Incident-date-over-registration (see the crisis.ts comment block; payload
+  // research/data/ukmto/ukmto-all-20261227T*.json).
+  271: { local: "2026-12-26", apiPlaceholder: "2026-12-27" },
+  272: { local: "2026-12-25", apiPlaceholder: "2026-12-27" },
 };
 // Identity sidecar: sitecoreId -> { canonical, warningNumber, firstSeen,
 // lastSeen, aliases? }. The record's stable identity is its sitecoreId (and
