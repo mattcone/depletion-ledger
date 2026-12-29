@@ -180,7 +180,7 @@ const wbPostWarClause = wbAllNeg
     `ending in net withdrawal of ${Math.abs(wbLast.value).toFixed(1)} in ${wbMonthName(wbLast.date)}. `
   : wbNegs.length === 0
   ? `then a surplus every month after the war began on February 28 — ending in a surplus of ${wbLast.value.toFixed(1)} in ${wbMonthName(wbLast.date)}. `
-  : `then, after the war began on February 28, withdrawal and surplus months mixed — ` +
+  : `then, after the war began on February 28, a mix of withdrawal and surplus months — ` +
     `${Math.abs(wbWorst.value).toFixed(1)} in ${wbMonthName(wbWorst.date)}, the worst month, ` +
     `ending in ${wbLast.value > 0 ? `a surplus of ${wbLast.value.toFixed(1)}` : `net withdrawal of ${Math.abs(wbLast.value).toFixed(1)}`} in ${wbMonthName(wbLast.date)}. `;
 const flipAria =
@@ -775,7 +775,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             The gaps can narrow when crude prices rise faster than pump prices, as they did on Sep 10.
           </p>
           <p class="mt-2 text-[12px] leading-relaxed text-faint">
-            The switch to a cheaper WTI contract on Oct 20 mechanically widens these gaps.
+            The switch to a cheaper WTI contract on Oct 20 widens these gaps by itself.
             Readings without a same-day WTI price use the nearest trading day’s price within
             1–3 days; missing prices aren’t estimated. The EIA's official <em>crack spread</em>, another
             measure of the gap between fuel and crude prices, uses wholesale fuel prices, so these
@@ -837,7 +837,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
           Table 3a, Dec 8 2026 release, {wbMonthName(wbFirst.date)}–{wbMonthName(wbLast.date)} 2026; forecasts aren't shown. OPEC's unplanned production outages peaked at
           12.0 million barrels/day in May, up from 0.9 in February; lower consumption and supply from elsewhere offset much of the loss.
           Separately, the IEA’s Dec 11 report estimates that observed stocks fell 38 million barrels in
-          November, after a 52 million rise in October, as oil on water fell 95 million. Stocks on land
+          November, after a 52 million rise in October, as oil aboard ships fell 95 million. Stocks on land
           rose 57 million but remain 419 million below pre-war levels.
         </p>
 
@@ -871,7 +871,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
              dated user decision. -->
         <p class="mt-6 max-w-prose text-sm leading-relaxed text-ink/80">
           Kpler reported Middle East oil flows above 24 million barrels a day in the week
-          ending October 18, exceeding the prewar average of 23.3 million despite continued
+          ending October 18, exceeding the pre-war average of 23.3 million despite continued
           attacks. Freight and war-risk insurance remain expensive
           (<a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://www.wsj.com/world/middle-east/more-oil-is-now-coming-out-of-the-persian-gulf-than-before-the-iran-war-6a6d1670">Wall Street Journal, Oct 20</a>).
         </p>
@@ -1372,9 +1372,9 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               The IEA now expects demand to fall by 2.7 million barrels per day in 2026, a
               deeper drop than the 2.5 million in its November report. It expects a decline of the
-              same size in the fourth quarter compared with a year earlier. It also expects a 2.2 million barrel per day recovery in 2027,
-              led by petrochemical feedstock demand. The losses are concentrated in fuels such
-              as diesel and in raw materials used to make chemicals, especially in Asia.
+              same size in the fourth quarter compared with a year earlier. It also expects a recovery of 2.2 million barrels per day in 2027,
+              led by petrochemical feedstocks, the raw materials used to make chemicals. The losses
+              are concentrated in those feedstocks and in fuels such as diesel, especially in Asia.
             </p>
             <p class="mt-3 text-[13px] leading-relaxed text-ink/70">
               OPEC expects a different result: demand growth of 0.4 million barrels per day in
@@ -1413,7 +1413,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
               forecast to 2.0%.
             </p>
             <p class="mt-3 max-w-prose text-[13px] leading-relaxed text-faint">
-              <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a>, a prediction market where people trade on the outcomes of events, priced its recession contract at about 32% on Dec 19. It runs through the end of 2027
+              <a class="underline decoration-rule underline-offset-4 hover:decoration-crude" href="https://polymarket.com/event/us-recession-by-end-of-2027-20260807185409760" target="_blank" rel="noopener">Polymarket</a>, a prediction market where people trade on the outcomes of events, priced its recession contract at about 32% on Dec 19. The contract runs through the end of 2027
               and resolves on either two consecutive quarters of falling real GDP or a recession
               announcement by the National Bureau of Economic Research. Its window and rules differ from the forecasts above.
             </p>
@@ -1557,7 +1557,7 @@ const ukmtoAria = `Bar chart: attacks on shipping reported to UKMTO, per week, $
             }
           </div>
           <div class="mt-6 h-72 sm:h-80">
-            <canvas id="foodChart" role="img" aria-label="Illustrative timeline of how energy costs could affect food prices, from February 2026 to mid-2028, based on delays in past energy shocks. A vertical line marks the war beginning February 28, 2026. Bars: freight costs in food prices during the fourth quarter of 2026; fertilizer prices peaking December 2026 to February 2027; 2027 plantings March to April 2027; effects on harvests July to October 2027; and the food-price spike from late 2027 through mid-2028."></canvas>
+            <canvas id="foodChart" role="img" aria-label="Illustrative timeline of how energy costs could affect food prices, from February 2026 to mid-2028, based on delays in past energy shocks. A vertical line marks the war beginning February 28, 2026. Bars: freight costs in food prices during the fourth quarter of 2026; fertilizer prices peaking December 2026 to February 2027; 2027 plantings March to April 2027; effects on harvests July to October 2027; and higher food prices from late 2027 through mid-2028."></canvas>
           </div>
           <p class="mt-3 font-mono text-[11px] leading-relaxed text-ink/60 sm:text-xs tabular">
             Higher energy prices can raise freight and fertilizer costs, affect planting and

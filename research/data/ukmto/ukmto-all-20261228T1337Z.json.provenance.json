@@ -1,0 +1,12 @@
+{
+  "source": "UKMTO plain-JSON API (PRIMARY)",
+  "url": "https://sccd.royalnavy.mod.uk/api/ukmto/all",
+  "retrieved_utc": "2026-12-28T13:37Z",
+  "retrieved_local": "2026-12-28 06:37 MST",
+  "method": "curl with Referer=https://www.ukmto.org/recent-incidents + Origin=https://www.ukmto.org + Chrome UA (bare requests hit the Cloudflare rule)",
+  "record_count": 268,
+  "sequential_range": "#1-#274 (+ re-slots/duplicates reconciled by ukmto-fetch.mjs; the script counted 262 sequential entries)",
+  "sha256": "c48fc872aad24d1355503dcd70abbe53bb6f5a4d3902cca78c01cdb76ce18899",
+  "new_this_pass": "#273 (attack; a tanker 18NM NE of Khasab, Oman, struck by an unknown projectile whilst transiting the Strait of Hormuz INBOUND; incident 2026-12-27T21:22Z per the API utcDateOfIncident, created 184s later; the API date is kept as the incident date (the text does not call it time-late; no conflicting time found; recheck against GlobalSecurity Day 304); all crew safe, no environmental impact) + #274 (attack; a tanker in the Strait of Hormuz struck by an unknown projectile whilst transiting OUTBOUND; UKMTO's text explicitly calls it a 'time-late report'; incident 2026-12-26T06:00Z per the API utcDateOfIncident, created 2026-12-28T07:04Z (49h later) so the API date is the genuine incident date, no reconciliation needed; all crew safe, vessel continued, no environmental impact)",
+  "note": "Raw payload archived per skill rule (pass with new entries). ukmto-fetch.mjs --apply appended #273/#274 to crisis.ts + advanced coverageEnd to 2026-12-28 + updated the identities sidecar (265 records tracked). Unlike #271/#272 (Dec 27), both new API utcDateOfIncident values are genuine incident times (#273 created 184s after the incident; #274 created 49h after, a true late report) — no RECONCILED_DATES entries needed. SEPARATELY: the tanker MT AL TARF (Nicaragua-flagged, 13 Indian crew) struck at anchorage off Shinas / N of Sohar on 24 Dec 2026 is inferred to be #268 (UKMTO never names vessels); India's MEA dates the attack 24 Dec 2026 and the IMO confirmed 2 crew dead + 3 injured (Dec 27-28) — a casualty confirmation for #268's earlier 'multiple casualties'. The Al Tarf was damaged but did NOT sink, and #273/#274 crews are all safe, so the tanker-loss input stays 1 (no confirmed sinking/CTL; RITI/Lilac precedent)."
+}

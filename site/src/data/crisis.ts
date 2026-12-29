@@ -10,7 +10,7 @@ export const DATA_AS_OF = "2026-12-24";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-27";
+export const PASS_DATE = "2026-12-28";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -407,6 +407,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-25", value: 3.3492, note: "AAA, Dec 25 — down 0.5¢ from Dec 24's 3.3541" },
   { date: "2026-12-26", value: 3.3508, note: "AAA, Dec 26 — up 0.2¢ from Dec 25's 3.3492, the first rise after two straight drops" },
   { date: "2026-12-27", value: 3.3413, note: "AAA, Dec 27 — down 1.0¢ from Dec 26's 3.3508" },
+  { date: "2026-12-28", value: 3.3348, note: "AAA, Dec 28 — down 0.7¢ from Dec 27's 3.3413" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -531,6 +532,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-25", value: 4.9726, note: "AAA, Dec 25 — down 1.6¢ from Dec 24's 4.9881, the nineteenth straight daily drop; $1.55 below the Sep 22 record" },
   { date: "2026-12-26", value: 4.9497, note: "AAA, Dec 26 — down 2.3¢ from Dec 25's 4.9726, the twentieth straight daily drop; $1.58 below the Sep 22 record" },
   { date: "2026-12-27", value: 4.9121, note: "AAA, Dec 27 — down 3.8¢ from Dec 26's 4.9497, the twenty-first straight daily drop; $1.62 below the Sep 22 record" },
+  { date: "2026-12-28", value: 4.9074, note: "AAA, Dec 28 — down 0.5¢ from Dec 27's 4.9121, the twenty-second straight daily drop; $1.62 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -963,8 +965,8 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Any day",
     items: [
-      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UK Maritime Trade Operations (UKMTO) has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal, a bulk carrier and a tanker in the Strait of Hormuz, and an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac, burning off Djibouti since Dec 16, is still on fire with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
-      { item: "The Houthis keep attacking Saudi Arabia, and on Dec 19 declared all Saudi Red Sea ports targets. On Dec 20, the Saudi-led coalition said, a Houthi drone hit the Khazeen gas company in Jeddah; the coalition also blamed the Houthis for a projectile that hit a pier at Jazan port, killing a Filipino worker. Saudi Arabia has not confirmed the group’s other claims.", why: "Watch whether the attacks disrupt flows, and whether Saudi Arabia responds." },
+      { item: "Attacks have spread across the Gulf and beyond. Since Dec 20, UK Maritime Trade Operations (UKMTO) has reported strikes on tankers off Iraq and Oman and at Saudi Arabia’s Jazan oil terminal. It has also reported strikes on a bulk carrier and a tanker in the Strait of Hormuz, and on an LNG tanker and a cargo ship off Khor Fakkan, UAE, on Dec 22. Iran’s Revolutionary Guards say two tankers hit mines, but they named no ship and UKMTO has reported no mine strike. The tanker Lilac has been on fire off Djibouti since Dec 16, with four crew missing, according to UKMTO (Djibouti said seven).", why: "Watch whether the attacks keep spreading, whether the missing crew are found, and whether the mine claims are confirmed." },
+      { item: "The Houthis keep attacking Saudi Arabia, and on Dec 19 declared all Saudi Red Sea ports targets. The Saudi-led coalition said a Houthi drone hit the Khazeen gas company in Jeddah on Dec 20. The coalition also blamed the Houthis for a projectile that hit a pier at Jazan port, killing a Filipino worker. Saudi Arabia has not confirmed the group’s other claims.", why: "Watch whether the attacks disrupt flows, and whether Saudi Arabia responds." },
       { item: "Trump and Israel's prime minister, Gadi Eisenkot, met at Mar-a-Lago on Dec 22, their first meeting since Eisenkot took office Dec 10. Afterward Trump said there was “no immediate plan” for new military action against Iran: “We're not looking for anything immediate.” He said a decision could follow if Iran did not “virtually surrender” (IBTimes, Bloomberg). Eisenkot said they agreed to set up a joint strategic working group on Iran and to work together against its unconventional weapons, including chemical arms (Times of Israel, Axios). Hours before the meeting, Trump wrote that he was “very close to closing out Iran” (HNGN).", why: "Watch whether the pause holds. Iran's Revolutionary Guards have promised a “decisive and harsh response” to the Dec 21 US strike in Iraq, and attacks on shipping continue." },
       { item: "Iran has threatened to strike US warships enforcing the naval blockade of its ports. On Dec 14, Supreme National Security Council secretary Mohsen Rezaei said Iran would strike US warships that come too close to Iranian vessels; on Dec 16 an army general said Iran may strike them “in the near future.” No attack on a US warship has been reported.", why: "Watch whether Iran acts on the threat. An attack on a US warship would be a major escalation." },
     ],
@@ -972,7 +974,7 @@ export const watchGroups: { when: string; items: WatchItem[] }[] = [
   {
     when: "Dec 30",
     items: [
-      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the Strategic Petroleum Reserve (SPR) at 259.4M barrels, down 3.7M in a seventh straight weekly withdrawal. That's the lowest of the drawdown and below the May 1982 level. Commercial crude rose 0.8M to 423.3M, and distillate (diesel and heating oil) rose 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 barrels a day." },
+      { item: "The next weekly EIA report is scheduled for Dec 30 (week ending Dec 25). The Dec 23 report put the Strategic Petroleum Reserve (SPR) at 259.4M barrels, down 3.7M in a seventh straight weekly withdrawal. That's the lowest level since the withdrawals began, and it's below the May 1982 level. Commercial crude rose 0.8M to 423.3M, and distillate (diesel and heating oil) rose 1.7M to 115.0M.", why: "Watch whether the SPR keeps falling by about 520,000 barrels a day." },
     ],
   },
   {
@@ -1118,7 +1120,7 @@ const russiaStruckRefineries = [
 export const russiaSnapshot = [
   { name: "Capacity out of service", value: "~50%", delta: "The IEA estimates more than half of Russia's crude distillation capacity (the first stage of refining) was offline at the end of November, with refineries hit on average every 1.7 days that month (OMR, Dec 11). Reuters' industry sources put about 930,000 tonnes a day idle since November (Dec 8). Zelensky's higher figure — more than 55% of capacity 'neutralized' (Nov 15) — is unverified.", flag: "Kpler puts November crude processing at about 3.2M b/d, down 1M b/d from October — the lowest since the late 1990s (The Print, Dec 9). The IEA's December report says Russian crude output fell 760 kb/d (−9%) in November as the strikes pushed refining to post-Soviet-era lows (Reuters, Dec 11); Bloomberg puts November output at 8.48M b/d, the lowest since 2003 (Dec 21). About 10 of Russia's 35 major refineries have stopped, and processing averaged about 3.3M b/d in the first half of December, industry sources told Reuters (via Moscow Times, Dec 18); CREA estimated 20–35% of capacity idle (Nov 10)." },
   { name: `Refineries and industrial sites struck, ${russiaStrikeWindow.start}–${russiaStrikeWindow.end}`, value: `${russiaStruckRefineries.length} ${russiaStruckRefineries.length === 1 ? "site" : "sites"}`, delta: russiaStruckRefineries.map((h) => `${h.plant} (${h.date})`).join(" · "), flag: "Counted only with a reported strike and fire; many identifications come from Ukrainian outlets. Pipeline stations, terminals and depots aren't counted." },
-  { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gas sales at 30 liters in some Russian cities (National Security Journal)." },
+  { name: "Gasoline shortfall", value: "389k b/d", delta: "Output of 506k b/d against demand of 895k b/d, a record gap (RAND, Dec 1). November output fell 24% from October (Reuters, Dec 2).", flag: "Shortages or sales limits are reported in at least 20 regions (RBC-Ukraine, Dec 1), and Russia is importing gasoline, about 10% of its market by Novak's October estimate. It's mostly Indian-made fuel shipped through Morocco, Turkey, and Egypt (S&P Global, via Kommersant). Novak has told ministries to plan converting some export terminals to handle imports (Kommersant, Dec 9). Rosneft has capped gasoline sales at 30 liters in some Russian cities (National Security Journal)." },
 ];
 
 export const russiaBanCascade = [
@@ -1768,6 +1770,33 @@ export const wtiNonFred = wtiWeekly.filter((p) => !p.fred).map((p) => p.date);
 // fetch does not re-flag them. No confirmed sinking in either — the
 // tanker-loss model input stays 1. Payload:
 // research/data/ukmto/ukmto-all-20261227T*.json.
+// #273/#274 (Dec 28 fetch): two more tanker attacks, both with all crew
+// safe. #273 — a tanker struck by an unknown projectile 18NM NE of Khasab,
+// Oman, whilst transiting the Strait of Hormuz inbound; incident
+// 2026-12-27T21:22Z per the API's utcDateOfIncident, created 184s later;
+// the API date is kept (the text does not call it time-late, and no
+// conflicting incident time has been found) — recheck against GlobalSecurity
+// Day 304 when it posts; all crew safe, no environmental impact. #274 — a tanker struck by
+// an unknown projectile in the Strait of Hormuz whilst transiting outbound;
+// UKMTO's text explicitly calls it a "time-late report"; incident
+// 2026-12-26T06:00Z per the API's utcDateOfIncident, created 2026-12-28T07:04Z
+// (49h later), so the API date is the genuine incident time (unlike
+// #271/#272's registration-time placeholders) — no reconciliation needed;
+// all crew safe, the vessel continued, no environmental impact. Both rows
+// stand at their API dates (no RECONCILED_DATES entries needed). No
+// confirmed sinking in either — the tanker-loss model input stays 1.
+// Separately (not a new UKMTO entry): the tanker MT AL TARF
+// (Nicaragua-flagged, 13 Indian crew) was struck by a projectile at
+// anchorage off Shinas / N of Sohar (Gulf of Oman) on 24 Dec 2026. India's
+// MEA dates the attack 24 Dec 2026 and the IMO confirmed 2 crew dead +
+// 3 injured (Dec 27-28 coverage) — a casualty confirmation for #268's
+// earlier "multiple casualties" (UKMTO never names vessels; the
+// identification is by date + anchorage + casualty match, and the nearby #267
+// — also off Shinas on Dec 24 — is excluded: UKMTO's update confirms the
+// tanker was not struck, the impact having been to an attached tug). The Al
+// Tarf was
+// damaged but did NOT sink, so the tanker-loss input stays 1. Payload:
+// research/data/ukmto/ukmto-all-20261228T*.json.
 export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempted boarding" | "illegal boarding" | "advisory" | "suspicious activity"; date: string }[] = [
   { num: 77, type: "illegal boarding", date: "2026-07-01" },
   { num: 78, type: "suspicious activity", date: "2026-07-01" },
@@ -1961,6 +1990,8 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 270, type: "attack", date: "2026-12-25" },
   { num: 271, type: "attack", date: "2026-12-26" },
   { num: 272, type: "attack", date: "2026-12-25" },
+  { num: 273, type: "attack", date: "2026-12-27" },
+  { num: 274, type: "attack", date: "2026-12-26" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -1971,7 +2002,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-27";
+export const ukmtoCoverageEnd = "2026-12-28";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.

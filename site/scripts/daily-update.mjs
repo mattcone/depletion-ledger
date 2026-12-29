@@ -482,7 +482,13 @@ function aaaNoteFor(fuel, newPt) {
   const prior = d[d.length - 1];
   const gap = (Date.parse(newPt.date) - Date.parse(prior.date)) / 86400000;
   const delta = newPt.value - prior.value;
-  const cents = Math.abs(delta * 100).toFixed(1);
+  // Round the cents string from integer ten-thousandths (the series' 4-decimal
+  // precision) so an exact tie like 0.65¢ prints as 0.7¢ (round half up),
+  // matching the hand-written Dec 18 note. toFixed() on the raw float delta*100
+  // can see 0.6499… and print 0.6¢ (review-2026-12-28 finding 4). `delta`
+  // itself still drives the direction + zero checks below.
+  const deltaTenThousandths = Math.round(prior.value * 10000) - Math.round(newPt.value * 10000);
+  const cents = (Math.round(Math.abs(deltaTenThousandths) / 10) / 10).toFixed(1);
   const priorStr = `${shortDate(prior.date)}'s ${prior.value.toFixed(4)}`;
 
   // record check FIRST (review-2026-12-23-wpsr #2): a record print is a record even
