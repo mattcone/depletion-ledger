@@ -6,11 +6,11 @@
 // real observation with a source; `approx: true` marks a source's rounded estimate
 // (e.g. "Brent near $80 on Jun 22") and renders as a hollow marker.
 
-export const DATA_AS_OF = "2026-12-24";
+export const DATA_AS_OF = "2026-12-28";
 // Date of the most recent daily pass — the "Last updated" line. Bumped to the
 // pass date on every pass (Dec 10, 2026); DATA_AS_OF keeps tracking the newest
 // settlement date, which lags until the day's settlement lands.
-export const PASS_DATE = "2026-12-28";
+export const PASS_DATE = "2026-12-29";
 // War began Feb 28, 2026 (report: "Pre-war (Feb 28)"; ACLED damage inventory "since Feb 28"; IEA supply loss "since Feb").
 // Day count = days elapsed since Feb 28 → Sep 9, 2026 = Day 193.
 export const CRISIS_DAY_1 = "2026-02-28";
@@ -116,6 +116,7 @@ export const brentYtd: SeriesPoint[] = [
   { date: "2026-12-22", value: 93.9, tip: "settlement · February contract +$3.29 (+3.6%) (Bloomberg; Yahoo BZG27 match)", note: "February settlement at $93.90 (+$3.29, +3.6%, from Dec 21's $90.61; Bloomberg; Yahoo's February contract bar, BZG27, matches) — the fifth straight gain and the highest settlement since Dec 2 ($95.33). Oil rose as attacks on tankers near the Strait of Hormuz ramped up in thin pre-holiday trading (Bloomberg). Brent is about 24% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-23", value: 90.65, tip: "settlement · February contract −$3.25 (−3.5%) (CNBC/ICE, Reuters; Yahoo BZG27 match)", note: "February settlement at $90.65 (−$3.25, −3.5%, from Dec 22's $93.90; CNBC market data (ICE) and Reuters; Yahoo's February contract bar, BZG27, matches) — the first drop after five straight gains. Prices fell as Trump said the US had “no immediate plan” for new military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. Brent is about 19% above its pre-war $76 (Feb 27)." },
   { date: "2026-12-24", value: 90.8, tip: "settlement · February contract +$0.15 (+0.2%) (CNBC/ICE, Reuters)", note: "February settlement at $90.80 (+$0.15, +0.2%, from Dec 23's $90.65; CNBC market data (ICE), Reuters, The Edge and The Company Chronicle concur) — little changed, steadying after the prior session's 3.5% drop; Reuters described the session as oil settling flat after Trump ruled out immediate military action against Iran. Attacks on shipping continued off Oman and in the Strait of Hormuz (UKMTO #267–#269, including one reported on a cargo vessel completing an outbound transit 19NM northeast of Khasab). Yahoo was rate-limited at this pass, so the February contract bar (BZG27) was not cross-checked; the wire settlement is plotted. Brent is about 19% above its pre-war $76 (Feb 27)." },
+  { date: "2026-12-28", value: 90.15, tip: "settlement · February contract −$0.65 (−0.7%) (PiQ Markets, Financial Express, Gotrade citing CNBC; GlobalSecurity Day 305)", note: "February settlement at $90.15 (−$0.65, −0.7%, from Dec 24's $90.80; PiQ Markets, the Financial Express, Gotrade citing CNBC, and GlobalSecurity Day 305 concur; Yahoo's BZG27 bar and the BZ=F continuous both closed at 90.15). The slip came amid continued attacks on tankers off Oman and in the Strait of Hormuz. UKMTO logged #275 (a tanker struck on the bridge 9NM east of Kumzar while completing an outbound transit, one crew member injured) before the settlement and later #276 and #278 (both dated Dec 28). Trump said the US has \"total control\" of the strait, is \"not fighting right now\" with Iran, and expects to decide on further action in January. The BZ=F continuous rolled to the March contract (BZH27) at the Dec 29 bar; the plotted point is the February settlement (February expires Dec 30). Brent is about 19% above its pre-war $76 (Feb 27)." },
 ];
 export const brentMonthlyAvgs = [
   { month: "Mar", value: 103.0, src: "EIA" },
@@ -258,6 +259,7 @@ export const wtiWeekly: SeriesPoint[] = [
   { fred: false, date: "2026-12-22", value: 84.34, note: "February settlement at $84.34 (+$2.67, +3.3%, from the February contract's Dec 21 settlement of $81.67; Bloomberg; the Yahoo CLG27 bar matches) — the series' first February-contract point. The plotted line rises $2.40 from the January contract's final settlement of $81.94 (Dec 21). Oil rose as attacks on tankers near the Strait of Hormuz ramped up (Bloomberg)." },
   { date: "2026-12-23", value: 81.29, note: "February settlement at $81.29 (−$3.05, −3.6%, from Dec 22's $84.34; CNBC market data, Newsquawk; Yahoo's CLG27 bar matches) — more than erasing the prior session's $2.67 gain. Prices fell as Trump's “no immediate plan” remarks on military action against Iran and an increase in US commercial crude stocks (the week-ended Dec 18 WPSR, released that morning) outweighed the continuing tanker attacks off Iraq. WTI tracks the February contract." },
   { date: "2026-12-24", value: 80.93, note: "February settlement at $80.93 (−$0.36, −0.4%, from Dec 23's $81.29; DTN Progress Report and The Company Chronicle, citing the NYMEX February delivery; Reuters described the session as oil settling flat) — little changed. Yahoo was rate-limited at this pass, so the CLG27 bar was not cross-checked; the wire settlement is plotted. WTI tracks the February contract." },
+  { date: "2026-12-28", value: 79.89, note: "February settlement at $79.89 (−$1.04, −1.3%, from Dec 24's $80.93; Rigzone/Reuters, Bastille Post, Yonhap Infomax, EnergyNow and The Edge concur; Yahoo's CLG27 bar and the CL=F continuous both closed at 79.89; one outlier, CMB News, printed 80.12 and is not plotted). The slip came amid continued attacks on tankers off Oman and in the Strait of Hormuz (UKMTO logged #275 before the settlement and later #276 and #278, both dated Dec 28). WTI tracks the February contract (CLG27)." },
 ];
 
 // ---------- US retail gasoline, $/gal — EIA weekly (verified); AAA daily Sep 10–14
@@ -408,6 +410,7 @@ export const gasolineYtd: SeriesPoint[] = [
   { date: "2026-12-26", value: 3.3508, note: "AAA, Dec 26 — up 0.2¢ from Dec 25's 3.3492, the first rise after two straight drops" },
   { date: "2026-12-27", value: 3.3413, note: "AAA, Dec 27 — down 1.0¢ from Dec 26's 3.3508" },
   { date: "2026-12-28", value: 3.3348, note: "AAA, Dec 28 — down 0.7¢ from Dec 27's 3.3413" },
+  { date: "2026-12-29", value: 3.329, note: "AAA, Dec 29 — down 0.6¢ from Dec 28's 3.3348" },
 ];
 export const gasolinePreCrisis = 2.81; // Jan 2026 monthly avg (BTS/EIA)
 
@@ -533,6 +536,7 @@ export const dieselYtd: SeriesPoint[] = [
   { date: "2026-12-26", value: 4.9497, note: "AAA, Dec 26 — down 2.3¢ from Dec 25's 4.9726, the twentieth straight daily drop; $1.58 below the Sep 22 record" },
   { date: "2026-12-27", value: 4.9121, note: "AAA, Dec 27 — down 3.8¢ from Dec 26's 4.9497, the twenty-first straight daily drop; $1.62 below the Sep 22 record" },
   { date: "2026-12-28", value: 4.9074, note: "AAA, Dec 28 — down 0.5¢ from Dec 27's 4.9121, the twenty-second straight daily drop; $1.62 below the Sep 22 record" },
+  { date: "2026-12-29", value: 4.9125, note: "AAA, Dec 29 — up 0.5¢ from Dec 28's 4.9074, the first rise after twenty-two straight daily drops; $1.62 below the Sep 22 record" },
 ];
 export const dieselOldRecord = 5.85; // June 2022 AAA record (broken Sep 4)
 export const dieselPreWar = 3.72; // Feb 27, just before the war — the "up NN%" baseline
@@ -568,7 +572,11 @@ export const dieselStreak = (() => {
 // `fromRecord` is true when the streak runs back to the record day.
 export const dieselPriorStreak = (() => {
   let s = dieselYtd.length - 2;
-  while (s > 0 && dieselYtd[s].value < dieselYtd[s - 1].value) s--;
+  // Same gap===1 basis as dieselStreak: stop at a calendar gap (e.g. the unobserved
+  // Dec 5, site 403) so the count is the consecutive-day decline streak, not the
+  // full calendar span of a longer run that a missed day sits inside.
+  while (s > 0 && dieselYtd[s].value < dieselYtd[s - 1].value
+         && (Date.parse(dieselYtd[s].date) - Date.parse(dieselYtd[s - 1].date)) / 86400000 === 1) s--;
   return {
     days: Math.round((Date.parse(dieselYtd[dieselYtd.length - 2].date) - Date.parse(dieselYtd[s].date)) / 86400000),
     fromRecord: s === dieselYtd.indexOf(dieselRecord),
@@ -599,7 +607,7 @@ export const dieselRiseStreak = (() => {
   return n;
 })();
 export const stats = [
-  { label: "Brent", value: "$90.80", sub: "Dec 24 settlement · February contract · +$0.15 (+0.2%) · little changed, steadying after the previous day’s 3.5% drop. Trump said there was “no immediate plan” for new strikes, and tanker attacks continued off Oman (CNBC/ICE, Reuters; UKMTO)" },
+  { label: "Brent", value: "$90.15", sub: "Dec 28 settlement · February contract · −$0.65 (−0.7%) · slipped amid continued tanker attacks off Oman and in the Strait of Hormuz (UKMTO logged #275 before the settlement and later #276 and #278, both dated Dec 28). Trump said the US has “total control” of the strait, is “not fighting right now” with Iran, and expects to decide on further action in January (PiQ Markets, Financial Express, Gotrade citing CNBC; GlobalSecurity Day 305; UKMTO)" },
   { label: "US diesel (AAA)", value: `$${lastDiesel.value.toFixed(2)}`, sub: `${shortStatDate(lastDiesel.date)} · ${dieselStreak > 0 ? (dieselStreak === dieselYtd.length - 1 - dieselYtd.indexOf(dieselRecord) ? `${wordNum(dieselStreak)} straight drops from the ${shortStatDate(dieselRecord.date)} record $${dieselRecord.value.toFixed(4)}` : (dieselStreak === 1 ? (dieselPriorRise > 0 ? (dieselPriorRise === 1 ? "down after yesterday’s rise" : `down after ${wordNum(dieselPriorRise)} straight rises`) : "down again") : `down ${wordNum(dieselStreak)} days in a row`)) + " · " : dieselRiseStreak === 1 && dieselPriorStreak.days > 0 ? `first rise after ${wordNum(dieselPriorStreak.days)} straight declines${dieselPriorStreak.fromRecord ? ` off the ${shortStatDate(dieselRecord.date)} record` : ""} · ` : dieselRiseStreak >= 2 ? `${wordNum(dieselRiseStreak)} straight rises from the ${shortStatDate(dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].date)} low $${dieselYtd[dieselYtd.length - 1 - dieselRiseStreak].value.toFixed(4)} · ` : ""}+${dieselUpPct}% vs pre-war $3.72` },
   { label: "US gasoline (AAA)", value: `$${lastGasoline.value.toFixed(2)}`, sub: `${shortStatDate(lastGasoline.date)} · +${gasUpPct}% vs Jan $2.81 (AAA)` },
   { label: "US emergency oil reserve (SPR)", value: "259.4M", sub: "Dec 18 · down 3.7M on the week, a seventh straight weekly withdrawal · down 156.0M from 415.4M before the war · below the May 1982 level of 261.0M (EIA)" },
@@ -1432,6 +1440,7 @@ export const treasury10y: Y10Pt[] = [
   { date: "2026-12-22", value: 5.011, note: "session close (Yahoo ^TNX; O 5.022 / H 5.028 / L 5.003 / C 5.011) · second straight close above 5% — little changed on the day (Dec 21 close 5.010), the session ranging 5.003–5.028 and staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 22 is not yet posted)" },
   { date: "2026-12-23", value: 5.028, note: "session close (Yahoo ^TNX; O 5.022 / H 5.042 / L 5.011 / C 5.028) · third straight close above 5% — up about 1.7bp on the day (Dec 22 close 5.011), the highest close of the streak. (The Fed’s H.15 constant-maturity value for Dec 23 is not yet posted)" },
   { date: "2026-12-24", value: 5.028, note: "session close (Yahoo ^TNX; O 5.028 / H 5.036 / L 5.018 / C 5.028) · fourth straight close above 5% — unchanged on the day (Dec 23 close 5.028), the session ranging 5.018–5.036 and staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 24 is not yet posted)" },
+  { date: "2026-12-28", value: 5.036, note: "session close (Yahoo ^TNX; O 5.024 / H 5.050 / L 5.009 / C 5.036) · fifth straight close above 5% — up about 0.8bp on the day (Dec 24 close 5.028), the highest close of the streak. The session ranged 5.009–5.050, staying above 5% throughout. (The Fed’s H.15 constant-maturity value for Dec 28 is not yet posted)" },
 ];
 export const treasuryPreWar = 3.97; // week of Feb 27, before the closure
 export const treasuryTestLevel = 4.8; // "the high reached in January 2025" — the level strategists watch (CNBC, Sep 7)
@@ -1797,6 +1806,52 @@ export const wtiNonFred = wtiWeekly.filter((p) => !p.fred).map((p) => p.date);
 // Tarf was
 // damaged but did NOT sink, so the tanker-loss input stays 1. Payload:
 // research/data/ukmto/ukmto-all-20261228T*.json.
+// #275-#278 (Dec 29 fetch): four more tanker attacks — three on Dec 28
+// (#275, #276, #278) and one on Dec 29 (#277). #275 — a tanker completing an
+// outbound transit of the Strait of Hormuz struck on the starboard side of
+// the bridge by an unknown projectile 9NM east of Kumzar, Oman; UKMTO's text
+// explicitly calls it a "time-late report"; incident 2026-12-28T10:10Z per
+// the API's utcDateOfIncident, created 6h34m later; ONE CREW MEMBER INJURED;
+// the vessel continued under its own power, no environmental impact (matches
+// GlobalSecurity Day 305 / UKMTO warning 275-26). #276 — a verified source
+// reported a tanker within the Strait of Hormuz struck by an unknown
+// projectile whilst conducting an outbound transit 7NM north of Khasab, Oman;
+// incident 2026-12-28T21:37Z, created 6m later (prompt), so the API date is
+// the genuine incident time; crew safe, no environmental impact (matches
+// warning 276-26, though GlobalSecurity Day 305 printed 1818 GMT for it —
+// the API is authoritative). #277 — a tanker 42NM south of Al Faw, Iraq
+// (NORTHERN ARABIAN GULF, not the strait itself) reported an unknown
+// projectile exploding in close proximity to the starboard side; incident
+// 2026-12-29T10:55Z, created 49m later; no damage, casualties or
+// environmental impact — the only entry dated Dec 29, postdating GlobalSecurity
+// Day 305's 0500 ET cutoff. #278 — UKMTO's text explicitly calls it a
+// "time-late report"; a tanker completing an outbound transit struck on the
+// port side by an unknown projectile in the Strait of Hormuz, causing a FIRE
+// onboard that was extinguished; incident 2026-12-28T18:32Z, created 18h22m
+// later, so the API date is the genuine incident time; no casualties or
+// environmental impact; published after GlobalSecurity Day 305's cutoff (created
+// 2026-12-29T12:54Z). All four rows stand at their API dates (no
+// RECONCILED_DATES entries needed). None is a confirmed sinking or CTL (#275
+// injured 1; #278's fire was extinguished; #277 no damage; #276 crew safe),
+// so the tanker-loss model input stays 1. Payload:
+// research/data/ukmto/ukmto-all-20261229T*.json.
+// Separately (not matched to a UKMTO entry — UKMTO does not name vessels, and
+// separately and does not sum them): the Antigua-and-Barbuda-flagged Ocean
+// Freedom was hit by a drone in the strait on 28 Dec; ONE Indian crew member
+// (Tudar Bellarmine Fernando) died of his injuries (India announced it 29
+// Dec; the vessel had 17 Indian crew, 16 safe; diverted to Khor Fakkan, UAE;
+// India's MEA condemned the attack but did not attribute it). And Nakilat's
+// Qatari LNG carrier Bu Samra was struck by several "unidentified objects"
+// in the strait on 28 Dec — damaged, no crew injuries, pollution checks under
+// way (December's fourth Qatari gas-carrier incident, after Al Shamal on
+// 22 Dec). The IRGC Navy claimed early 29 Dec that three tankers caught fire
+// after hitting mines (one north of Khasab, two in the west of the strait)
+// on "unauthorized" routes — UNVERIFIED; JMIC has not confirmed and attributes
+// the documented attacks to projectiles, not mines. #273 recheck: the
+// GlobalSecurity Day 304 edition (the source type that corrected #271/#272)
+// could not be fetched on 29 Dec (the day page was unavailable), so #273's
+// API date (2026-12-27T21:22Z) stands as the default; it will be corrected
+// if a later edition conflicts.
 export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempted boarding" | "illegal boarding" | "advisory" | "suspicious activity"; date: string }[] = [
   { num: 77, type: "illegal boarding", date: "2026-07-01" },
   { num: 78, type: "suspicious activity", date: "2026-07-01" },
@@ -1992,6 +2047,10 @@ export const ukmtoIncidents: { num: number; type: "attack" | "hijack" | "attempt
   { num: 272, type: "attack", date: "2026-12-25" },
   { num: 273, type: "attack", date: "2026-12-27" },
   { num: 274, type: "attack", date: "2026-12-26" },
+  { num: 275, type: "attack", date: "2026-12-28" },
+  { num: 276, type: "attack", date: "2026-12-28" },
+  { num: 277, type: "attack", date: "2026-12-29" },
+  { num: 278, type: "attack", date: "2026-12-28" },
 ];
 
 // Reports that existed before the captured window — the smallest number present,
@@ -2002,7 +2061,7 @@ export const ukmtoReportsBeforeWindow = Math.min(...ukmtoIncidents.map((i) => i.
 
 // Capture bounds are explicit: a quiet day must not shorten the covered period.
 export const ukmtoCoverageStart = "2026-07-01";
-export const ukmtoCoverageEnd = "2026-12-28";
+export const ukmtoCoverageEnd = "2026-12-29";
 
 // Include every Monday–Sunday week, even when it has no attack reports.
 // Partial weeks cover fewer than seven days and don't enter full-week comparisons.
