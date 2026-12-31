@@ -1,0 +1,54 @@
+{
+  "report": "EIA WPSR",
+  "weekEnd": "2026-12-25",
+  "releasedAt": "2026-12-30T10:30 ET (the CloudFront signed-URL validity window start, 2026-12-30T15:30Z, confirms the release)",
+  "retrievedAt": "2026-12-30T15:41:00Z",
+  "source": "ir.eia.gov/wpsr/overview.pdf + table0.pdf — the post-modernization standalone per-table PDF format. Fetched with a full browser-header set (Chrome UA + Accept: application/pdf + Referer: https://www.eia.gov/petroleum/supply/weekly/ + Sec-Fetch-* + Upgrade-Insecure-Requests + -L) via a 302 -> CloudFront signed URL (/secure/wpsr/...?Policy=...&Signature=...&Key-Pair-Id=KC7F31XJETCDY, validity 2026-12-30T15:30Z to 2027-01-06T14:20Z). table1.pdf–table7.pdf return 403; overview.pdf (Tables 1–3) is the working source.",
+  "note": "Manual ingest on the Dec 30 follow-up — the WPSR w/e Dec 25 landed Dec 30 ~10:30 ET, after the morning pass (which had logged the WPSR as 'due today but NOT landed'). BOTH automated routes are now dead: table1.csv 403s AND the wstk API returns HTTP 403 (the unfiltered WCSSTUS1 query that worked Dec 23 now 403s too), so overview.pdf Table 1/Table 2 is the manual source. report-check.mjs still needs its rewrite to the per-table-PDF route. sprWeekly w/e Dec 25 = 255.7M (Table 1; eighth straight weekly withdrawal, reported pace 0.529M b/d). commercialCrude2026 = 428.3M (Table 1 / table0.pdf — both round to 428.3; 1.3% above year-ago 422.9, w/e 2025-12-26). usRefineryUtil2026 w/e Dec 25 = 97.3 (Table 2; eighth straight week above 95%). Distillate w/e Dec 25 = 119.4M (Table 1 / Table 2; eighth straight build); PADD 1 distillate stocks 29.3M (Table 2 'Stocks (million barrels)' section; year-ago 31.1M). The 2025 comparison series (commercialCrude2025, usRefineryUtil2025) end at w/e 2025-12-19 and are NOT extended (per the skill) — the WPSR's year-ago column for w/e Dec 25 is w/e 2025-12-26, which is therefore cited from the WPSR but not plotted. The distillate four-week-average supply rate (3.8M b/d, for the days-of-use line) is carried over from the prior week — the new overview does not print it.",
+  "files": [
+    {
+      "file": "overview.pdf",
+      "sha256": "cd3fff03e6e633c360ea3f20ff0003dcd961cbb6b6ab6b7d7f8d8c4aa5dccc61",
+      "bytes": 240333,
+      "note": "Table 1 (U.S. Petroleum Balance Sheet), Table 2 (U.S. and PADD Weekly Estimates, pp. 2–8 — incl. PADD product STOCKS), Table 3 (Preliminary Crude Imports by Country of Origin, p. 9)"
+    },
+    {
+      "file": "table0.pdf",
+      "sha256": "febf5f9a1318c6613880ce5ff25dd6c13c347b61a34e121982b930cf162275ab",
+      "bytes": 42806,
+      "note": "U.S. and PADD Commercial Crude Oil Stocks (cross-check for the Table 1 commercial-crude figure: U.S. = 428.3)"
+    },
+    {
+      "file": "description.pdf",
+      "sha256": "dc9241cad138454ba8aac2411da679b5ee6118000f5ff18d3cb4bc24b3ee5381",
+      "bytes": 223011,
+      "note": "WPSR format description (post-modernization structure) — static reference doc, copied from the w/e 2026-12-18 archive"
+    }
+  ],
+  "keyFigures": {
+    "sprMbbl": 255.7,
+    "sprWeekAgoMbbl": 259.4,
+    "sprChangeMbbl": -3.7,
+    "sprDrawStreak": "eighth straight weekly withdrawal",
+    "sprReportedPaceMbD": 0.529,
+    "sprYearAgoMbbl": 413.2,
+    "sprNote": "Lowest of the drawdown; below the May 1982 month-end level (261.0M, EIA monthly MCSSTUS1). Pre-war 415.4M (Feb 27) -> down 159.7M. draw_rate.py @ Brent $89.37 (band < $90 = 0.30M b/d): ~254.2M as of Dec 30; GEF 250M operational floor ~14 days at band pace (~2027-01-13) — a reference calc at band pace, never a model prediction (the reported 0.529M b/d pace would shorten it to ~8 days). The Dec 30 morning pass's ~19-day (~Jan 18) figure was pre-official (extrapolated from the w/e Dec 18 anchor); the official w/e Dec 25 level tightens it because the actual draw outpaced the band.",
+    "commercialCrudeMbbl": 428.3,
+    "commercialCrudeWeekAgoMbbl": 423.3,
+    "commercialCrudeChangeMbbl": 5.0,
+    "commercialCrudeYearAgoMbbl": 422.9,
+    "distillateMbbl": 119.4,
+    "distillateWeekAgoMbbl": 115.0,
+    "distillateChangeMbbl": 4.4,
+    "distillateBuildStreak": "eighth straight weekly build",
+    "distillateYearAgoMbbl": 123.7,
+    "padd1DistillateMbbl": 29.3,
+    "padd1DistillateWeekAgoMbbl": 27.5,
+    "padd1DistillateYearAgoMbbl": 31.1,
+    "refineryUtilPct": 97.3,
+    "refineryUtilWeekAgoPct": 98.2,
+    "refineryUtilYearAgoPct": 94.7,
+    "refineryUtilNote": "Eighth straight week above 95%; w/e Dec 18 (98.2%) remains the 2026 peak. Crude runs 17.258M b/d (-225k w/w). 2026 avg 94.1% (52 wks) vs 2025 avg 90.7% (51 wks); the 2026 line is above 2025 in 49 of 51 comparable weeks (the w/e Dec 25 point is 6 days from the nearest 2025 point, outside the 4-day comparable window).",
+    "crudeProductionMbD": 14.156
+  }
+}
